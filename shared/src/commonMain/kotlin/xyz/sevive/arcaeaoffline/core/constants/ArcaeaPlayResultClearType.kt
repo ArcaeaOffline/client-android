@@ -23,6 +23,16 @@ enum class ArcaeaPlayResultClearType(
             HARD_CLEAR -> "Hard Clear"
         }
 
+    fun toShortDisplayString(): String =
+        when (this) {
+            TRACK_LOST -> "TL"
+            NORMAL_CLEAR -> "NC"
+            EASY_CLEAR -> "EC"
+            HARD_CLEAR -> "HC"
+            FULL_RECALL -> "FR"
+            PURE_MEMORY -> "PM"
+        }
+
     companion object {
         fun fromInt(clearTypeInt: Int): ArcaeaPlayResultClearType {
             assert(

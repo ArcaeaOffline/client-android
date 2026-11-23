@@ -55,14 +55,22 @@ object ArcaeaFormatters {
         rating: Int,
         ratingPlus: Boolean,
         constant: Int = 0,
+        short: Boolean = false,
     ): RatingTextParts {
+        val name =
+            if (!short) {
+                ratingClassDisplay.toDisplayString()
+            } else {
+                ratingClassDisplay.toShortDisplayString()
+            }
+
         val value =
             if (constant > 0) {
                 (constant.toBigDecimal() / 10.toBigDecimal()).toPlainString()
             } else {
                 if (ratingPlus) "$rating+" else rating.toString()
             }
-        return RatingTextParts(ratingClassDisplay.name, value)
+        return RatingTextParts(name, value)
     }
 
     internal fun ratingTextParts(
@@ -70,11 +78,13 @@ object ArcaeaFormatters {
         rating: Int,
         ratingPlus: Boolean,
         constant: Int = 0,
+        short: Boolean = false,
     ) = ratingTextParts(
         ArcaeaRatingClassDisplay.of(ratingClass),
         rating,
         ratingPlus,
         constant,
+        short,
     )
 
     /**
@@ -91,11 +101,13 @@ object ArcaeaFormatters {
     fun ratingTextParts(
         difficultyWithSong: DifficultyWithSong,
         constant: Int = 0,
+        short: Boolean = false,
     ): RatingTextParts =
         ratingTextParts(
             ArcaeaRatingClassDisplay.of(difficultyWithSong.ratingClass, difficultyWithSong.ratingClassAlias),
             difficultyWithSong.rating,
             difficultyWithSong.ratingPlus,
             constant,
+            short,
         )
 }

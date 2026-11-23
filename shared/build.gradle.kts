@@ -124,6 +124,7 @@ kotlin {
 
             implementation(libs.bignum)
             implementation(libs.kermit)
+            api(libs.materialkolor.color.utilities)
 
             implementation(libs.ktor.client.core)
 
