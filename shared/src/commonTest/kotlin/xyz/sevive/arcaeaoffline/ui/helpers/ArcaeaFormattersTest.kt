@@ -54,60 +54,89 @@ class ArcaeaFormattersTest {
     fun ratingTextPartsRatingTest() {
         assertEquals(
             RatingTextParts("PAST", "2"),
-            ArcaeaFormatters.ratingTextParts(ArcaeaRatingClass.PAST, 2, false),
+            ArcaeaFormatters.ratingTextParts(ArcaeaRatingClass.PAST, rating = 2, ratingPlus = false),
         )
 
         assertEquals(
             RatingTextParts("PRESENT", "7+"),
-            ArcaeaFormatters.ratingTextParts(ArcaeaRatingClass.PRESENT, 7, true),
+            ArcaeaFormatters.ratingTextParts(ArcaeaRatingClass.PRESENT, rating = 7, ratingPlus = true),
         )
 
         assertEquals(
             RatingTextParts("FUTURE", "10"),
-            ArcaeaFormatters.ratingTextParts(ArcaeaRatingClass.FUTURE, 10, false),
+            ArcaeaFormatters.ratingTextParts(ArcaeaRatingClass.FUTURE, rating = 10, ratingPlus = false),
         )
 
         assertEquals(
             RatingTextParts("BEYOND", "11+"),
-            ArcaeaFormatters.ratingTextParts(ArcaeaRatingClass.BEYOND, 11, true),
+            ArcaeaFormatters.ratingTextParts(ArcaeaRatingClass.BEYOND, rating = 11, ratingPlus = true),
         )
     }
 
     @Suppress("KotlinMisorderedAssertEqualsArguments")
     @Test
-    fun ratingTextPartsConstantTest() {
+    fun constantTextPartsTest() {
         assertEquals(
             RatingTextParts("PAST", "2.1"),
-            ArcaeaFormatters.ratingTextParts(ArcaeaRatingClass.PAST, 2, false, 21),
+            ArcaeaFormatters.constantTextParts(ArcaeaRatingClass.PAST, 21),
         )
 
         assertEquals(
             RatingTextParts("PRESENT", "7.9"),
-            ArcaeaFormatters.ratingTextParts(ArcaeaRatingClass.PRESENT, 7, true, 79),
+            ArcaeaFormatters.constantTextParts(ArcaeaRatingClass.PRESENT, 79),
         )
 
         assertEquals(
             RatingTextParts("FUTURE", "10.6"),
-            ArcaeaFormatters.ratingTextParts(ArcaeaRatingClass.FUTURE, 10, false, 106),
+            ArcaeaFormatters.constantTextParts(ArcaeaRatingClass.FUTURE, 106),
         )
 
         assertEquals(
-            RatingTextParts("BEYOND", "11.8"),
-            ArcaeaFormatters.ratingTextParts(ArcaeaRatingClass.BEYOND, 11, true, 118),
+            RatingTextParts("BEYOND", "12.0"),
+            ArcaeaFormatters.constantTextParts(ArcaeaRatingClass.BEYOND, 120),
         )
     }
 
     @Suppress("KotlinMisorderedAssertEqualsArguments")
     @Test
-    fun ratingTextPartsAliasTest() {
+    fun ratingOrConstantTextPartsShortFormatTest() {
+        assertEquals(
+            RatingTextParts("PST", "2"),
+            ArcaeaFormatters.ratingTextParts(ArcaeaRatingClassDisplay.PAST, rating = 2, ratingPlus = false, short = true),
+        )
+
+        assertEquals(
+            RatingTextParts("PRS", "9.5"),
+            ArcaeaFormatters.constantTextParts(ArcaeaRatingClassDisplay.PRESENT, 95, short = true),
+        )
+
+        assertEquals(
+            RatingTextParts("FTR", "10.6"),
+            ArcaeaFormatters.constantTextParts(ArcaeaRatingClassDisplay.FUTURE, 106, short = true),
+        )
+
+        assertEquals(
+            RatingTextParts("BYD", "11+"),
+            ArcaeaFormatters.ratingTextParts(ArcaeaRatingClassDisplay.BEYOND, rating = 11, ratingPlus = true, short = true),
+        )
+
+        assertEquals(
+            RatingTextParts("INS", "12.0"),
+            ArcaeaFormatters.constantTextParts(ArcaeaRatingClassDisplay.INSCRIBED, 120, short = true),
+        )
+    }
+
+    @Suppress("KotlinMisorderedAssertEqualsArguments")
+    @Test
+    fun ratingOrConstantTextPartsAliasTest() {
         assertEquals(
             RatingTextParts("INSCRIBED", "11"),
-            ArcaeaFormatters.ratingTextParts(ArcaeaRatingClassDisplay.INSCRIBED, 11, false),
+            ArcaeaFormatters.ratingTextParts(ArcaeaRatingClassDisplay.INSCRIBED, rating = 11, ratingPlus = false),
         )
 
         assertEquals(
             RatingTextParts("INSCRIBED", "11.5"),
-            ArcaeaFormatters.ratingTextParts(ArcaeaRatingClassDisplay.INSCRIBED, 11, false, 115),
+            ArcaeaFormatters.constantTextParts(ArcaeaRatingClassDisplay.INSCRIBED, 115),
         )
 
         // Unknown (ratingClass, alias) combos must fall back to the default
@@ -116,14 +145,14 @@ class ArcaeaFormattersTest {
             RatingTextParts("BEYOND", "12"),
             ArcaeaFormatters.ratingTextParts(
                 ArcaeaRatingClassDisplay.of(ArcaeaRatingClass.BEYOND, alias = 2),
-                12,
-                false,
+                rating = 12,
+                ratingPlus = false,
             ),
         )
     }
 
     @Test
-    fun ratingTextPartsDifficultyWithSongTest() {
+    fun ratingOrConstantTextPartsDifficultyWithSongTest() {
         fun difficultyWithSong(
             ratingClass: ArcaeaRatingClass,
             rating: Int,
@@ -142,17 +171,17 @@ class ArcaeaFormattersTest {
         // No constant, falling back to rating + ratingPlus.
         assertEquals(
             RatingTextParts("FUTURE", "10+"),
-            ArcaeaFormatters.ratingTextParts(difficultyWithSong(ArcaeaRatingClass.FUTURE, 10, true)),
+            ArcaeaFormatters.ratingOrConstantTextParts(difficultyWithSong(ArcaeaRatingClass.FUTURE, 10, true)),
         )
 
         assertEquals(
             RatingTextParts("FUTURE", "10.8"),
-            ArcaeaFormatters.ratingTextParts(difficultyWithSong(ArcaeaRatingClass.FUTURE, 10, true), 108),
+            ArcaeaFormatters.ratingOrConstantTextParts(difficultyWithSong(ArcaeaRatingClass.FUTURE, 10, true), 108),
         )
 
         assertEquals(
             RatingTextParts("INSCRIBED", "11.5"),
-            ArcaeaFormatters.ratingTextParts(difficultyWithSong(ArcaeaRatingClass.BEYOND, 11, false, ratingClassAlias = 1), 115),
+            ArcaeaFormatters.ratingOrConstantTextParts(difficultyWithSong(ArcaeaRatingClass.BEYOND, 11, false, ratingClassAlias = 1), 115),
         )
     }
 }

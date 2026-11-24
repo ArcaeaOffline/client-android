@@ -122,7 +122,7 @@ fun BestImageComponent(
     modifier: Modifier = Modifier,
 ) {
     val (ratingClass, value) =
-        ArcaeaFormatters.ratingTextParts(difficultyWithSong, playResultCalculated.chartInfo.constant, short = true)
+        ArcaeaFormatters.ratingOrConstantTextParts(difficultyWithSong, playResultCalculated.chartInfo.constant, short = true)
     val accent =
         rememberRatingClassAccent(
             ArcaeaRatingClassDisplay.of(
