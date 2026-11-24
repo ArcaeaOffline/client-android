@@ -5,6 +5,7 @@ import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClassDisplay
 import xyz.sevive.arcaeaoffline.core.database.entities.DifficultyWithSong
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 class ArcaeaFormattersTest {
     @Test
@@ -28,6 +29,26 @@ class ArcaeaFormattersTest {
         // Truncation towards zero at the requested scale
         assertEquals("12.05", ArcaeaFormatters.potentialToText(12.0559, scale = 2))
         assertEquals("-.--", ArcaeaFormatters.potentialToText(null, scale = 2))
+
+        // small value tests
+        assertEquals("0.000", ArcaeaFormatters.potentialToText(0.000333))
+        assertEquals("0.0003", ArcaeaFormatters.potentialToText(0.000333, scale = 4))
+        assertEquals("0.00001", ArcaeaFormatters.potentialToText(0.00001, scale = 5))
+
+        // uncommon value tests
+        assertEquals("-.--", ArcaeaFormatters.potentialToText(Double.NaN, scale = 2))
+        assertEquals("-", ArcaeaFormatters.potentialToText(null, scale = 0))
+
+        // fallback & defensive edge cases
+        assertEquals("0.000", ArcaeaFormatters.potentialToText(-0.0))
+        assertEquals("-12.055", ArcaeaFormatters.potentialToText(-12.0559))
+        assertEquals("0.000", ArcaeaFormatters.potentialToText(-0.0001))
+        assertEquals("10000000.000", ArcaeaFormatters.potentialToText(1e7))
+        assertEquals("-.---", ArcaeaFormatters.potentialToText(Double.POSITIVE_INFINITY))
+        assertEquals("-.---", ArcaeaFormatters.potentialToText(Double.NEGATIVE_INFINITY))
+        assertFailsWith<IllegalArgumentException> {
+            ArcaeaFormatters.potentialToText(12.0, scale = -1)
+        }
     }
 
     @Test

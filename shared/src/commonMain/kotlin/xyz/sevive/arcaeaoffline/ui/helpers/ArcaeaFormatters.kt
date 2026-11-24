@@ -30,18 +30,51 @@ object ArcaeaFormatters {
     }
 
     /**
-     * Format the given potential to text, truncated (towards zero) to [scale] decimal places.
-     * If the potential is null, return a placeholder of the same width.
+     * Formats the given [potential] as a string, truncated toward zero to [scale] decimal places.
+     *
+     * Uses a fast string-slicing path for standard non-negative decimals (`0.0` up to `1e7`) and
+     * falls back to `BigDecimal` for negative values or scientific-notation representations.
+     *
+     * If [potential] is `null` or non-finite (`NaN` or infinite), returns a dash placeholder
+     * matching the target precision (e.g., `"-"` when [scale] is 0, or `"-.---"` when [scale] is 3).
+     *
+     * @param potential Potential value to format.
+     * @param scale Number of decimal places to retain. Must be non-negative.
+     * @return Formatted decimal string, or a dash placeholder if [potential] is `null` or non-finite.
+     * @throws IllegalArgumentException if [scale] is negative.
      */
     fun potentialToText(
         potential: Double?,
         scale: Int = 3,
-    ): String =
-        potential
-            ?.toBigDecimal()
-            ?.roundToDigitPositionAfterDecimalPoint(scale.toLong(), RoundingMode.TOWARDS_ZERO)
-            ?.scale(scale.toLong())
-            ?.toPlainString() ?: ("-." + "-".repeat(scale))
+    ): String {
+        require(scale >= 0) { "scale must be non-negative" }
+        if (potential == null || !potential.isFinite()) {
+            return if (scale == 0) "-" else "-." + "-".repeat(scale)
+        }
+        if (potential == 0.0) {
+            return if (scale == 0) "0" else "0." + "0".repeat(scale)
+        }
+
+        val raw = potential.toString()
+        // Fast path: positive numbers without scientific notation (`0.001 <= potential < 1e7`)
+        if (potential > 0.0 && 'E' !in raw) {
+            val intPart = raw.substringBefore('.')
+            val frac = raw.substringAfter('.', "").take(scale).padEnd(scale, '0')
+            return if (scale == 0) intPart else "$intPart.$frac"
+        }
+
+        // Fallback path: negative values, `< 1e-3` or `>= 1e7`
+        val formatted =
+            potential
+                .toBigDecimal()
+                .roundToDigitPositionAfterDecimalPoint(scale.toLong(), RoundingMode.TOWARDS_ZERO)
+                .scale(scale.toLong())
+                .toPlainString()
+
+        // Prevent "-0.000" when a tiny negative value truncates to zero
+        val isTruncatedZero = formatted.startsWith("-") && formatted.drop(1).all { it == '0' || it == '.' }
+        return if (isTruncatedZero) formatted.drop(1) else formatted
+    }
 
     /**
      * Format the given playResult to a level text.
