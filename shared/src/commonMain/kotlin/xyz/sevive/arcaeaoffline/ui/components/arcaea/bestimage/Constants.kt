@@ -97,14 +97,14 @@ internal object ArcaeaBestImageCardTextStyles {
             fontFeatureSettings = "tnum",
         )
 
-    val indexNew
+    val index
         @Composable
         get() =
             TextStyle(
-                fontSize = 58.sp,
-                lineHeight = 52.sp,
+                fontSize = 64.sp,
+                lineHeight = 60.sp,
                 fontWeight = FontWeight.Black,
                 fontFeatureSettings = "tnum",
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.065f),
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f),
             )
 }

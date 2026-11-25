@@ -144,12 +144,19 @@ fun BestImageComponent(
     ) {
         Box {
             Text(
-                text = "#$index",
+                text =
+                    buildAnnotatedString {
+                        withStyle(ArcaeaBestImageCardTextStyles.index.copy(fontSize = 48.sp).toSpanStyle()) {
+                            append("#")
+                        }
+                        withStyle(ArcaeaBestImageCardTextStyles.index.toSpanStyle()) {
+                            append(index.toString().padStart(2, '0'))
+                        }
+                    },
                 modifier =
                     Modifier
                         .align(Alignment.BottomEnd)
                         .offset(x = 4.dp, y = 10.dp),
-                style = ArcaeaBestImageCardTextStyles.indexNew,
                 softWrap = false,
             )
 
