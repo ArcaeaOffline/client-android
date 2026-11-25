@@ -92,7 +92,7 @@ object ArcaeaFormatters {
         ratingClassDisplay.toShortDisplayString()
     }
 
-    internal fun constantTextParts(
+    fun constantTextParts(
         ratingClassDisplay: ArcaeaRatingClassDisplay,
         constant: Int,
         short: Boolean = false,
@@ -140,24 +140,36 @@ object ArcaeaFormatters {
         )
 
     fun ratingOrConstantTextParts(
-        difficultyWithSong: DifficultyWithSong,
-        constant: Int = 0,
+        ratingClassDisplay: ArcaeaRatingClassDisplay,
+        rating: Int,
+        ratingPlus: Boolean,
+        constant: Int? = null,
         short: Boolean = false,
-    ): RatingTextParts {
-        val ratingClassDisplay = ArcaeaRatingClassDisplay.of(difficultyWithSong.ratingClass, difficultyWithSong.ratingClassAlias)
-        return if (constant > 0) {
-            constantTextParts(
-                ratingClassDisplay = ratingClassDisplay,
-                constant = constant,
-                short = short,
-            )
-        } else {
-            ratingTextParts(
-                ratingClassDisplay = ratingClassDisplay,
-                rating = difficultyWithSong.rating,
-                ratingPlus = difficultyWithSong.ratingPlus,
-                short = short,
-            )
-        }
+    ) = if (constant != null && constant > 0) {
+        constantTextParts(
+            ratingClassDisplay = ratingClassDisplay,
+            constant = constant,
+            short = short,
+        )
+    } else {
+        ratingTextParts(
+            ratingClassDisplay = ratingClassDisplay,
+            rating = rating,
+            ratingPlus = ratingPlus,
+            short = short,
+        )
     }
+
+    fun ratingOrConstantTextParts(
+        difficultyWithSong: DifficultyWithSong,
+        constant: Int? = null,
+        short: Boolean = false,
+    ): RatingTextParts =
+        ratingOrConstantTextParts(
+            ratingClassDisplay = ArcaeaRatingClassDisplay.of(difficultyWithSong.ratingClass, difficultyWithSong.ratingClassAlias),
+            rating = difficultyWithSong.rating,
+            ratingPlus = difficultyWithSong.ratingPlus,
+            constant = constant,
+            short = short,
+        )
 }

@@ -33,6 +33,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.materialkolor.hct.Hct
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -41,8 +42,8 @@ import xyz.sevive.arcaeaoffline.core.constants.ArcaeaPlayResultClearType
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaPlayResultModifier
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClass
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClassDisplay
+import xyz.sevive.arcaeaoffline.core.constants.ArcaeaScoringMode
 import xyz.sevive.arcaeaoffline.core.database.entities.ChartInfo
-import xyz.sevive.arcaeaoffline.core.database.entities.DifficultyWithSong
 import xyz.sevive.arcaeaoffline.core.database.entities.PlayResult
 import xyz.sevive.arcaeaoffline.core.database.entities.PlayResultCalculated
 import xyz.sevive.arcaeaoffline.ui.components.rememberRatingClassAccent
@@ -118,18 +119,20 @@ private fun DetailLabelValue(
 fun BestImageComponent(
     index: Int,
     playResultCalculated: PlayResultCalculated,
-    difficultyWithSong: DifficultyWithSong,
+    ratingClassAlias: Int?,
+    scoringMode: ArcaeaScoringMode,
+    title: String,
+    artist: String,
     modifier: Modifier = Modifier,
 ) {
+    val ratingClassDisplay = ArcaeaRatingClassDisplay.of(playResultCalculated.ratingClass, ratingClassAlias)
     val (ratingClass, value) =
-        ArcaeaFormatters.ratingOrConstantTextParts(difficultyWithSong, playResultCalculated.chartInfo.constant, short = true)
-    val accent =
-        rememberRatingClassAccent(
-            ArcaeaRatingClassDisplay.of(
-                difficultyWithSong.ratingClass,
-                difficultyWithSong.ratingClassAlias,
-            ),
+        ArcaeaFormatters.constantTextParts(
+            ratingClassDisplay,
+            constant = playResultCalculated.chartInfo.constant,
+            short = true,
         )
+    val accent = rememberRatingClassAccent(ratingClassDisplay)
     val datetimeFormatter = remember { LocalDateTime.Formats.ISO }
     val secondaryColor = MaterialTheme.colorScheme.onSurfaceVariant
 
@@ -164,13 +167,13 @@ fun BestImageComponent(
                             verticalArrangement = Arrangement.spacedBy(2.dp),
                         ) {
                             Text(
-                                difficultyWithSong.title,
+                                title,
                                 style = ArcaeaBestImageCardTextStyles.title,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
                             Text(
-                                difficultyWithSong.artist,
+                                artist,
                                 style = ArcaeaBestImageCardTextStyles.artist,
                                 color = secondaryColor,
                                 maxLines = 1,
@@ -221,7 +224,15 @@ fun BestImageComponent(
                                 append("PTT ")
                             }
                             withStyle(ArcaeaBestImageCardTextStyles.potential.toSpanStyle()) {
-                                append(ArcaeaFormatters.potentialToText(playResultCalculated.playRating))
+                                append(
+                                    ArcaeaFormatters.potentialToText(
+                                        if (scoringMode == ArcaeaScoringMode.B30_R10) {
+                                            playResultCalculated.playRating
+                                        } else {
+                                            playResultCalculated.playRatingWithClearBonus
+                                        },
+                                    ),
+                                )
                             }
                         },
                         Modifier.alignByBaseline(),
@@ -268,6 +279,10 @@ private fun BestImageComponentPreview() {
             BestImageComponent(
                 index = 1,
                 modifier = Modifier.width(300.dp),
+                ratingClassAlias = null,
+                scoringMode = ArcaeaScoringMode.B50,
+                title = "Very very loooooooooooooooooong title",
+                artist = "ArtistLooooong1 feat. ArtistLoooooooooooooooooooooooooooooong2",
                 playResultCalculated =
                     PlayResultCalculated(
                         playResult =
@@ -293,16 +308,6 @@ private fun BestImageComponentPreview() {
                                 notes = 2221,
                                 constant = 120,
                             ),
-                    ),
-                difficultyWithSong =
-                    DifficultyWithSong(
-                        songId = "testify",
-                        ratingClass = ArcaeaRatingClass.BEYOND,
-                        ratingClassAlias = null,
-                        rating = 12,
-                        ratingPlus = false,
-                        title = "Very very loooooooooooooooooong title",
-                        artist = "ArtistLooooong1 feat. ArtistLoooooooooooooooooooooooooooooong2",
                     ),
             )
         }

@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import xyz.sevive.arcaeaoffline.core.constants.ArcaeaScoringMode
 import xyz.sevive.arcaeaoffline.core.database.entities.DifficultyWithSong
 import xyz.sevive.arcaeaoffline.core.database.entities.PlayResultCalculated
 import kotlin.math.ceil
@@ -22,10 +23,17 @@ import kotlin.math.ceil
 fun BestImageRenderer(
     playResultsCalculated: List<PlayResultCalculated>,
     difficultyWithSongs: List<DifficultyWithSong>,
+    scoringMode: ArcaeaScoringMode,
 ) {
     val items =
         remember(playResultsCalculated) {
-            playResultsCalculated.sortedByDescending { it.playRating }
+            playResultsCalculated.sortedByDescending {
+                if (scoringMode == ArcaeaScoringMode.B30_R10) {
+                    it.playRating
+                } else {
+                    it.playRatingWithClearBonus
+                }
+            }
         }
 
     val dwsMap =
@@ -54,10 +62,15 @@ fun BestImageRenderer(
                     .padding(16.dp),
         ) {
             items.forEachIndexed { i, prc ->
+                val dws = dwsMap[prc.songId to prc.ratingClass]
+
                 BestImageComponent(
-                    i + 1,
-                    prc,
-                    dwsMap[prc.songId to prc.ratingClass]!!,
+                    index = i + 1,
+                    playResultCalculated = prc,
+                    ratingClassAlias = dws?.ratingClassAlias,
+                    scoringMode = scoringMode,
+                    title = dws?.title ?: prc.songId,
+                    artist = dws?.artist ?: "-",
                 )
             }
         }
