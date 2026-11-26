@@ -84,7 +84,7 @@ private fun ClearTypeBadge(
             clearType?.toShortDisplayString() ?: "?",
             Modifier.padding(vertical = 2.dp).align(Alignment.Center),
             color = textColor,
-            style = ArcaeaBestImageCardTextStyles.pfl,
+            style = BestImageResultCardStyles.pfl,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
             softWrap = false,
@@ -99,7 +99,7 @@ private fun DetailLabelValue(
     value: Int?,
     labelColor: Color,
 ) {
-    val baseStyle = ArcaeaBestImageCardTextStyles.pfl
+    val baseStyle = BestImageResultCardStyles.pfl
 
     Text(
         buildAnnotatedString {
@@ -116,7 +116,7 @@ private fun DetailLabelValue(
 }
 
 @Composable
-fun BestImageComponent(
+fun BestImageResultCard(
     index: Int,
     playResultCalculated: PlayResultCalculated,
     ratingClassAlias: Int?,
@@ -146,10 +146,10 @@ fun BestImageComponent(
             Text(
                 text =
                     buildAnnotatedString {
-                        withStyle(ArcaeaBestImageCardTextStyles.index.copy(fontSize = 48.sp).toSpanStyle()) {
+                        withStyle(BestImageResultCardStyles.index.copy(fontSize = 48.sp).toSpanStyle()) {
                             append("#")
                         }
-                        withStyle(ArcaeaBestImageCardTextStyles.index.toSpanStyle()) {
+                        withStyle(BestImageResultCardStyles.index.toSpanStyle()) {
                             append(index.toString().padStart(2, '0'))
                         }
                     },
@@ -164,8 +164,8 @@ fun BestImageComponent(
                 Box(Modifier.background(accent.backgroundBrush)) {
                     Row(
                         Modifier.padding(
-                            horizontal = ArcaeaBestImageCardTextStyles.horizontalPadding,
-                            vertical = ArcaeaBestImageCardTextStyles.verticalPadding,
+                            horizontal = BestImageResultCardStyles.horizontalPadding,
+                            vertical = BestImageResultCardStyles.verticalPadding,
                         ),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -175,13 +175,13 @@ fun BestImageComponent(
                         ) {
                             Text(
                                 title,
-                                style = ArcaeaBestImageCardTextStyles.title,
+                                style = BestImageResultCardStyles.title,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
                             Text(
                                 artist,
-                                style = ArcaeaBestImageCardTextStyles.artist,
+                                style = BestImageResultCardStyles.artist,
                                 color = secondaryColor,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -196,13 +196,13 @@ fun BestImageComponent(
                         ) {
                             Text(
                                 value,
-                                style = ArcaeaBestImageCardTextStyles.title.copy(fontFeatureSettings = "tnum"),
+                                style = BestImageResultCardStyles.title.copy(fontFeatureSettings = "tnum"),
                                 color = accent.textColor,
                                 softWrap = false,
                             )
                             Text(
                                 ratingClass,
-                                style = ArcaeaBestImageCardTextStyles.artist.copy(fontWeight = FontWeight.SemiBold),
+                                style = BestImageResultCardStyles.artist.copy(fontWeight = FontWeight.SemiBold),
                                 color = accent.textColor.copy(alpha = 0.85f),
                                 softWrap = false,
                             )
@@ -212,25 +212,25 @@ fun BestImageComponent(
 
                 Row(
                     Modifier
-                        .padding(horizontal = ArcaeaBestImageCardTextStyles.horizontalPadding)
+                        .padding(horizontal = BestImageResultCardStyles.horizontalPadding)
                         .padding(top = 12.dp, bottom = 8.dp),
                 ) {
                     Text(
                         ArcaeaFormatters.score(playResultCalculated.score),
                         Modifier.weight(1f).alignByBaseline(),
-                        style = ArcaeaBestImageCardTextStyles.score,
+                        style = BestImageResultCardStyles.score,
                     )
 
                     Text(
                         buildAnnotatedString {
                             withStyle(
-                                ArcaeaBestImageCardTextStyles.artist
+                                BestImageResultCardStyles.artist
                                     .toSpanStyle()
                                     .copy(color = secondaryColor, fontWeight = FontWeight.Medium),
                             ) {
                                 append("PTT ")
                             }
-                            withStyle(ArcaeaBestImageCardTextStyles.potential.toSpanStyle()) {
+                            withStyle(BestImageResultCardStyles.potential.toSpanStyle()) {
                                 append(
                                     ArcaeaFormatters.potentialToText(
                                         if (scoringMode == ArcaeaScoringMode.B30_R10) {
@@ -248,7 +248,7 @@ fun BestImageComponent(
 
                 Row(
                     Modifier
-                        .padding(horizontal = ArcaeaBestImageCardTextStyles.horizontalPadding)
+                        .padding(horizontal = BestImageResultCardStyles.horizontalPadding)
                         .padding(bottom = 10.dp),
                     verticalAlignment = Alignment.Bottom,
                 ) {
@@ -266,7 +266,7 @@ fun BestImageComponent(
                             playResultCalculated.date?.let { date ->
                                 datetimeFormatter.format(date.toLocalDateTime(TimeZone.currentSystemDefault()))
                             } ?: "No date",
-                            style = ArcaeaBestImageCardTextStyles.pfl,
+                            style = BestImageResultCardStyles.pfl,
                             color = secondaryColor.copy(alpha = 0.7f),
                         )
                     }
@@ -280,10 +280,10 @@ fun BestImageComponent(
 
 @Preview
 @Composable
-private fun BestImageComponentPreview() {
+private fun BestImageResultCardPreview() {
     ArcaeaOfflineTheme {
         Surface {
-            BestImageComponent(
+            BestImageResultCard(
                 index = 1,
                 modifier = Modifier.width(300.dp),
                 ratingClassAlias = null,

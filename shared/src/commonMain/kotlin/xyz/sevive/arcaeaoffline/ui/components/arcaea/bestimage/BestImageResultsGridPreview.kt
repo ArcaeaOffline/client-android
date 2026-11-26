@@ -1132,10 +1132,10 @@ private val previewBestEntries =
 @Preview(name = "Light", widthDp = 1600, heightDp = 1600)
 @Preview(name = "Dark", widthDp = 1600, heightDp = 1600, uiMode = UI_MODE_NIGHT_YES or UI_MODE_TYPE_NORMAL)
 @Composable
-private fun BestImageRendererPreview() {
+private fun BestImageResultsGridPreview() {
     ArcaeaOfflineTheme {
         Surface {
-            BestImageRenderer(
+            BestImageResultsGrid(
                 playResultsCalculated =
                     previewBestEntries.map { (playResult, chartInfo, _) ->
                         PlayResultCalculated(playResult = playResult, chartInfo = chartInfo)

@@ -20,7 +20,7 @@ import kotlin.math.ceil
 
 @OptIn(ExperimentalGridApi::class)
 @Composable
-fun BestImageRenderer(
+fun BestImageResultsGrid(
     playResultsCalculated: List<PlayResultCalculated>,
     difficultyWithSongs: List<DifficultyWithSong>,
     scoringMode: ArcaeaScoringMode,
@@ -64,7 +64,7 @@ fun BestImageRenderer(
             items.forEachIndexed { i, prc ->
                 val dws = dwsMap[prc.songId to prc.ratingClass]
 
-                BestImageComponent(
+                BestImageResultCard(
                     index = i + 1,
                     playResultCalculated = prc,
                     ratingClassAlias = dws?.ratingClassAlias,

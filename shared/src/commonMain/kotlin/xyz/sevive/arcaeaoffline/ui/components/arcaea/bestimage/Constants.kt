@@ -59,7 +59,7 @@ internal enum class ClearTypeBadgeColors(
     }
 }
 
-internal object ArcaeaBestImageCardTextStyles {
+internal object BestImageResultCardStyles {
     val verticalPadding = 8.dp
     val horizontalPadding = 12.dp
 
