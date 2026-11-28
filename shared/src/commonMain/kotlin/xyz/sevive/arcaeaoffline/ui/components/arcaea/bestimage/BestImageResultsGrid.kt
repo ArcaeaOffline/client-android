@@ -24,6 +24,7 @@ fun BestImageResultsGrid(
     playResultsCalculated: List<PlayResultCalculated>,
     difficultyWithSongs: List<DifficultyWithSong>,
     scoringMode: ArcaeaScoringMode,
+    modifier: Modifier = Modifier,
 ) {
     val items =
         remember(playResultsCalculated) {
@@ -57,7 +58,7 @@ fun BestImageResultsGrid(
                 columnGap(16.dp)
             },
             modifier =
-                Modifier
+                modifier
                     .background(MaterialTheme.colorScheme.surfaceContainerLow)
                     .padding(16.dp),
         ) {
