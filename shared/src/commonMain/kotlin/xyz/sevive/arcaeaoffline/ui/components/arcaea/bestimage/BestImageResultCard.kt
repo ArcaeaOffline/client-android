@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -57,18 +58,18 @@ import kotlin.uuid.Uuid
 @Composable
 private fun ClearTypeBadge(
     clearType: ArcaeaPlayResultClearType?,
+    isDark: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val colors = ClearTypeBadgeColors.of(clearType)
-    val shape = RoundedCornerShape(15.dp)
-    val isInDarkTheme = isSystemInDarkTheme()
+    val shape = RoundedCornerShape(4.dp)
     val textColor =
-        remember(colors.base, isInDarkTheme) {
+        remember(colors.base, isDark) {
             Color(
                 Hct
                     .fromInt(colors.base.toArgb())
-                    .withChroma(if (isInDarkTheme) 120.0 else 40.0)
-                    .withTone(if (isInDarkTheme) 65.0 else 40.0)
+                    .withChroma(if (isDark) 120.0 else 40.0)
+                    .withTone(if (isDark) 65.0 else 40.0)
                     .toInt(),
             )
         }
@@ -76,8 +77,9 @@ private fun ClearTypeBadge(
     Box(
         modifier
             .alpha(if (clearType == null) 0.6f else 1f)
-            .width(36.dp)
-            .background(colors.backgroundBrush, shape, if (isInDarkTheme) 0.28f else 0.16f)
+            .width(24.dp)
+            .height(24.dp)
+            .background(colors.backgroundBrush, shape, if (isDark) 0.28f else 0.14f)
             .border(1.dp, colors.backgroundBrush, shape),
     ) {
         Text(
@@ -161,7 +163,7 @@ fun BestImageResultCard(
             )
 
             Column {
-                Box(Modifier.background(accent.backgroundBrush)) {
+                Box(Modifier.background(accent.backgroundBrush, alpha = 0.616f)) {
                     Row(
                         Modifier.padding(
                             horizontal = BestImageResultCardStyles.horizontalPadding,
@@ -250,8 +252,14 @@ fun BestImageResultCard(
                     Modifier
                         .padding(horizontal = BestImageResultCardStyles.horizontalPadding)
                         .padding(bottom = 10.dp),
-                    verticalAlignment = Alignment.Bottom,
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
+                    ClearTypeBadge(
+                        clearType = playResultCalculated.clearType,
+                        isDark = isSystemInDarkTheme(),
+                    )
+
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             DetailLabelValue("P", playResultCalculated.pure, LocalArcaeaColors.current.pure)
@@ -270,8 +278,6 @@ fun BestImageResultCard(
                             color = secondaryColor.copy(alpha = 0.7f),
                         )
                     }
-
-                    ClearTypeBadge(playResultCalculated.clearType)
                 }
             }
         }
@@ -332,10 +338,18 @@ private fun ClearTypeBadgesPreview() {
                 repeat(2) { row(30.dp) }
             }) {
                 ArcaeaPlayResultClearType.entries.forEach {
-                    ClearTypeBadge(it, Modifier.gridItem(alignment = Alignment.Center))
+                    ClearTypeBadge(
+                        clearType = it,
+                        isDark = isSystemInDarkTheme(),
+                        modifier = Modifier.gridItem(alignment = Alignment.Center),
+                    )
                 }
 
-                ClearTypeBadge(null, Modifier.gridItem(alignment = Alignment.Center))
+                ClearTypeBadge(
+                    clearType = null,
+                    isDark = isSystemInDarkTheme(),
+                    modifier = Modifier.gridItem(alignment = Alignment.Center),
+                )
             }
         }
     }
