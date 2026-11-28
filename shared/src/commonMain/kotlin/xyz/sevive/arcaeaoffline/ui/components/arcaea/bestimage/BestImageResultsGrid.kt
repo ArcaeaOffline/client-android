@@ -1,11 +1,8 @@
 package xyz.sevive.arcaeaoffline.ui.components.arcaea.bestimage
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.GridTrackSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -51,16 +48,13 @@ fun BestImageResultsGrid(
             ),
     ) {
         Grid(
-            {
+            config = {
                 repeat(5) { column(300.dp) }
                 repeat(ceil(playResultsCalculated.size / 5.0).toInt()) { row(GridTrackSize.Auto) }
                 rowGap(14.dp)
                 columnGap(16.dp)
             },
-            modifier =
-                modifier
-                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                    .padding(16.dp),
+            modifier = modifier,
         ) {
             items.forEachIndexed { i, prc ->
                 val dws = dwsMap[prc.songId to prc.ratingClass]

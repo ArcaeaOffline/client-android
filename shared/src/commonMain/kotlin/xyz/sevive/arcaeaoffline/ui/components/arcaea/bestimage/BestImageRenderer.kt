@@ -1,10 +1,15 @@
 package xyz.sevive.arcaeaoffline.ui.components.arcaea.bestimage
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaScoringMode
 import xyz.sevive.arcaeaoffline.core.database.entities.DifficultyWithSong
 import xyz.sevive.arcaeaoffline.core.database.entities.PlayResultCalculated
@@ -66,21 +71,27 @@ fun ArcaeaBestImageRenderer(
     // TODO: pure/far/lost color tuning?
     // TODO: manual light/dark theme?
 
-    Column(modifier) {
-        BestImageHeader(
-            parts = headerParts,
-            modifier = Modifier.fillMaxWidth(),
-        )
+    Surface(modifier, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+        Column(
+            Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            BestImageHeader(
+                parts = headerParts,
+                modifier = Modifier.fillMaxWidth(),
+            )
 
-        BestImageResultsGrid(
-            playResultsCalculated = state.playResultsCalculated,
-            difficultyWithSongs = state.difficultyWithSongs,
-            scoringMode = state.scoringMode,
-        )
+            BestImageResultsGrid(
+                playResultsCalculated = state.playResultsCalculated,
+                difficultyWithSongs = state.difficultyWithSongs,
+                scoringMode = state.scoringMode,
+                modifier = Modifier.fillMaxWidth(),
+            )
 
-        BestImageFooter(
-            generatedAt = state.generatedAt,
-            modifier = Modifier.fillMaxWidth(),
-        )
+            BestImageFooter(
+                generatedAt = state.generatedAt,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
 }
