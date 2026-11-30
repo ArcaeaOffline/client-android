@@ -256,8 +256,8 @@ fun BestImageResultCard(
                             playResultCalculated.date?.let { date ->
                                 datetimeFormatter.format(date.toLocalDateTime(TimeZone.currentSystemDefault()))
                             } ?: "No date",
-                            style = BestImageResultCardStyles.pfl,
-                            color = secondaryColor.copy(alpha = 0.7f),
+                            style = BestImageResultCardStyles.date,
+                            color = secondaryColor,
                         )
                     }
                 }

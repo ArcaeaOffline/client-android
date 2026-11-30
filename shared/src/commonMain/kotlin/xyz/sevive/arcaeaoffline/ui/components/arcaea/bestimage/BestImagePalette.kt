@@ -69,7 +69,7 @@ data class BestImagePalette(
                 cardBackground = Color(scheme.surfaceContainerLow),
                 cardOutline = Color(scheme.outlineVariant).copy(alpha = CARD_OUTLINE_ALPHA),
                 text = onBackground,
-                textDim = Color(scheme.onSurfaceVariant),
+                textDim = Color(scheme.onSurfaceVariant).copy(alpha = TEXT_DIM_ALPHA),
                 watermark = onBackground.copy(alpha = WATERMARK_ALPHA),
                 pure = arcaea.pure,
                 far = arcaea.far,
@@ -155,5 +155,6 @@ data class BestImagePalette(
     }
 }
 
+private const val TEXT_DIM_ALPHA = 0.7f
 private const val CARD_OUTLINE_ALPHA = 0.6f
 private const val WATERMARK_ALPHA = 0.1f

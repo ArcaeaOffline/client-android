@@ -94,6 +94,7 @@ internal object BestImageResultCardStyles {
             fontWeight = FontWeight.Normal,
             fontFeatureSettings = "tnum",
         )
+    val date = pfl.copy(fontFeatureSettings = null)
 
     val index =
         TextStyle(
@@ -101,5 +102,33 @@ internal object BestImageResultCardStyles {
             lineHeight = 60.sp,
             fontWeight = FontWeight.Black,
             fontFeatureSettings = "tnum",
+        )
+}
+
+internal object BestImageHeaderStyles {
+    val playerName =
+        TextStyle(
+            fontSize = 32.sp,
+            fontWeight = FontWeight.Bold,
+        )
+
+    val label =
+        TextStyle(
+            fontSize = BestImageResultCardStyles.title.fontSize,
+            fontWeight = FontWeight.Normal,
+        )
+
+    val value =
+        TextStyle(
+            fontSize = BestImageResultCardStyles.score.fontSize,
+            fontWeight = FontWeight.Bold,
+        )
+}
+
+internal object BestImageFooterStyles {
+    val default =
+        TextStyle(
+            fontSize = BestImageResultCardStyles.pfl.fontSize,
+            fontWeight = FontWeight.Normal,
         )
 }

@@ -33,39 +33,34 @@ fun ArcaeaBestImageRenderer(
 ) {
     BestImageTheme(style) {
         val headerParts =
-            remember(state.playerName, state.scoringMode, state.potentialGroups) {
-                val base = mutableListOf(BestImageHeaderPart(label = "Player", value = state.playerName, isNumeric = false))
-
-                base +=
-                    if (state.scoringMode == ArcaeaScoringMode.B50) {
-                        listOf(
-                            BestImageHeaderPart(
-                                label = "B10",
-                                value = ArcaeaFormatters.potentialToText(state.potentialGroups.b10.total / 10.0),
-                                isNumeric = true,
-                            ),
-                            BestImageHeaderPart(
-                                label = "B50",
-                                value = ArcaeaFormatters.potentialToText(state.potentialGroups.b50.total / 50.0),
-                                isNumeric = true,
-                            ),
-                        )
-                    } else {
-                        listOf(
-                            BestImageHeaderPart(
-                                label = "B30",
-                                value = ArcaeaFormatters.potentialToText(state.potentialGroups.b30.total / 30.0),
-                                isNumeric = true,
-                            ),
-                            BestImageHeaderPart(
-                                label = "R10",
-                                value = ArcaeaFormatters.potentialToText(state.potentialGroups.r10.total / 10.0),
-                                isNumeric = true,
-                            ),
-                        )
-                    }
-
-                base.toList()
+            remember(state.scoringMode, state.potentialGroups) {
+                if (state.scoringMode == ArcaeaScoringMode.B50) {
+                    listOf(
+                        BestImageHeaderPart(
+                            label = "B10",
+                            value = ArcaeaFormatters.potentialToText(state.potentialGroups.b10.total / 10.0),
+                            isNumeric = true,
+                        ),
+                        BestImageHeaderPart(
+                            label = "B50",
+                            value = ArcaeaFormatters.potentialToText(state.potentialGroups.b50.total / 50.0),
+                            isNumeric = true,
+                        ),
+                    )
+                } else {
+                    listOf(
+                        BestImageHeaderPart(
+                            label = "B30",
+                            value = ArcaeaFormatters.potentialToText(state.potentialGroups.b30.total / 30.0),
+                            isNumeric = true,
+                        ),
+                        BestImageHeaderPart(
+                            label = "R10",
+                            value = ArcaeaFormatters.potentialToText(state.potentialGroups.r10.total / 10.0),
+                            isNumeric = true,
+                        ),
+                    )
+                }
             }
 
         // TODO: pure/far/lost color tuning?
@@ -76,6 +71,7 @@ fun ArcaeaBestImageRenderer(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 BestImageHeader(
+                    playerName = state.playerName,
                     parts = headerParts,
                     modifier = Modifier.fillMaxWidth(),
                 )

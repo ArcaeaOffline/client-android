@@ -22,20 +22,35 @@ internal data class BestImageHeaderPart(
 
 @Composable
 internal fun BestImageHeader(
+    playerName: String,
     parts: List<BestImageHeaderPart>,
     modifier: Modifier = Modifier,
 ) {
-    Row(
+    Column(
         modifier,
-        horizontalArrangement = Arrangement.spacedBy(20.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        parts.forEach {
-            Row(verticalAlignment = Alignment.Top) {
-                VerticalDivider(Modifier.height(24.dp).padding(end = 8.dp))
+        Text(playerName, style = BestImageHeaderStyles.playerName)
 
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            parts.forEachIndexed { i, it ->
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(it.label, style = BestImageResultCardStyles.artist)
-                    Text(it.value, style = BestImageResultCardStyles.title.copy(fontFeatureSettings = if (it.isNumeric) "tnum" else null))
+                    Text(
+                        it.label,
+                        style = BestImageHeaderStyles.label,
+                        color = BestImagePalette.current.textDim,
+                    )
+                    Text(
+                        it.value,
+                        style = BestImageHeaderStyles.value.copy(fontFeatureSettings = if (it.isNumeric) "tnum" else null),
+                    )
+                }
+
+                if (i < parts.size - 1) {
+                    VerticalDivider(Modifier.height(36.dp))
                 }
             }
         }
@@ -48,11 +63,12 @@ private fun BestImageHeaderPreview() {
     BestImageTheme(BestImageThemeConfig(isDark = false)) {
         Surface {
             BestImageHeader(
-                listOf(
-                    BestImageHeaderPart(label = "Player", value = "283375", isNumeric = false),
-                    BestImageHeaderPart(label = "B50", value = "12.345", isNumeric = true),
-                    BestImageHeaderPart(label = "Wow", value = "testing", isNumeric = false),
-                ),
+                playerName = "283375",
+                parts =
+                    listOf(
+                        BestImageHeaderPart(label = "B50", value = "12.345", isNumeric = true),
+                        BestImageHeaderPart(label = "Wow", value = "testing", isNumeric = false),
+                    ),
                 Modifier.padding(8.dp),
             )
         }
