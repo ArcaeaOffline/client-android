@@ -1,0 +1,159 @@
+package xyz.sevive.arcaeaoffline.ui.components.arcaea.bestimage
+
+import androidx.compose.runtime.Immutable
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import com.materialkolor.blend.Blend
+import com.materialkolor.dynamiccolor.ColorSpec
+import com.materialkolor.hct.Hct
+import com.materialkolor.scheme.SchemeVibrant
+import xyz.sevive.arcaeaoffline.core.constants.ArcaeaPlayResultClearType
+import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClassDisplay
+import xyz.sevive.arcaeaoffline.ui.components.RatingClassAccent
+import xyz.sevive.arcaeaoffline.ui.theme.ArcaeaColors
+
+/**
+ * The user-selectable theme of a best image render.
+ *
+ * @param isDark Light or dark render mode.
+ * @param seed Seed color of the Material dynamic scheme built by [BestImagePalette.of].
+ */
+@Immutable
+data class BestImageThemeConfig(
+    val isDark: Boolean,
+    val seed: Color = Color(0xFF6750A4),
+)
+
+@Immutable
+data class ClearTypeBadgeStyle(
+    val fillBrush: Brush,
+    /** Full-opacity gradient for the border. */
+    val borderBrush: Brush,
+    val textColor: Color,
+)
+
+/** The resolved color set of a best image render. See [of] for the derivation. */
+@Immutable
+data class BestImagePalette(
+    /** Whole-image background color. */
+    val background: Color,
+    val cardBackground: Color,
+    val cardOutline: Color,
+    val text: Color,
+    /** Secondary text. */
+    val textDim: Color,
+    val watermark: Color,
+    val pure: Color,
+    val far: Color,
+    val lost: Color,
+    val ratingAccents: Map<ArcaeaRatingClassDisplay, RatingClassAccent>,
+    val clearTypeBadges: Map<ArcaeaPlayResultClearType?, ClearTypeBadgeStyle>,
+) {
+    companion object {
+        /** Resolves every color from [config]. */
+        fun of(config: BestImageThemeConfig): BestImagePalette {
+            val seedHct = Hct.fromInt(config.seed.toArgb())
+            val scheme =
+                SchemeVibrant(
+                    sourceColorHct = seedHct,
+                    isDark = config.isDark,
+                    contrastLevel = 0.0,
+                    specVersion = ColorSpec.SpecVersion.SPEC_2025,
+                )
+            val onBackground = Color(scheme.onSurface)
+            val arcaea = if (config.isDark) ArcaeaColors.Dark else ArcaeaColors.Light
+
+            return BestImagePalette(
+                background = Color(scheme.surfaceContainer),
+                cardBackground = Color(scheme.surfaceContainerLow),
+                cardOutline = Color(scheme.outlineVariant).copy(alpha = CARD_OUTLINE_ALPHA),
+                text = onBackground,
+                textDim = Color(scheme.onSurfaceVariant),
+                watermark = onBackground.copy(alpha = WATERMARK_ALPHA),
+                pure = arcaea.pure,
+                far = arcaea.far,
+                lost = arcaea.lost,
+                ratingAccents =
+                    ArcaeaRatingClassDisplay.entries.associateWith { ratingClassAccent(it, config, seedHct) },
+                clearTypeBadges = clearTypeBadgeStyles(config),
+            )
+        }
+
+        private fun ratingClassAccent(
+            display: ArcaeaRatingClassDisplay,
+            config: BestImageThemeConfig,
+            seedHct: Hct,
+        ): RatingClassAccent {
+            val arcaea = if (config.isDark) ArcaeaColors.Dark else ArcaeaColors.Light
+            val source =
+                when (display) {
+                    ArcaeaRatingClassDisplay.PAST -> arcaea.past
+                    ArcaeaRatingClassDisplay.PRESENT -> arcaea.present
+                    ArcaeaRatingClassDisplay.FUTURE -> arcaea.future
+                    ArcaeaRatingClassDisplay.BEYOND -> arcaea.beyond
+                    ArcaeaRatingClassDisplay.ETERNAL -> arcaea.eternal
+                    ArcaeaRatingClassDisplay.INSCRIBED -> arcaea.inscribed
+                }
+
+            // Harmonize the class color toward the seed hue so strongly-tinted seeds do not fight
+            // the accent.
+            val hct = Blend.harmonize(Hct.fromInt(source.toArgb()), seedHct)
+            val accentColor = Color(hct.toInt())
+            val textColor = Color(hct.withTone(if (config.isDark) 80.0 else 32.0).toInt())
+            val brush =
+                if (config.isDark) {
+                    val backgroundEnd = Color(hct.withTone(20.0).toInt())
+                    Brush.horizontalGradient(
+                        0.48f to backgroundEnd.copy(alpha = 0f),
+                        0.68f to backgroundEnd.copy(alpha = 0.12f),
+                        0.84f to backgroundEnd.copy(alpha = 0.45f),
+                        0.94f to backgroundEnd.copy(alpha = 0.78f),
+                        1.00f to backgroundEnd.copy(alpha = 0.90f),
+                    )
+                } else {
+                    Brush.horizontalGradient(
+                        0.00f to accentColor.copy(alpha = 0f),
+                        0.40f to accentColor.copy(alpha = 0f),
+                        1.00f to accentColor.copy(alpha = 0.22f),
+                    )
+                }
+
+            return RatingClassAccent(brush, textColor)
+        }
+
+        private fun clearTypeBadgeStyles(config: BestImageThemeConfig): Map<ArcaeaPlayResultClearType?, ClearTypeBadgeStyle> =
+            buildMap {
+                ArcaeaPlayResultClearType.entries.forEach {
+                    put(it, clearTypeBadgeStyle(ClearTypeBadgeColors.of(it), config.isDark))
+                }
+                put(null, clearTypeBadgeStyle(ClearTypeBadgeColors.UNKNOWN, config.isDark))
+            }
+
+        private fun clearTypeBadgeStyle(
+            colors: ClearTypeBadgeColors,
+            isDark: Boolean,
+        ): ClearTypeBadgeStyle {
+            val textColor =
+                Color(
+                    Hct
+                        .fromInt(colors.base.toArgb())
+                        .withChroma(if (isDark) 120.0 else 40.0)
+                        .withTone(if (isDark) 65.0 else 40.0)
+                        .toInt(),
+                )
+            // The gradients are game-identity colors and intentionally stay unchanged. Only the
+            // fill alpha adapts to the mode.
+            val fillAlpha = if (isDark) 0.28f else 0.14f
+
+            return ClearTypeBadgeStyle(
+                fillBrush = Brush.verticalGradient(colors.gradient.map { it.copy(alpha = it.alpha * fillAlpha) }),
+                borderBrush = Brush.verticalGradient(colors.gradient),
+                textColor = textColor,
+            )
+        }
+    }
+}
+
+private const val CARD_OUTLINE_ALPHA = 0.6f
+private const val WATERMARK_ALPHA = 0.1f

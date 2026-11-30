@@ -12,7 +12,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
-import xyz.sevive.arcaeaoffline.ui.theme.ArcaeaOfflineTheme
 import kotlin.time.Instant
 
 @Composable
@@ -36,10 +35,10 @@ internal fun BestImageFooter(
     }
 }
 
-@Preview(widthDp = 800)
+@Preview(widthDp = 800, name = "Light", group = "BestImage")
 @Composable
 private fun BestImageFooterPreview() {
-    ArcaeaOfflineTheme {
+    BestImageTheme(BestImageThemeConfig(isDark = false)) {
         Surface {
             BestImageFooter(
                 generatedAt = Instant.fromEpochSeconds(283375),

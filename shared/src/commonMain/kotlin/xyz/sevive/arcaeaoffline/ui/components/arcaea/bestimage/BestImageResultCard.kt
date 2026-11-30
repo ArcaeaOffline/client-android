@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,16 +25,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.materialkolor.hct.Hct
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
@@ -47,45 +43,30 @@ import xyz.sevive.arcaeaoffline.core.constants.ArcaeaScoringMode
 import xyz.sevive.arcaeaoffline.core.database.entities.ChartInfo
 import xyz.sevive.arcaeaoffline.core.database.entities.PlayResult
 import xyz.sevive.arcaeaoffline.core.database.entities.PlayResultCalculated
-import xyz.sevive.arcaeaoffline.ui.components.rememberRatingClassAccent
 import xyz.sevive.arcaeaoffline.ui.helpers.ArcaeaFormatters
-import xyz.sevive.arcaeaoffline.ui.theme.ArcaeaOfflineTheme
-import xyz.sevive.arcaeaoffline.ui.theme.LocalArcaeaColors
-import xyz.sevive.arcaeaoffline.ui.theme.isSystemInDarkTheme
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 
 @Composable
 private fun ClearTypeBadge(
     clearType: ArcaeaPlayResultClearType?,
-    isDark: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val colors = ClearTypeBadgeColors.of(clearType)
+    val style = BestImagePalette.current.clearTypeBadges.getValue(clearType)
     val shape = RoundedCornerShape(4.dp)
-    val textColor =
-        remember(colors.base, isDark) {
-            Color(
-                Hct
-                    .fromInt(colors.base.toArgb())
-                    .withChroma(if (isDark) 120.0 else 40.0)
-                    .withTone(if (isDark) 65.0 else 40.0)
-                    .toInt(),
-            )
-        }
 
     Box(
         modifier
             .alpha(if (clearType == null) 0.6f else 1f)
             .width(24.dp)
             .height(24.dp)
-            .background(colors.backgroundBrush, shape, if (isDark) 0.28f else 0.14f)
-            .border(1.dp, colors.backgroundBrush, shape),
+            .background(style.fillBrush, shape)
+            .border(1.dp, style.borderBrush, shape),
     ) {
         Text(
             clearType?.toShortDisplayString() ?: "?",
             Modifier.padding(vertical = 2.dp).align(Alignment.Center),
-            color = textColor,
+            color = style.textColor,
             style = BestImageResultCardStyles.pfl,
             fontWeight = FontWeight.Bold,
             maxLines = 1,
@@ -134,15 +115,16 @@ fun BestImageResultCard(
             constant = playResultCalculated.chartInfo.constant,
             short = true,
         )
-    val accent = rememberRatingClassAccent(ratingClassDisplay)
+    val palette = BestImagePalette.current
+    val accent = palette.ratingAccents.getValue(ratingClassDisplay)
     val datetimeFormatter = remember { LocalDateTime.Formats.ISO }
-    val secondaryColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val secondaryColor = palette.textDim
 
     Card(
         modifier = modifier,
         shape = RoundedCornerShape(10.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
+        colors = CardDefaults.cardColors(containerColor = palette.cardBackground),
+        border = BorderStroke(1.dp, palette.cardOutline),
     ) {
         Box {
             Text(
@@ -160,6 +142,7 @@ fun BestImageResultCard(
                         .align(Alignment.BottomEnd)
                         .offset(x = 4.dp, y = 10.dp),
                 softWrap = false,
+                color = palette.watermark,
             )
 
             Column {
@@ -257,14 +240,13 @@ fun BestImageResultCard(
                 ) {
                     ClearTypeBadge(
                         clearType = playResultCalculated.clearType,
-                        isDark = isSystemInDarkTheme(),
                     )
 
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            DetailLabelValue("P", playResultCalculated.pure, LocalArcaeaColors.current.pure)
-                            DetailLabelValue("F", playResultCalculated.far, LocalArcaeaColors.current.far)
-                            DetailLabelValue("L", playResultCalculated.lost, LocalArcaeaColors.current.lost)
+                            DetailLabelValue("P", playResultCalculated.pure, palette.pure)
+                            DetailLabelValue("F", playResultCalculated.far, palette.far)
+                            DetailLabelValue("L", playResultCalculated.lost, palette.lost)
                             playResultCalculated.maxRecall?.let { mr ->
                                 DetailLabelValue("MR", mr, secondaryColor)
                             }
@@ -284,10 +266,27 @@ fun BestImageResultCard(
     }
 }
 
-@Preview
+@Preview(name = "Light", group = "BestImage")
 @Composable
-private fun BestImageResultCardPreview() {
-    ArcaeaOfflineTheme {
+private fun BestImageResultCardPreviewLight() {
+    BestImageResultCardPreviewContent(BestImageThemeConfig(isDark = false))
+}
+
+@Preview(name = "Dark", group = "BestImage")
+@Composable
+private fun BestImageResultCardPreviewDark() {
+    BestImageResultCardPreviewContent(BestImageThemeConfig(isDark = true))
+}
+
+@Preview(name = "Light / Custom Seed", group = "BestImage")
+@Composable
+private fun BestImageResultCardPreviewCustomSeed() {
+    BestImageResultCardPreviewContent(BestImageThemeConfig(isDark = false, seed = Color(0xFF30405A)))
+}
+
+@Composable
+private fun BestImageResultCardPreviewContent(style: BestImageThemeConfig) {
+    BestImageTheme(style) {
         Surface {
             BestImageResultCard(
                 index = 1,
@@ -327,27 +326,36 @@ private fun BestImageResultCardPreview() {
     }
 }
 
-@OptIn(ExperimentalGridApi::class)
-@PreviewLightDark
+@Preview(name = "Light", group = "BestImage")
 @Composable
-private fun ClearTypeBadgesPreview() {
-    ArcaeaOfflineTheme {
+private fun ClearTypeBadgesPreviewLight() {
+    ClearTypeBadgesPreviewContent(BestImageThemeConfig(isDark = false))
+}
+
+@Preview(name = "Dark", group = "BestImage")
+@Composable
+private fun ClearTypeBadgesPreviewDark() {
+    ClearTypeBadgesPreviewContent(BestImageThemeConfig(isDark = true))
+}
+
+@OptIn(ExperimentalGridApi::class)
+@Composable
+private fun ClearTypeBadgesPreviewContent(style: BestImageThemeConfig) {
+    BestImageTheme(style) {
         Surface {
             Grid({
-                repeat(4) { column(50.dp) }
-                repeat(2) { row(30.dp) }
+                repeat(4) { column(40.dp) }
+                repeat(2) { row(40.dp) }
             }) {
                 ArcaeaPlayResultClearType.entries.forEach {
                     ClearTypeBadge(
                         clearType = it,
-                        isDark = isSystemInDarkTheme(),
                         modifier = Modifier.gridItem(alignment = Alignment.Center),
                     )
                 }
 
                 ClearTypeBadge(
                     clearType = null,
-                    isDark = isSystemInDarkTheme(),
                     modifier = Modifier.gridItem(alignment = Alignment.Center),
                 )
             }

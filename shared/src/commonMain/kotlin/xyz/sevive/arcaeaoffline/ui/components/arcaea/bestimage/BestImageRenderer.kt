@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -29,69 +28,70 @@ data class ArcaeaBestImageRendererState(
 @Composable
 fun ArcaeaBestImageRenderer(
     state: ArcaeaBestImageRendererState,
+    style: BestImageThemeConfig,
     modifier: Modifier = Modifier,
 ) {
-    val headerParts =
-        remember(state.playerName, state.scoringMode, state.potentialGroups) {
-            val base = mutableListOf(BestImageHeaderPart(label = "Player", value = state.playerName, isNumeric = false))
+    BestImageTheme(style) {
+        val headerParts =
+            remember(state.playerName, state.scoringMode, state.potentialGroups) {
+                val base = mutableListOf(BestImageHeaderPart(label = "Player", value = state.playerName, isNumeric = false))
 
-            base +=
-                if (state.scoringMode == ArcaeaScoringMode.B50) {
-                    listOf(
-                        BestImageHeaderPart(
-                            label = "B10",
-                            value = ArcaeaFormatters.potentialToText(state.potentialGroups.b10.total / 10.0),
-                            isNumeric = true,
-                        ),
-                        BestImageHeaderPart(
-                            label = "B50",
-                            value = ArcaeaFormatters.potentialToText(state.potentialGroups.b50.total / 50.0),
-                            isNumeric = true,
-                        ),
-                    )
-                } else {
-                    listOf(
-                        BestImageHeaderPart(
-                            label = "B30",
-                            value = ArcaeaFormatters.potentialToText(state.potentialGroups.b30.total / 30.0),
-                            isNumeric = true,
-                        ),
-                        BestImageHeaderPart(
-                            label = "R10",
-                            value = ArcaeaFormatters.potentialToText(state.potentialGroups.r10.total / 10.0),
-                            isNumeric = true,
-                        ),
-                    )
-                }
+                base +=
+                    if (state.scoringMode == ArcaeaScoringMode.B50) {
+                        listOf(
+                            BestImageHeaderPart(
+                                label = "B10",
+                                value = ArcaeaFormatters.potentialToText(state.potentialGroups.b10.total / 10.0),
+                                isNumeric = true,
+                            ),
+                            BestImageHeaderPart(
+                                label = "B50",
+                                value = ArcaeaFormatters.potentialToText(state.potentialGroups.b50.total / 50.0),
+                                isNumeric = true,
+                            ),
+                        )
+                    } else {
+                        listOf(
+                            BestImageHeaderPart(
+                                label = "B30",
+                                value = ArcaeaFormatters.potentialToText(state.potentialGroups.b30.total / 30.0),
+                                isNumeric = true,
+                            ),
+                            BestImageHeaderPart(
+                                label = "R10",
+                                value = ArcaeaFormatters.potentialToText(state.potentialGroups.r10.total / 10.0),
+                                isNumeric = true,
+                            ),
+                        )
+                    }
 
-            base.toList()
-        }
+                base.toList()
+            }
 
-    // TODO: custom text/bg color through LocalXxx...?
-    // TODO: pure/far/lost color tuning?
-    // TODO: manual light/dark theme?
+        // TODO: pure/far/lost color tuning?
 
-    Surface(modifier, color = MaterialTheme.colorScheme.surfaceContainerLow) {
-        Column(
-            Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            BestImageHeader(
-                parts = headerParts,
-                modifier = Modifier.fillMaxWidth(),
-            )
+        Surface(modifier, color = BestImagePalette.current.background) {
+            Column(
+                Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                BestImageHeader(
+                    parts = headerParts,
+                    modifier = Modifier.fillMaxWidth(),
+                )
 
-            BestImageResultsGrid(
-                playResultsCalculated = state.playResultsCalculated,
-                difficultyWithSongs = state.difficultyWithSongs,
-                scoringMode = state.scoringMode,
-                modifier = Modifier.fillMaxWidth(),
-            )
+                BestImageResultsGrid(
+                    playResultsCalculated = state.playResultsCalculated,
+                    difficultyWithSongs = state.difficultyWithSongs,
+                    scoringMode = state.scoringMode,
+                    modifier = Modifier.fillMaxWidth(),
+                )
 
-            BestImageFooter(
-                generatedAt = state.generatedAt,
-                modifier = Modifier.fillMaxWidth(),
-            )
+                BestImageFooter(
+                    generatedAt = state.generatedAt,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
     }
 }

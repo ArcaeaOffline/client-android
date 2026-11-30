@@ -13,7 +13,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import xyz.sevive.arcaeaoffline.ui.theme.ArcaeaOfflineTheme
 
 internal data class BestImageHeaderPart(
     val label: String,
@@ -43,10 +42,10 @@ internal fun BestImageHeader(
     }
 }
 
-@Preview
+@Preview(name = "Light", group = "BestImage")
 @Composable
 private fun BestImageHeaderPreview() {
-    ArcaeaOfflineTheme {
+    BestImageTheme(BestImageThemeConfig(isDark = false)) {
         Surface {
             BestImageHeader(
                 listOf(

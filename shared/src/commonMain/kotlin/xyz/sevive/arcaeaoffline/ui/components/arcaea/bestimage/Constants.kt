@@ -1,8 +1,5 @@
 package xyz.sevive.arcaeaoffline.ui.components.arcaea.bestimage
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -10,38 +7,39 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaPlayResultClearType
 
+/** Static game-identity colors of each clear type. */
 internal enum class ClearTypeBadgeColors(
     val base: Color,
-    val backgroundBrush: Brush,
+    val gradient: List<Color>,
 ) {
     TRACK_LOST(
         Color(0xFFA73E5E),
-        Brush.verticalGradient(listOf(Color(0xFF722740), Color(0xFFB44566))),
+        listOf(Color(0xFF722740), Color(0xFFB44566)),
     ),
 
     NORMAL_CLEAR(
         Color(0xFF623263),
-        Brush.verticalGradient(listOf(Color(0xFF54275A), Color(0xFF804D7A))),
+        listOf(Color(0xFF54275A), Color(0xFF804D7A)),
     ),
     EASY_CLEAR(
         Color(0xFF29707B),
-        Brush.verticalGradient(listOf(Color(0xFF16464C), Color(0xFF286E78))),
+        listOf(Color(0xFF16464C), Color(0xFF286E78)),
     ),
     HARD_CLEAR(
         Color(0xFF7D0B31),
-        Brush.verticalGradient(listOf(Color(0xFF7D0B31), Color(0xFFBD6283))),
+        listOf(Color(0xFF7D0B31), Color(0xFFBD6283)),
     ),
     FULL_RECALL(
         Color(0xFF772A7A),
-        Brush.verticalGradient(listOf(Color(0xFF52274D), Color(0xFF772979))),
+        listOf(Color(0xFF52274D), Color(0xFF772979)),
     ),
     PURE_MEMORY(
         Color(0xFF257D9B),
-        Brush.verticalGradient(listOf(Color(0xFF257D9B), Color(0xFF524C8C))),
+        listOf(Color(0xFF257D9B), Color(0xFF524C8C)),
     ),
     UNKNOWN(
         Color(0xFF9E9E9E),
-        Brush.verticalGradient(listOf(Color(0xFF9E9E9E), Color(0xFF9E9E9E))),
+        listOf(Color(0xFF9E9E9E), Color(0xFF9E9E9E)),
     ),
     ;
 
@@ -97,14 +95,11 @@ internal object BestImageResultCardStyles {
             fontFeatureSettings = "tnum",
         )
 
-    val index
-        @Composable
-        get() =
-            TextStyle(
-                fontSize = 64.sp,
-                lineHeight = 60.sp,
-                fontWeight = FontWeight.Black,
-                fontFeatureSettings = "tnum",
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f),
-            )
+    val index =
+        TextStyle(
+            fontSize = 64.sp,
+            lineHeight = 60.sp,
+            fontWeight = FontWeight.Black,
+            fontFeatureSettings = "tnum",
+        )
 }

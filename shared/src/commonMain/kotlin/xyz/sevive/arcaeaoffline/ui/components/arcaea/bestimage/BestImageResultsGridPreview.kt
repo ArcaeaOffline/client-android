@@ -13,7 +13,7 @@ import xyz.sevive.arcaeaoffline.core.database.entities.ChartInfo
 import xyz.sevive.arcaeaoffline.core.database.entities.DifficultyWithSong
 import xyz.sevive.arcaeaoffline.core.database.entities.PlayResult
 import xyz.sevive.arcaeaoffline.core.database.entities.PlayResultCalculated
-import xyz.sevive.arcaeaoffline.ui.theme.ArcaeaOfflineTheme
+import xyz.sevive.arcaeaoffline.ui.theme.isSystemInDarkTheme
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
 
@@ -1129,11 +1129,11 @@ private val previewBestEntries =
         ),
     )
 
-@Preview(name = "Light", widthDp = 1600, heightDp = 1600)
-@Preview(name = "Dark", widthDp = 1600, heightDp = 1600, uiMode = UI_MODE_NIGHT_YES or UI_MODE_TYPE_NORMAL)
+@Preview(name = "Light", widthDp = 1600, heightDp = 1600, group = "BestImage")
+@Preview(name = "Dark", widthDp = 1600, heightDp = 1600, uiMode = UI_MODE_NIGHT_YES or UI_MODE_TYPE_NORMAL, group = "BestImage")
 @Composable
 private fun BestImageResultsGridPreview() {
-    ArcaeaOfflineTheme {
+    BestImageTheme(BestImageThemeConfig(isDark = isSystemInDarkTheme())) {
         Surface {
             BestImageResultsGrid(
                 playResultsCalculated =
