@@ -11,6 +11,7 @@ import xyz.sevive.arcaeaoffline.core.constants.ArcaeaPlayResultClearType
 internal enum class ClearTypeBadgeColors(
     val base: Color,
     val gradient: List<Color>,
+    val shouldHighlight: Boolean = false,
 ) {
     TRACK_LOST(
         Color(0xFFA73E5E),
@@ -32,10 +33,12 @@ internal enum class ClearTypeBadgeColors(
     FULL_RECALL(
         Color(0xFF772A7A),
         listOf(Color(0xFF52274D), Color(0xFF772979)),
+        shouldHighlight = true,
     ),
     PURE_MEMORY(
         Color(0xFF257D9B),
         listOf(Color(0xFF257D9B), Color(0xFF524C8C)),
+        shouldHighlight = true,
     ),
     UNKNOWN(
         Color(0xFF9E9E9E),

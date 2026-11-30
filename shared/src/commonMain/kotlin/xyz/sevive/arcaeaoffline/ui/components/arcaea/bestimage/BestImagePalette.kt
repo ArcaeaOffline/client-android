@@ -28,7 +28,7 @@ data class BestImageThemeConfig(
 @Immutable
 data class ClearTypeBadgeStyle(
     val fillBrush: Brush,
-    /** Full-opacity gradient for the border. */
+    /** Border gradient, with mode-adjusted alpha. */
     val borderBrush: Brush,
     val textColor: Color,
 )
@@ -135,20 +135,29 @@ data class BestImagePalette(
             isDark: Boolean,
         ): ClearTypeBadgeStyle {
             val textColor =
-                Color(
-                    Hct
-                        .fromInt(colors.base.toArgb())
-                        .withChroma(if (isDark) 120.0 else 40.0)
-                        .withTone(if (isDark) 65.0 else 40.0)
-                        .toInt(),
-                )
-            // The gradients are game-identity colors and intentionally stay unchanged. Only the
-            // fill alpha adapts to the mode.
-            val fillAlpha = if (isDark) 0.28f else 0.14f
+                if (colors.shouldHighlight) {
+                    Color(Hct.fromInt(colors.base.toArgb()).withTone(95.0).toInt())
+                } else {
+                    Color(
+                        Hct
+                            .fromInt(colors.base.toArgb())
+                            .withChroma(if (isDark) 120.0 else 40.0)
+                            .withTone(if (isDark) 65.0 else 40.0)
+                            .toInt(),
+                    )
+                }
+            // The gradients are game-identity colors and intentionally stay unchanged. Only
+            // the alphas adapt to the mode.
+            val fillAlpha =
+                when {
+                    colors.shouldHighlight -> 1f
+                    else -> 0.14f
+                }
+            val borderAlpha = if (colors.shouldHighlight || !isDark) 1f else 0.6f
 
             return ClearTypeBadgeStyle(
                 fillBrush = Brush.verticalGradient(colors.gradient.map { it.copy(alpha = it.alpha * fillAlpha) }),
-                borderBrush = Brush.verticalGradient(colors.gradient),
+                borderBrush = Brush.verticalGradient(colors.gradient.map { it.copy(alpha = it.alpha * borderAlpha) }),
                 textColor = textColor,
             )
         }
