@@ -34,6 +34,7 @@ actual fun ArcaeaOfflineTheme(
         }
 
     CompositionLocalProvider(
+        LocalDarkTheme provides darkTheme,
         LocalArcaeaColors provides if (darkTheme) ArcaeaColors.Dark else ArcaeaColors.Light,
         LocalArcaeaGradeGradientColors provides if (darkTheme) ArcaeaGradeGradientColors.Dark else ArcaeaGradeGradientColors.Light,
         LocalExtendedColorScheme provides if (darkTheme) extendedDark else extendedLight,
