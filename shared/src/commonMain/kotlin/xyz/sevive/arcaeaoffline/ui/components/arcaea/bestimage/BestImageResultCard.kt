@@ -25,13 +25,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
@@ -52,7 +52,16 @@ private fun ClearTypeBadge(
     clearType: ArcaeaPlayResultClearType?,
     modifier: Modifier = Modifier,
 ) {
-    val style = BestImagePalette.current.clearTypeBadges.getValue(clearType)
+    val colors = BestImagePalette.current.clearTypeBadges.getValue(clearType)
+    val textStyle =
+        remember(colors.textColor, BestImageResultCardStyles.pfl) {
+            TextStyle(
+                color = colors.textColor,
+                fontSize = BestImageResultCardStyles.pfl.fontSize,
+                lineHeight = BestImageResultCardStyles.pfl.fontSize,
+                fontWeight = FontWeight.Bold,
+            )
+        }
     val shape = RoundedCornerShape(4.dp)
 
     Box(
@@ -60,15 +69,13 @@ private fun ClearTypeBadge(
             .alpha(if (clearType == null) 0.6f else 1f)
             .width(24.dp)
             .height(24.dp)
-            .background(style.fillBrush, shape)
-            .border(1.dp, style.borderBrush, shape),
+            .background(colors.fillBrush, shape)
+            .border(1.dp, colors.borderBrush, shape),
     ) {
         Text(
             clearType?.toShortDisplayString() ?: "?",
             Modifier.padding(vertical = 2.dp).align(Alignment.Center),
-            color = style.textColor,
-            style = BestImageResultCardStyles.pfl,
-            fontWeight = FontWeight.Bold,
+            style = textStyle,
             maxLines = 1,
             softWrap = false,
             overflow = TextOverflow.Visible,
@@ -130,10 +137,11 @@ fun BestImageResultCard(
             Text(
                 text =
                     buildAnnotatedString {
-                        withStyle(BestImageResultCardStyles.index.copy(fontSize = 48.sp).toSpanStyle()) {
+                        val baseStyle = BestImageResultCardStyles.index.toSpanStyle()
+                        withStyle(baseStyle.copy(fontSize = baseStyle.fontSize * 0.75)) {
                             append("#")
                         }
-                        withStyle(BestImageResultCardStyles.index.toSpanStyle()) {
+                        withStyle(baseStyle) {
                             append(index.toString().padStart(2, '0'))
                         }
                     },
@@ -181,13 +189,13 @@ fun BestImageResultCard(
                         ) {
                             Text(
                                 value,
-                                style = BestImageResultCardStyles.title.copy(fontFeatureSettings = "tnum"),
+                                style = BestImageResultCardStyles.ratingClassValue,
                                 color = accent.textColor,
                                 softWrap = false,
                             )
                             Text(
                                 ratingClass,
-                                style = BestImageResultCardStyles.artist.copy(fontWeight = FontWeight.SemiBold),
+                                style = BestImageResultCardStyles.ratingClassLabel,
                                 color = accent.textColor.copy(alpha = 0.85f),
                                 softWrap = false,
                             )
@@ -209,9 +217,7 @@ fun BestImageResultCard(
                     Text(
                         buildAnnotatedString {
                             withStyle(
-                                BestImageResultCardStyles.artist
-                                    .toSpanStyle()
-                                    .copy(color = secondaryColor, fontWeight = FontWeight.Medium),
+                                BestImageResultCardStyles.potentialLabel.toSpanStyle().copy(color = secondaryColor),
                             ) {
                                 append("PTT ")
                             }

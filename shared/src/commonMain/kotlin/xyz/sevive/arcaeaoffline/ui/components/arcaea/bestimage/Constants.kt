@@ -76,6 +76,9 @@ internal object BestImageResultCardStyles {
             lineHeight = 14.sp,
             fontWeight = FontWeight.Normal,
         )
+    val ratingClassValue = title.copy(fontFeatureSettings = "tnum")
+    val ratingClassLabel = artist.copy(fontWeight = FontWeight.Medium)
+
     val score =
         TextStyle(
             fontSize = 24.sp,
@@ -83,6 +86,7 @@ internal object BestImageResultCardStyles {
             fontWeight = FontWeight.Bold,
             fontFeatureSettings = "tnum",
         )
+    val potentialLabel = artist.copy(fontWeight = FontWeight.Medium)
     val potential =
         TextStyle(
             fontSize = 19.sp,
@@ -111,19 +115,19 @@ internal object BestImageResultCardStyles {
 internal object BestImageHeaderStyles {
     val playerName =
         TextStyle(
-            fontSize = 32.sp,
+            fontSize = 48.sp,
             fontWeight = FontWeight.Bold,
         )
 
     val label =
         TextStyle(
-            fontSize = BestImageResultCardStyles.title.fontSize,
+            fontSize = 24.sp,
             fontWeight = FontWeight.Normal,
         )
 
     val value =
         TextStyle(
-            fontSize = BestImageResultCardStyles.score.fontSize,
+            fontSize = 36.sp,
             fontWeight = FontWeight.Bold,
         )
 }
@@ -131,7 +135,7 @@ internal object BestImageHeaderStyles {
 internal object BestImageFooterStyles {
     val default =
         TextStyle(
-            fontSize = BestImageResultCardStyles.pfl.fontSize,
+            fontSize = 16.sp,
             fontWeight = FontWeight.Normal,
         )
 }
