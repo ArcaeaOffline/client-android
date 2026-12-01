@@ -75,7 +75,7 @@ jobs:
 
       - name: Run pi agent
         id: pi
-        uses: shaftoe/pi-coding-agent-action@e7bc21262bbc4f2b64b6e8b0eb1727aa321add80
+        uses: shaftoe/pi-coding-agent-action@6205e5af955231cf228d166be15723e73b650ec4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           provider: ${{ steps.resolve-model.outputs.provider }}
