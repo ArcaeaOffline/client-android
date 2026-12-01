@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClassDisplay
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaScoringMode
 import xyz.sevive.arcaeaoffline.core.database.entities.DifficultyWithSong
 import xyz.sevive.arcaeaoffline.core.database.entities.PlayResultCalculated
@@ -73,6 +74,20 @@ fun ArcaeaBestImageRenderer(
                 BestImageHeader(
                     playerName = state.playerName,
                     parts = headerParts,
+                    playRatings =
+                        state.playResultsCalculated.map {
+                            if (state.scoringMode == ArcaeaScoringMode.B50) {
+                                it.playRatingWithClearBonus
+                            } else {
+                                it.playRating
+                            }
+                        },
+                    ratingClassCounts =
+                        state.playResultsCalculated
+                            .groupingBy { prc ->
+                                val dws = state.difficultyWithSongs.find { it.songId == prc.songId && it.ratingClass == prc.ratingClass }
+                                ArcaeaRatingClassDisplay.of(prc.ratingClass, dws?.ratingClassAlias)
+                            }.eachCount(),
                     modifier = Modifier.fillMaxWidth(),
                 )
 

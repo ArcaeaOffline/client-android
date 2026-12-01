@@ -7,6 +7,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
+import com.patrykandpatrick.vico.compose.common.ProvideVicoTheme
+import com.patrykandpatrick.vico.compose.common.VicoTheme
 import xyz.sevive.arcaeaoffline.ui.theme.LocalDarkTheme
 import xyz.sevive.arcaeaoffline.ui.theme.darkScheme
 import xyz.sevive.arcaeaoffline.ui.theme.lightScheme
@@ -18,8 +20,8 @@ val BestImagePalette.Companion.current: BestImagePalette
     get() = LocalBestImagePalette.current
 
 /**
- * Provides [LocalBestImagePalette] for [config] and patches [MaterialTheme]
- * so downstream Material text and dividers follow the palette automatically.
+ * Provides [LocalBestImagePalette] for [config] and patches [MaterialTheme] and [VicoTheme]
+ * so downstream text, dividers, and charts follow the palette automatically.
  */
 @Composable
 fun BestImageTheme(
@@ -32,10 +34,12 @@ fun BestImageTheme(
         LocalBestImagePalette provides palette,
         LocalDarkTheme provides config.isDark,
     ) {
-        MaterialTheme(
-            colorScheme = palette.toMaterialScheme(if (config.isDark) darkScheme else lightScheme),
-            content = content,
-        )
+        ProvideVicoTheme(palette.toVicoTheme()) {
+            MaterialTheme(
+                colorScheme = palette.toMaterialScheme(if (config.isDark) darkScheme else lightScheme),
+                content = content,
+            )
+        }
     }
 }
 
@@ -54,4 +58,13 @@ private fun BestImagePalette.toMaterialScheme(base: ColorScheme): ColorScheme =
         onSurfaceVariant = textDim,
         // cardOutline bakes in alpha for card borders, while Material dividers expect an opaque color.
         outlineVariant = cardOutline.copy(alpha = 1f),
+    )
+
+private fun BestImagePalette.toVicoTheme(): VicoTheme =
+    VicoTheme(
+        // Candlestick charts unused, placeholder only
+        candlestickCartesianLayerColors = VicoTheme.CandlestickCartesianLayerColors(text, text, text),
+        columnCartesianLayerColors = listOf(text),
+        lineColor = cardOutline,
+        textColor = textDim,
     )

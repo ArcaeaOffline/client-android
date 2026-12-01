@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
@@ -13,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClassDisplay
 
 internal data class BestImageHeaderPart(
     val label: String,
@@ -25,39 +28,62 @@ internal fun BestImageHeader(
     playerName: String,
     parts: List<BestImageHeaderPart>,
     modifier: Modifier = Modifier,
+    ratingClassCounts: Map<ArcaeaRatingClassDisplay, Int> = emptyMap(),
+    playRatings: List<Double> = emptyList(),
 ) {
-    Column(
+    Row(
         modifier,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(playerName, style = BestImageHeaderStyles.playerName)
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+        Column(
+            Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            parts.forEachIndexed { i, it ->
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        it.label,
-                        style = BestImageHeaderStyles.label,
-                        color = BestImagePalette.current.textDim,
-                    )
-                    Text(
-                        it.value,
-                        style = BestImageHeaderStyles.value.copy(fontFeatureSettings = if (it.isNumeric) "tnum" else null),
-                    )
-                }
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    "Player Bests",
+                    style = BestImageHeaderStyles.playerNameLabel,
+                    color = BestImagePalette.current.textDim,
+                )
 
-                if (i < parts.size - 1) {
-                    VerticalDivider(Modifier.height(36.dp))
+                Text(playerName, style = BestImageHeaderStyles.playerName)
+            }
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                parts.forEachIndexed { i, it ->
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            it.label,
+                            style = BestImageHeaderStyles.label,
+                            color = BestImagePalette.current.textDim,
+                        )
+                        Text(
+                            it.value,
+                            style = BestImageHeaderStyles.value.copy(fontFeatureSettings = if (it.isNumeric) "tnum" else null),
+                        )
+                    }
+
+                    if (i < parts.size - 1) {
+                        VerticalDivider(Modifier.height(36.dp))
+                    }
                 }
             }
         }
+
+        BestImageHeaderRatingClassCounts(
+            ratingClassCounts = ratingClassCounts,
+            Modifier.width(150.dp),
+        )
+
+        BestImageHeaderChart(playRatings = playRatings, Modifier.size(432.dp, 144.dp))
     }
 }
 
-@Preview(name = "Light", group = "BestImage")
+@Preview(name = "Light", group = "BestImage", widthDp = 1600)
 @Composable
 private fun BestImageHeaderPreview() {
     BestImageTheme(BestImageThemeConfig(isDark = false)) {
@@ -66,10 +92,13 @@ private fun BestImageHeaderPreview() {
                 playerName = "283375",
                 parts =
                     listOf(
+                        BestImageHeaderPart(label = "B10", value = "12.789", isNumeric = true),
                         BestImageHeaderPart(label = "B50", value = "12.345", isNumeric = true),
                         BestImageHeaderPart(label = "Wow", value = "testing", isNumeric = false),
                     ),
-                Modifier.padding(8.dp),
+                ratingClassCounts = headerRatingClassCountsPreviewData(),
+                playRatings = headerChartPreviewData(),
+                modifier = Modifier.padding(8.dp),
             )
         }
     }

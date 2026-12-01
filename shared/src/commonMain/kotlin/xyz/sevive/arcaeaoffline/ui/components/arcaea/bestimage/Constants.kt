@@ -113,6 +113,11 @@ internal object BestImageResultCardStyles {
 }
 
 internal object BestImageHeaderStyles {
+    val playerNameLabel =
+        TextStyle(
+            fontSize = 32.sp,
+            fontWeight = FontWeight.Normal,
+        )
     val playerName =
         TextStyle(
             fontSize = 48.sp,
