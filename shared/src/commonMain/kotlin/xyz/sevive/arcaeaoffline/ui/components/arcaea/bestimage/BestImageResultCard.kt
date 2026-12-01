@@ -39,13 +39,15 @@ import xyz.sevive.arcaeaoffline.core.constants.ArcaeaPlayResultClearType
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaPlayResultModifier
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClass
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClassDisplay
-import xyz.sevive.arcaeaoffline.core.constants.ArcaeaScoringMode
 import xyz.sevive.arcaeaoffline.core.database.entities.ChartInfo
 import xyz.sevive.arcaeaoffline.core.database.entities.PlayResult
 import xyz.sevive.arcaeaoffline.core.database.entities.PlayResultCalculated
 import xyz.sevive.arcaeaoffline.ui.helpers.ArcaeaFormatters
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
+
+private val CARD_VERTICAL_PADDING = 8.dp
+private val CARD_HORIZONTAL_PADDING = 12.dp
 
 @Composable
 private fun ClearTypeBadge(
@@ -54,11 +56,11 @@ private fun ClearTypeBadge(
 ) {
     val colors = BestImagePalette.current.clearTypeBadges.getValue(clearType)
     val textStyle =
-        remember(colors.textColor, BestImageResultCardStyles.pfl) {
+        remember(colors.textColor, BestImageTypography.ResultCard.pfl) {
             TextStyle(
                 color = colors.textColor,
-                fontSize = BestImageResultCardStyles.pfl.fontSize,
-                lineHeight = BestImageResultCardStyles.pfl.fontSize,
+                fontSize = BestImageTypography.ResultCard.pfl.fontSize,
+                lineHeight = BestImageTypography.ResultCard.pfl.fontSize,
                 fontWeight = FontWeight.Bold,
             )
         }
@@ -89,7 +91,7 @@ private fun DetailLabelValue(
     value: Int?,
     labelColor: Color,
 ) {
-    val baseStyle = BestImageResultCardStyles.pfl
+    val baseStyle = BestImageTypography.ResultCard.pfl
 
     Text(
         buildAnnotatedString {
@@ -106,24 +108,19 @@ private fun DetailLabelValue(
 }
 
 @Composable
-fun BestImageResultCard(
-    index: Int,
-    playResultCalculated: PlayResultCalculated,
-    ratingClassAlias: Int?,
-    scoringMode: ArcaeaScoringMode,
-    title: String,
-    artist: String,
+internal fun BestImageResultCard(
+    item: BestImageResultItem,
     modifier: Modifier = Modifier,
 ) {
-    val ratingClassDisplay = ArcaeaRatingClassDisplay.of(playResultCalculated.ratingClass, ratingClassAlias)
+    val playResultCalculated = item.playResultCalculated
     val (ratingClass, value) =
         ArcaeaFormatters.constantTextParts(
-            ratingClassDisplay,
+            item.ratingClassDisplay,
             constant = playResultCalculated.chartInfo.constant,
             short = true,
         )
     val palette = BestImagePalette.current
-    val accent = palette.ratingAccents.getValue(ratingClassDisplay)
+    val accent = palette.ratingAccents.getValue(item.ratingClassDisplay)
     val datetimeFormatter = remember { LocalDateTime.Formats.ISO }
     val secondaryColor = palette.textDim
 
@@ -137,12 +134,12 @@ fun BestImageResultCard(
             Text(
                 text =
                     buildAnnotatedString {
-                        val baseStyle = BestImageResultCardStyles.index.toSpanStyle()
+                        val baseStyle = BestImageTypography.ResultCard.index.toSpanStyle()
                         withStyle(baseStyle.copy(fontSize = baseStyle.fontSize * 0.75)) {
                             append("#")
                         }
                         withStyle(baseStyle) {
-                            append(index.toString().padStart(2, '0'))
+                            append(item.index.toString().padStart(2, '0'))
                         }
                     },
                 modifier =
@@ -157,8 +154,8 @@ fun BestImageResultCard(
                 Box(Modifier.background(accent.backgroundBrush, alpha = 0.616f)) {
                     Row(
                         Modifier.padding(
-                            horizontal = BestImageResultCardStyles.horizontalPadding,
-                            vertical = BestImageResultCardStyles.verticalPadding,
+                            horizontal = CARD_HORIZONTAL_PADDING,
+                            vertical = CARD_VERTICAL_PADDING,
                         ),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -167,14 +164,14 @@ fun BestImageResultCard(
                             verticalArrangement = Arrangement.spacedBy(2.dp),
                         ) {
                             Text(
-                                title,
-                                style = BestImageResultCardStyles.title,
+                                item.title,
+                                style = BestImageTypography.ResultCard.title,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
                             Text(
-                                artist,
-                                style = BestImageResultCardStyles.artist,
+                                item.artist,
+                                style = BestImageTypography.ResultCard.artist,
                                 color = secondaryColor,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -189,13 +186,13 @@ fun BestImageResultCard(
                         ) {
                             Text(
                                 value,
-                                style = BestImageResultCardStyles.ratingClassValue,
+                                style = BestImageTypography.ResultCard.ratingClassValue,
                                 color = accent.textColor,
                                 softWrap = false,
                             )
                             Text(
                                 ratingClass,
-                                style = BestImageResultCardStyles.ratingClassLabel,
+                                style = BestImageTypography.ResultCard.ratingClassLabel,
                                 color = accent.textColor.copy(alpha = 0.85f),
                                 softWrap = false,
                             )
@@ -205,32 +202,26 @@ fun BestImageResultCard(
 
                 Row(
                     Modifier
-                        .padding(horizontal = BestImageResultCardStyles.horizontalPadding)
+                        .padding(horizontal = CARD_HORIZONTAL_PADDING)
                         .padding(top = 12.dp, bottom = 8.dp),
                 ) {
                     Text(
                         ArcaeaFormatters.score(playResultCalculated.score),
                         Modifier.weight(1f).alignByBaseline(),
-                        style = BestImageResultCardStyles.score,
+                        style = BestImageTypography.ResultCard.score,
                     )
 
                     Text(
                         buildAnnotatedString {
                             withStyle(
-                                BestImageResultCardStyles.potentialLabel.toSpanStyle().copy(color = secondaryColor),
+                                BestImageTypography.ResultCard.potentialLabel
+                                    .toSpanStyle()
+                                    .copy(color = secondaryColor),
                             ) {
                                 append("PTT ")
                             }
-                            withStyle(BestImageResultCardStyles.potential.toSpanStyle()) {
-                                append(
-                                    ArcaeaFormatters.potentialToText(
-                                        if (scoringMode == ArcaeaScoringMode.B30_R10) {
-                                            playResultCalculated.playRating
-                                        } else {
-                                            playResultCalculated.playRatingWithClearBonus
-                                        },
-                                    ),
-                                )
+                            withStyle(BestImageTypography.ResultCard.potential.toSpanStyle()) {
+                                append(ArcaeaFormatters.potentialToText(item.effectivePlayRating))
                             }
                         },
                         Modifier.alignByBaseline(),
@@ -239,7 +230,7 @@ fun BestImageResultCard(
 
                 Row(
                     Modifier
-                        .padding(horizontal = BestImageResultCardStyles.horizontalPadding)
+                        .padding(horizontal = CARD_HORIZONTAL_PADDING)
                         .padding(bottom = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -262,7 +253,7 @@ fun BestImageResultCard(
                             playResultCalculated.date?.let { date ->
                                 datetimeFormatter.format(date.toLocalDateTime(TimeZone.currentSystemDefault()))
                             } ?: "No date",
-                            style = BestImageResultCardStyles.date,
+                            style = BestImageTypography.ResultCard.date,
                             color = secondaryColor,
                         )
                     }
@@ -292,41 +283,46 @@ private fun BestImageResultCardPreviewCustomSeed() {
 
 @Composable
 private fun BestImageResultCardPreviewContent(style: BestImageThemeConfig) {
+    val prc =
+        PlayResultCalculated(
+            playResult =
+                PlayResult(
+                    id = 1,
+                    uuid = Uuid.generateV4(),
+                    songId = "testify",
+                    ratingClass = ArcaeaRatingClass.BEYOND,
+                    score = 10_002_221,
+                    pure = 2221,
+                    far = 0,
+                    lost = 0,
+                    date = Instant.fromEpochSeconds(2221),
+                    maxRecall = 2221,
+                    modifier = ArcaeaPlayResultModifier.HARD,
+                    clearType = ArcaeaPlayResultClearType.PURE_MEMORY,
+                    comment = null,
+                ),
+            chartInfo =
+                ChartInfo(
+                    songId = "testify",
+                    ratingClass = ArcaeaRatingClass.BEYOND,
+                    notes = 2221,
+                    constant = 120,
+                ),
+        )
+
     BestImageTheme(style) {
         Surface {
             BestImageResultCard(
-                index = 1,
-                modifier = Modifier.width(300.dp),
-                ratingClassAlias = null,
-                scoringMode = ArcaeaScoringMode.B50,
-                title = "Very very loooooooooooooooooong title",
-                artist = "ArtistLooooong1 feat. ArtistLoooooooooooooooooooooooooooooong2",
-                playResultCalculated =
-                    PlayResultCalculated(
-                        playResult =
-                            PlayResult(
-                                id = 1,
-                                uuid = Uuid.generateV4(),
-                                songId = "testify",
-                                ratingClass = ArcaeaRatingClass.BEYOND,
-                                score = 10_002_221,
-                                pure = 2221,
-                                far = 0,
-                                lost = 0,
-                                date = Instant.fromEpochSeconds(2221),
-                                maxRecall = 2221,
-                                modifier = ArcaeaPlayResultModifier.HARD,
-                                clearType = ArcaeaPlayResultClearType.PURE_MEMORY,
-                                comment = null,
-                            ),
-                        chartInfo =
-                            ChartInfo(
-                                songId = "testify",
-                                ratingClass = ArcaeaRatingClass.BEYOND,
-                                notes = 2221,
-                                constant = 120,
-                            ),
+                item =
+                    BestImageResultItem(
+                        index = 1,
+                        playResultCalculated = prc,
+                        title = "Very very loooooooooooooooooong title",
+                        artist = "ArtistLooooong1 feat. ArtistLoooooooooooooooooooooooooooooong2",
+                        ratingClassDisplay = ArcaeaRatingClassDisplay.BEYOND,
+                        effectivePlayRating = prc.playRatingWithClearBonus,
                     ),
+                modifier = Modifier.width(BestImageDimensions.ResultCard.width),
             )
         }
     }

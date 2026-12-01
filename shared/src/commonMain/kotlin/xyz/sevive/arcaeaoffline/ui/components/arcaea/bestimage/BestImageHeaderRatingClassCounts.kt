@@ -22,7 +22,6 @@ import androidx.compose.ui.tooling.preview.AndroidUiModes.UI_MODE_NIGHT_YES
 import androidx.compose.ui.tooling.preview.AndroidUiModes.UI_MODE_TYPE_NORMAL
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClassDisplay
 import xyz.sevive.arcaeaoffline.ui.theme.isSystemInDarkTheme
 
@@ -56,7 +55,8 @@ internal fun BestImageHeaderRatingClassCounts(
         },
         modifier = modifier,
     ) {
-        ratingClassCounts.toSortedMap { rcd1, rcd2 -> rcd1.ordinal - rcd2.ordinal }.forEach { (rcd, count) ->
+        ArcaeaRatingClassDisplay.entries.forEach { rcd ->
+            val count = ratingClassCounts[rcd] ?: 0
             val color =
                 if (count > 0) {
                     palette.ratingAccents.getValue(rcd).textColor
@@ -67,8 +67,7 @@ internal fun BestImageHeaderRatingClassCounts(
             Text(
                 rcd.toShortDisplayString(),
                 Modifier.gridItem(alignment = Alignment.CenterEnd),
-                fontSize = 14.sp,
-                lineHeight = 14.sp,
+                style = BestImageTypography.Header.ratingClassCount,
                 color = color,
             )
 
@@ -81,8 +80,7 @@ internal fun BestImageHeaderRatingClassCounts(
             Text(
                 count.toString(),
                 Modifier.gridItem(alignment = Alignment.CenterStart),
-                fontSize = 14.sp,
-                lineHeight = 14.sp,
+                style = BestImageTypography.Header.ratingClassCount,
                 color = color,
             )
         }
@@ -96,7 +94,7 @@ private fun GridScope.HorizontalChart(
     max: Int,
     color: Color,
 ) {
-    val fraction = if (max > 0f) (data.toFloat() / max).coerceIn(0f, 1f) else 0f
+    val fraction = if (max > 0) (data.toFloat() / max).coerceIn(0f, 1f) else 0f
 
     val palette = BestImagePalette.current
     val backgroundColor = palette.textDim.copy(alpha = if (data > 0) 0.15f else 0.08f)
@@ -128,7 +126,7 @@ private fun BestImageHeaderRatingClassCountsPreview() {
         Surface {
             BestImageHeaderRatingClassCounts(
                 ratingClassCounts = headerRatingClassCountsPreviewData(),
-                modifier = Modifier.width(150.dp).padding(8.dp),
+                modifier = Modifier.width(BestImageDimensions.Header.ratingClassCountsWidth).padding(8.dp),
             )
         }
     }

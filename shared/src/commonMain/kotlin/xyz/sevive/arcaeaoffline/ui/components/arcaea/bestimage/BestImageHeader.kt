@@ -43,11 +43,11 @@ internal fun BestImageHeader(
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     "Player Bests",
-                    style = BestImageHeaderStyles.playerNameLabel,
+                    style = BestImageTypography.Header.playerNameLabel,
                     color = BestImagePalette.current.textDim,
                 )
 
-                Text(playerName, style = BestImageHeaderStyles.playerName)
+                Text(playerName, style = BestImageTypography.Header.playerName)
             }
 
             Row(
@@ -58,12 +58,12 @@ internal fun BestImageHeader(
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
                             it.label,
-                            style = BestImageHeaderStyles.label,
+                            style = BestImageTypography.Header.label,
                             color = BestImagePalette.current.textDim,
                         )
                         Text(
                             it.value,
-                            style = BestImageHeaderStyles.value.copy(fontFeatureSettings = if (it.isNumeric) "tnum" else null),
+                            style = BestImageTypography.Header.value.copy(fontFeatureSettings = if (it.isNumeric) "tnum" else null),
                         )
                     }
 
@@ -76,10 +76,13 @@ internal fun BestImageHeader(
 
         BestImageHeaderRatingClassCounts(
             ratingClassCounts = ratingClassCounts,
-            Modifier.width(150.dp),
+            Modifier.width(BestImageDimensions.Header.ratingClassCountsWidth),
         )
 
-        BestImageHeaderChart(playRatings = playRatings, Modifier.size(432.dp, 144.dp))
+        BestImageHeaderChart(
+            playRatings = playRatings,
+            Modifier.size(BestImageDimensions.Header.chartSize),
+        )
     }
 }
 

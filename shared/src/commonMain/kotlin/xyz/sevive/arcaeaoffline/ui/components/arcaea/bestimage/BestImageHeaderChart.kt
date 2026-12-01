@@ -8,12 +8,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.AndroidUiModes.UI_MODE_NIGHT_YES
 import androidx.compose.ui.tooling.preview.AndroidUiModes.UI_MODE_TYPE_NORMAL
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
 import com.patrykandpatrick.vico.compose.cartesian.CartesianDrawingContext
 import com.patrykandpatrick.vico.compose.cartesian.VicoZoomState
@@ -75,7 +73,14 @@ internal fun BestImageHeaderChart(
 ) {
     if (playRatings.isEmpty()) return
 
-    val chartYRange = max(playRatings.min(), 0.0) to max(playRatings.max(), 0.0)
+    val rawMin = max(playRatings.min(), 0.0)
+    val rawMax = max(playRatings.max(), 0.0)
+    val (minY, maxY) =
+        if (rawMin == rawMax) {
+            max(rawMin - 0.15, 0.0) to (rawMax + 0.15)
+        } else {
+            rawMin to rawMax
+        }
     val zoom = Zoom.x(playRatings.size.toDouble())
 
     CartesianChartHost(
@@ -100,8 +105,8 @@ internal fun BestImageHeaderChart(
                         ),
                     rangeProvider =
                         CartesianLayerRangeProvider.fixed(
-                            minY = chartYRange.first,
-                            maxY = chartYRange.second,
+                            minY = minY,
+                            maxY = maxY,
                         ),
                 ),
                 startAxis =
@@ -117,7 +122,7 @@ internal fun BestImageHeaderChart(
                         itemPlacer = SubtickHorizontalPlacer,
                         label =
                             rememberAxisLabelComponent(
-                                style = TextStyle(fontSize = 10.sp, color = vicoTheme.textColor),
+                                style = BestImageTypography.Header.chartAxisLabel.copy(color = vicoTheme.textColor),
                             ),
                         tickLength = 2.dp,
                         guideline =
@@ -133,7 +138,7 @@ internal fun BestImageHeaderChart(
                 LineCartesianLayerModel.build {
                     series(
                         x = (1..playRatings.size).toList(),
-                        y = playRatings.sortedByDescending { it },
+                        y = playRatings,
                     )
                 },
             ),
@@ -151,7 +156,7 @@ private fun BestImageHeaderChartPreview() {
         Surface {
             BestImageHeaderChart(
                 playRatings = headerChartPreviewData(),
-                modifier = Modifier.size(432.dp, 144.dp).padding(8.dp),
+                modifier = Modifier.size(BestImageDimensions.Header.chartSize).padding(8.dp),
             )
         }
     }

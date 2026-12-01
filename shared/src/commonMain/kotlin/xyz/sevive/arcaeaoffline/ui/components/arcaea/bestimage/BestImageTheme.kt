@@ -65,6 +65,7 @@ private fun BestImagePalette.toVicoTheme(): VicoTheme =
         // Candlestick charts unused, placeholder only
         candlestickCartesianLayerColors = VicoTheme.CandlestickCartesianLayerColors(text, text, text),
         columnCartesianLayerColors = listOf(text),
+        lineCartesianLayerColors = listOf(text),
         lineColor = cardOutline,
         textColor = textDim,
     )

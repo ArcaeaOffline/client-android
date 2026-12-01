@@ -21,7 +21,7 @@ internal fun BestImageFooter(
 ) {
     val dateTimeFormatter = remember { LocalDateTime.Formats.ISO }
 
-    val textStyle = BestImageFooterStyles.default.copy(color = BestImagePalette.current.textDim)
+    val textStyle = BestImageTypography.Footer.default.copy(color = BestImagePalette.current.textDim)
 
     Row(modifier) {
         Text(

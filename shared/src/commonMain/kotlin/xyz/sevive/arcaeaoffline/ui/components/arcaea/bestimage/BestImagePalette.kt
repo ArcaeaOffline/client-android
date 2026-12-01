@@ -167,3 +167,55 @@ data class BestImagePalette(
 private const val TEXT_DIM_ALPHA = 0.7f
 private const val CARD_OUTLINE_ALPHA = 0.6f
 private const val WATERMARK_ALPHA = 0.1f
+
+/** Static game-identity colors of each clear type. */
+internal enum class ClearTypeBadgeColors(
+    val base: Color,
+    val gradient: List<Color>,
+    val shouldHighlight: Boolean = false,
+) {
+    TRACK_LOST(
+        Color(0xFFA73E5E),
+        listOf(Color(0xFF722740), Color(0xFFB44566)),
+    ),
+    NORMAL_CLEAR(
+        Color(0xFF623263),
+        listOf(Color(0xFF54275A), Color(0xFF804D7A)),
+    ),
+    EASY_CLEAR(
+        Color(0xFF29707B),
+        listOf(Color(0xFF16464C), Color(0xFF286E78)),
+    ),
+    HARD_CLEAR(
+        Color(0xFF7D0B31),
+        listOf(Color(0xFF7D0B31), Color(0xFFBD6283)),
+    ),
+    FULL_RECALL(
+        Color(0xFF772A7A),
+        listOf(Color(0xFF52274D), Color(0xFF772979)),
+        shouldHighlight = true,
+    ),
+    PURE_MEMORY(
+        Color(0xFF257D9B),
+        listOf(Color(0xFF257D9B), Color(0xFF524C8C)),
+        shouldHighlight = true,
+    ),
+    UNKNOWN(
+        Color(0xFF9E9E9E),
+        listOf(Color(0xFF9E9E9E), Color(0xFF9E9E9E)),
+    ),
+    ;
+
+    companion object {
+        fun of(clearType: ArcaeaPlayResultClearType?): ClearTypeBadgeColors =
+            when (clearType) {
+                ArcaeaPlayResultClearType.TRACK_LOST -> TRACK_LOST
+                ArcaeaPlayResultClearType.NORMAL_CLEAR -> NORMAL_CLEAR
+                ArcaeaPlayResultClearType.EASY_CLEAR -> EASY_CLEAR
+                ArcaeaPlayResultClearType.HARD_CLEAR -> HARD_CLEAR
+                ArcaeaPlayResultClearType.FULL_RECALL -> FULL_RECALL
+                ArcaeaPlayResultClearType.PURE_MEMORY -> PURE_MEMORY
+                null -> UNKNOWN
+            }
+    }
+}
