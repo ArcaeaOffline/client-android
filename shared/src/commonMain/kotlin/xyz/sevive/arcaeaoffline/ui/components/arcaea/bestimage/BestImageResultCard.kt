@@ -20,7 +20,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -56,14 +55,12 @@ private fun ClearTypeBadge(
 ) {
     val colors = BestImagePalette.current.clearTypeBadges.getValue(clearType)
     val textStyle =
-        remember(colors.textColor, BestImageTypography.ResultCard.pfl) {
-            TextStyle(
-                color = colors.textColor,
-                fontSize = BestImageTypography.ResultCard.pfl.fontSize,
-                lineHeight = BestImageTypography.ResultCard.pfl.fontSize,
-                fontWeight = FontWeight.Bold,
-            )
-        }
+        TextStyle(
+            color = colors.textColor,
+            fontSize = BestImageTypography.ResultCard.pfl.fontSize,
+            lineHeight = BestImageTypography.ResultCard.pfl.fontSize,
+            fontWeight = FontWeight.Bold,
+        )
     val shape = RoundedCornerShape(4.dp)
 
     Box(
@@ -121,7 +118,7 @@ internal fun BestImageResultCard(
         )
     val palette = BestImagePalette.current
     val accent = palette.ratingAccents.getValue(item.ratingClassDisplay)
-    val datetimeFormatter = remember { LocalDateTime.Formats.ISO }
+    val datetimeFormatter = LocalDateTime.Formats.ISO
     val secondaryColor = palette.textDim
 
     Card(

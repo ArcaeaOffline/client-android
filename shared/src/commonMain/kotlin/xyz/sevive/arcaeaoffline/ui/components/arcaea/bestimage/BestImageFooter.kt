@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -19,7 +18,7 @@ internal fun BestImageFooter(
     generatedAt: Instant,
     modifier: Modifier = Modifier,
 ) {
-    val dateTimeFormatter = remember { LocalDateTime.Formats.ISO }
+    val dateTimeFormatter = LocalDateTime.Formats.ISO
 
     val textStyle = BestImageTypography.Footer.default.copy(color = BestImagePalette.current.textDim)
 

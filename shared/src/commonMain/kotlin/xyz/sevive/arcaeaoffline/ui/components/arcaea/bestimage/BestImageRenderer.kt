@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
@@ -55,64 +54,57 @@ fun ArcaeaBestImageRenderer(
     ) {
         BestImageTheme(style) {
             val headerParts =
-                remember(state.scoringMode, state.potentialGroups) {
-                    if (state.scoringMode == ArcaeaScoringMode.B50) {
-                        listOf(
-                            BestImageHeaderPart(
-                                label = "B10",
-                                value = ArcaeaFormatters.potentialToText(state.potentialGroups.b10.total / 10.0),
-                                isNumeric = true,
-                            ),
-                            BestImageHeaderPart(
-                                label = "B50",
-                                value = ArcaeaFormatters.potentialToText(state.potentialGroups.b50.total / 50.0),
-                                isNumeric = true,
-                            ),
-                        )
-                    } else {
-                        listOf(
-                            BestImageHeaderPart(
-                                label = "B30",
-                                value = ArcaeaFormatters.potentialToText(state.potentialGroups.b30.total / 30.0),
-                                isNumeric = true,
-                            ),
-                            BestImageHeaderPart(
-                                label = "R10",
-                                value = ArcaeaFormatters.potentialToText(state.potentialGroups.r10.total / 10.0),
-                                isNumeric = true,
-                            ),
-                        )
-                    }
+                if (state.scoringMode == ArcaeaScoringMode.B50) {
+                    listOf(
+                        BestImageHeaderPart(
+                            label = "B10",
+                            value = ArcaeaFormatters.potentialToText(state.potentialGroups.b10.total / 10.0),
+                            isNumeric = true,
+                        ),
+                        BestImageHeaderPart(
+                            label = "B50",
+                            value = ArcaeaFormatters.potentialToText(state.potentialGroups.b50.total / 50.0),
+                            isNumeric = true,
+                        ),
+                    )
+                } else {
+                    listOf(
+                        BestImageHeaderPart(
+                            label = "B30",
+                            value = ArcaeaFormatters.potentialToText(state.potentialGroups.b30.total / 30.0),
+                            isNumeric = true,
+                        ),
+                        BestImageHeaderPart(
+                            label = "R10",
+                            value = ArcaeaFormatters.potentialToText(state.potentialGroups.r10.total / 10.0),
+                            isNumeric = true,
+                        ),
+                    )
                 }
 
+            val dwsMap = state.difficultyWithSongs.associateBy { it.songId to it.ratingClass }
             val items =
-                remember(state.playResultsCalculated, state.difficultyWithSongs, state.scoringMode) {
-                    val dwsMap = state.difficultyWithSongs.associateBy { it.songId to it.ratingClass }
-                    state.playResultsCalculated
-                        .map { prc ->
-                            val dws = dwsMap[prc.songId to prc.ratingClass]
-                            BestImageResultItem(
-                                index = 0,
-                                playResultCalculated = prc,
-                                title = dws?.title ?: prc.songId,
-                                artist = dws?.artist ?: "-",
-                                ratingClassDisplay = ArcaeaRatingClassDisplay.of(prc.ratingClass, dws?.ratingClassAlias),
-                                effectivePlayRating =
-                                    if (state.scoringMode == ArcaeaScoringMode.B50) {
-                                        prc.playRatingWithClearBonus
-                                    } else {
-                                        prc.playRating
-                                    },
-                            )
-                        }.sortedByDescending { it.effectivePlayRating }
-                        .mapIndexed { i, item -> item.copy(index = i + 1) }
-                }
+                state.playResultsCalculated
+                    .map { prc ->
+                        val dws = dwsMap[prc.songId to prc.ratingClass]
+                        BestImageResultItem(
+                            index = 0,
+                            playResultCalculated = prc,
+                            title = dws?.title ?: prc.songId,
+                            artist = dws?.artist ?: "-",
+                            ratingClassDisplay = ArcaeaRatingClassDisplay.of(prc.ratingClass, dws?.ratingClassAlias),
+                            effectivePlayRating =
+                                if (state.scoringMode == ArcaeaScoringMode.B50) {
+                                    prc.playRatingWithClearBonus
+                                } else {
+                                    prc.playRating
+                                },
+                        )
+                    }.sortedByDescending { it.effectivePlayRating }
+                    .mapIndexed { i, item -> item.copy(index = i + 1) }
 
-            val playRatings = remember(items) { items.map { it.effectivePlayRating } }
-            val ratingClassCounts =
-                remember(items) {
-                    items.groupingBy { it.ratingClassDisplay }.eachCount()
-                }
+            val playRatings = items.map { it.effectivePlayRating }
+            val ratingClassCounts = items.groupingBy { it.ratingClassDisplay }.eachCount()
 
             // TODO: pure/far/lost color tuning?
 

@@ -5,7 +5,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.patrykandpatrick.vico.compose.common.ProvideVicoTheme
 import com.patrykandpatrick.vico.compose.common.VicoTheme
@@ -28,7 +27,7 @@ fun BestImageTheme(
     config: BestImageThemeConfig,
     content: @Composable () -> Unit,
 ) {
-    val palette = remember(config) { BestImagePalette.of(config) }
+    val palette = BestImagePalette.of(config)
 
     CompositionLocalProvider(
         LocalBestImagePalette provides palette,
