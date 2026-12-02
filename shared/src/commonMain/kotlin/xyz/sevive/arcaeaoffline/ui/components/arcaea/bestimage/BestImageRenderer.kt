@@ -11,6 +11,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.format.char
+import kotlinx.datetime.toLocalDateTime
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClassDisplay
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaScoringMode
 import xyz.sevive.arcaeaoffline.core.database.entities.DifficultyWithSong
@@ -18,6 +22,24 @@ import xyz.sevive.arcaeaoffline.core.database.entities.PlayResultCalculated
 import xyz.sevive.arcaeaoffline.core.database.repositories.PotentialGroups
 import xyz.sevive.arcaeaoffline.ui.helpers.ArcaeaFormatters
 import kotlin.time.Instant
+
+private val FIXED_DATETIME_FORMAT =
+    LocalDateTime.Format {
+        year()
+        char('-')
+        monthNumber()
+        char('-')
+        day()
+        char(' ')
+        hour()
+        char(':')
+        minute()
+        char(':')
+        second()
+    }
+
+/** Fixed `yyyy-MM-dd HH:mm:ss` rendering in the system timezone. */
+internal fun Instant.formatAsFixedDateTime(): String = FIXED_DATETIME_FORMAT.format(toLocalDateTime(TimeZone.currentSystemDefault()))
 
 data class ArcaeaBestImageRendererState(
     val playerName: String,
@@ -42,6 +64,7 @@ fun ArcaeaBestImageRenderer(
     state: ArcaeaBestImageRendererState,
     style: BestImageThemeConfig,
     modifier: Modifier = Modifier,
+    formatDateTime: (Instant) -> String = Instant::formatAsFixedDateTime,
 ) {
     val density = LocalDensity.current
 
@@ -123,11 +146,13 @@ fun ArcaeaBestImageRenderer(
 
                     BestImageResultsGrid(
                         items = items,
+                        formatDateTime = formatDateTime,
                         modifier = Modifier.fillMaxWidth(),
                     )
 
                     BestImageFooter(
                         generatedAt = state.generatedAt,
+                        formatDateTime = formatDateTime,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }

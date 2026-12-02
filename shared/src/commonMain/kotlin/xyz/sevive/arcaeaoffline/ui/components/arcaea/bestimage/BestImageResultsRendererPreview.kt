@@ -70,7 +70,7 @@ private fun BestImageResultsGridPreview() {
         ArcaeaBestImageRenderer(
             state = state,
             style = BestImageThemeConfig(isDark = isSystemInDarkTheme()),
-            Modifier.align(Alignment.Center),
+            modifier = Modifier.align(Alignment.Center),
         )
     }
 }

@@ -31,9 +31,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaPlayResultClearType
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaPlayResultModifier
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClass
@@ -107,6 +104,7 @@ private fun DetailLabelValue(
 @Composable
 internal fun BestImageResultCard(
     item: BestImageResultItem,
+    formatDateTime: (Instant) -> String,
     modifier: Modifier = Modifier,
 ) {
     val playResultCalculated = item.playResultCalculated
@@ -118,7 +116,6 @@ internal fun BestImageResultCard(
         )
     val palette = BestImagePalette.current
     val accent = palette.ratingAccents.getValue(item.ratingClassDisplay)
-    val datetimeFormatter = LocalDateTime.Formats.ISO
     val secondaryColor = palette.textDim
 
     Card(
@@ -247,9 +244,7 @@ internal fun BestImageResultCard(
                         }
 
                         Text(
-                            playResultCalculated.date?.let { date ->
-                                datetimeFormatter.format(date.toLocalDateTime(TimeZone.currentSystemDefault()))
-                            } ?: "No date",
+                            playResultCalculated.date?.let(formatDateTime) ?: "No date",
                             style = BestImageTypography.ResultCard.date,
                             color = secondaryColor,
                         )
@@ -319,6 +314,7 @@ private fun BestImageResultCardPreviewContent(style: BestImageThemeConfig) {
                         ratingClassDisplay = ArcaeaRatingClassDisplay.BEYOND,
                         effectivePlayRating = prc.playRatingWithClearBonus,
                     ),
+                formatDateTime = Instant::formatAsFixedDateTime,
                 modifier = Modifier.width(BestImageDimensions.ResultCard.width),
             )
         }

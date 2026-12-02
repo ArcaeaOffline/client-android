@@ -8,18 +8,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Instant
 
 @Composable
 internal fun BestImageFooter(
     generatedAt: Instant,
+    formatDateTime: (Instant) -> String,
     modifier: Modifier = Modifier,
 ) {
-    val dateTimeFormatter = LocalDateTime.Formats.ISO
-
     val textStyle = BestImageTypography.Footer.default.copy(color = BestImagePalette.current.textDim)
 
     Row(modifier) {
@@ -31,7 +27,7 @@ internal fun BestImageFooter(
         )
 
         Text(
-            dateTimeFormatter.format(generatedAt.toLocalDateTime(TimeZone.currentSystemDefault())),
+            formatDateTime(generatedAt),
             style = textStyle,
             textAlign = TextAlign.Right,
         )
@@ -45,6 +41,7 @@ private fun BestImageFooterPreview() {
         Surface {
             BestImageFooter(
                 generatedAt = Instant.fromEpochSeconds(283375),
+                formatDateTime = Instant::formatAsFixedDateTime,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
