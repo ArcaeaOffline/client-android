@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.GridTrackSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import kotlin.math.ceil
 import kotlin.time.Instant
 
 @OptIn(ExperimentalGridApi::class)
@@ -18,10 +16,12 @@ internal fun BestImageResultsGrid(
 ) {
     Grid(
         config = {
-            repeat(5) { column(BestImageDimensions.ResultCard.width) }
-            repeat(ceil(items.size / 5.0).toInt()) { row(GridTrackSize.Auto) }
-            rowGap(14.dp)
-            columnGap(16.dp)
+            with(BestImageDimensions.ResultsGrid) {
+                repeat(COLUMN_COUNT) { column(BestImageDimensions.ResultCard.width) }
+                repeat(rowsOf(items.size)) { row(GridTrackSize.Auto) }
+                rowGap(rowGap)
+                columnGap(columnGap)
+            }
         },
         modifier = modifier,
     ) {

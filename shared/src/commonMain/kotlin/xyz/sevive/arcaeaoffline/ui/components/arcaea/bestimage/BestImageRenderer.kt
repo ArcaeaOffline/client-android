@@ -10,7 +10,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.dp
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.format.char
@@ -133,8 +132,8 @@ fun ArcaeaBestImageRenderer(
 
             Surface(modifier, color = BestImagePalette.current.background) {
                 Column(
-                    Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    Modifier.padding(BestImageDimensions.pagePadding),
+                    verticalArrangement = Arrangement.spacedBy(BestImageDimensions.sectionSpacing),
                 ) {
                     BestImageHeader(
                         playerName = state.playerName,

@@ -120,7 +120,7 @@ internal fun BestImageResultCard(
 
     Card(
         modifier = modifier,
-        shape = RoundedCornerShape(10.dp),
+        shape = BestImageDimensions.ResultCard.shape,
         colors = CardDefaults.cardColors(containerColor = palette.cardBackground),
         border = BorderStroke(1.dp, palette.cardOutline),
     ) {
