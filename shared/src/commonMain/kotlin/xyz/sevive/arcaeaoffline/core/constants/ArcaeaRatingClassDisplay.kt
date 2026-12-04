@@ -12,6 +12,18 @@ enum class ArcaeaRatingClassDisplay(
     INSCRIBED(ArcaeaRatingClass.BEYOND, alias = 1),
     ;
 
+    fun toDisplayString() = this.name
+
+    fun toShortDisplayString() =
+        when (this) {
+            PAST -> "PST"
+            PRESENT -> "PRS"
+            FUTURE -> "FTR"
+            BEYOND -> "BYD"
+            ETERNAL -> "ETR"
+            INSCRIBED -> "INS"
+        }
+
     companion object {
         fun ofOrNull(
             ratingClass: ArcaeaRatingClass,
