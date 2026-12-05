@@ -25,7 +25,7 @@ import kotlin.uuid.Uuid
 @Preview(name = "Light", group = "BestImage", widthDp = 1600, heightDp = 1800)
 @Preview(name = "Dark", group = "BestImage", widthDp = 1600, heightDp = 1800, uiMode = UI_MODE_NIGHT_YES or UI_MODE_TYPE_NORMAL)
 @Composable
-private fun BestImageResultsGridPreview() {
+private fun BestImageRendererPreview() {
     val playResultsCalculated =
         previewBestEntries
             .map { PlayResultCalculated(playResult = it.playResult, chartInfo = it.chartInfo) }
