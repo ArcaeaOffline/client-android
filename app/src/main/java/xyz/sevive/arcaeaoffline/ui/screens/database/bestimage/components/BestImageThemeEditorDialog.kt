@@ -119,7 +119,7 @@ internal fun BestImageThemeEntryRow(
                     style = MaterialTheme.typography.bodyLarge,
                 )
                 Text(
-                    "${config.seed.toHexCode()} / ${stringResource(modeRes)} / ${config.variant.label()} ${config.specVersion.label()}",
+                    "${config.seed.toHexCode()} / ${stringResource(modeRes)} / ${config.variant.label()} (${config.specVersion.label()})",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -343,7 +343,7 @@ private fun EditorHomePage(
 
         TextItem(
             title = stringResource(R.string.database_best_image_theme_variant_label),
-            content = "${config.variant.label()} / ${config.specVersion.label()}",
+            content = "${config.variant.label()} (${config.specVersion.label()})",
             leadingIcon = Icons.Default.FormatPaint,
             leadingIconTint = MaterialTheme.colorScheme.primary,
             trailingIcon = Icons.AutoMirrored.Filled.KeyboardArrowRight,

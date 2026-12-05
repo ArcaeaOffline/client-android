@@ -25,7 +25,11 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -72,10 +76,16 @@ internal fun BestImageColorVariantContent(
     onStyleCommit: (BestImageThemeConfig) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var selectedSpec by rememberSaveable {
+        mutableStateOf(
+            if (config.variant.supportsSpec2025) config.specVersion else ColorSpec.SpecVersion.SPEC_2021,
+        )
+    }
+
     Column(modifier) {
         SpecSelector(
-            config = config,
-            onStyleCommit = onStyleCommit,
+            selectedSpec = selectedSpec,
+            onSelect = { selectedSpec = it },
             modifier =
                 Modifier.padding(
                     horizontal = MaterialTheme.spacing.pagePadding,
@@ -88,21 +98,21 @@ internal fun BestImageColorVariantContent(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState()),
         ) {
-            Variant.entries.forEach { variant ->
-                VariantItem(config, variant, onStyleCommit)
-            }
+            Variant.entries
+                .filter { it.supportsSpec2025 || selectedSpec == ColorSpec.SpecVersion.SPEC_2021 }
+                .forEach { variant ->
+                    VariantItem(config, variant, selectedSpec, onStyleCommit)
+                }
         }
     }
 }
 
 @Composable
 private fun SpecSelector(
-    config: BestImageThemeConfig,
-    onStyleCommit: (BestImageThemeConfig) -> Unit,
+    selectedSpec: ColorSpec.SpecVersion,
+    onSelect: (ColorSpec.SpecVersion) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val is2025Supported = config.variant.supportsSpec2025
-
     Column(
         modifier,
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.sm),
@@ -114,16 +124,15 @@ private fun SpecSelector(
 
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
             SegmentedButton(
-                selected = !is2025Supported || config.specVersion == ColorSpec.SpecVersion.SPEC_2021,
-                onClick = { onStyleCommit(config.copy(specVersion = ColorSpec.SpecVersion.SPEC_2021)) },
+                selected = selectedSpec == ColorSpec.SpecVersion.SPEC_2021,
+                onClick = { onSelect(ColorSpec.SpecVersion.SPEC_2021) },
                 shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
             ) {
                 Text(ColorSpec.SpecVersion.SPEC_2021.label())
             }
             SegmentedButton(
-                selected = config.specVersion == ColorSpec.SpecVersion.SPEC_2025,
-                onClick = { onStyleCommit(config.copy(specVersion = ColorSpec.SpecVersion.SPEC_2025)) },
-                enabled = is2025Supported,
+                selected = selectedSpec == ColorSpec.SpecVersion.SPEC_2025,
+                onClick = { onSelect(ColorSpec.SpecVersion.SPEC_2025) },
                 shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
             ) {
                 Text(ColorSpec.SpecVersion.SPEC_2025.label())
@@ -136,21 +145,20 @@ private fun SpecSelector(
 private fun VariantItem(
     config: BestImageThemeConfig,
     variant: Variant,
+    specVersion: ColorSpec.SpecVersion,
     onStyleCommit: (BestImageThemeConfig) -> Unit,
 ) {
-    val specVersion = if (variant.supportsSpec2025) config.specVersion else ColorSpec.SpecVersion.SPEC_2021
     val palette =
         remember(config.seed, config.isDark, specVersion, variant) {
             BestImagePalette.of(config.copy(variant = variant, specVersion = specVersion))
         }
 
     RadioItem(
-        selected = config.variant == variant,
+        selected = config.variant == variant && config.specVersion == specVersion,
         onSelect = {
             onStyleCommit(config.copy(variant = variant, specVersion = specVersion))
         },
         title = variant.label(),
-        description = if (variant.supportsSpec2025) "2021 / 2025" else "2021",
         trailingSlot = {
             ColorVariantPreview(palette = palette)
         },
