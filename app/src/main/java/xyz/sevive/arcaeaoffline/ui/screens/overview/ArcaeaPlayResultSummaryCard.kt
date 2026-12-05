@@ -51,7 +51,7 @@ internal fun ArcaeaPlayResultSummaryCard(
         display?.difficultyWithSong?.let { ArcaeaRatingClassDisplay.of(it.ratingClass, it.ratingClassAlias) }
             ?: ArcaeaRatingClassDisplay.of(playResult.ratingClass)
     val levelText =
-        display?.let { ArcaeaFormatters.ratingTextParts(it.difficultyWithSong, it.chartInfo?.constant ?: 0).value }
+        display?.let { ArcaeaFormatters.ratingOrConstantTextParts(it.difficultyWithSong, it.chartInfo?.constant ?: 0).value }
     val difficultyText = listOfNotNull(ratingClassDisplay.name, levelText).joinToString(" ")
     val accent = rememberRatingClassAccent(ratingClassDisplay)
 

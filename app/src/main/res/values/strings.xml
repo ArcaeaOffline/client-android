@@ -305,6 +305,32 @@ CC BY-SA 3.0
     <string name="database_r30_rebuild_dialog_title">Rebuild Recent30 List</string>
     <string name="database_r30_rebuild_dialog_content">This will remove all the records in the current Recent30 list, and then re-calculate the list from scratch. Continue?</string>
 
+    <!-- Database best image pane -->
+    <string name="database_best_image_title">Best Image</string>
+    <string name="database_best_image_player_name_label">Player name</string>
+    <string name="database_best_image_render">Render preview</string>
+    <string name="database_best_image_update_preview">Update preview</string>
+    <string name="database_best_image_preview_hint">The preview is a thumbnail. Tap it to view it in full size.</string>
+    <string name="database_best_image_empty">No play results to render.</string>
+    <string name="database_best_image_render_failed">Failed to render the image</string>
+    <string name="database_best_image_save">Save image</string>
+    <string name="database_best_image_saved">Image saved to gallery</string>
+    <string name="database_best_image_save_failed">Failed to save the image</string>
+    <string name="database_best_image_resolution_standard">Standard</string>
+    <string name="database_best_image_resolution_high">High</string>
+    <string name="database_best_image_resolution_ultra">Ultra</string>
+    <string name="database_best_image_resolution_hint">Due to performance issues, this option only affects the exported file.\nThe generated preview is locked at standard quality.</string>
+    <string name="database_best_image_theme_light">Light</string>
+    <string name="database_best_image_theme_dark">Dark</string>
+    <string name="database_best_image_theme_entry_label">Theme</string>
+    <string name="database_best_image_theme_editor_title">Theme settings</string>
+    <string name="database_best_image_theme_presets_label">Preset colors</string>
+    <string name="database_best_image_theme_custom_color">Custom color</string>
+    <string name="database_best_image_theme_variant_label">Color variant</string>
+    <string name="database_best_image_theme_spec_label">Color spec</string>
+    <string name="database_best_image_background_hex_label">Background color (hex)</string>
+    <string name="database_best_image_background_hex_error">Invalid hex color</string>
+
     <!-- Database deduplicator pane -->
     <string name="database_deduplicator_title">Deduplicator</string>
     <string name="database_deduplicator_auto_select_identical">Auto select (identical)</string>

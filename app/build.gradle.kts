@@ -185,7 +185,6 @@ dependencies {
     implementation(libs.kermit)
     implementation(libs.bignum)
     implementation(libs.kim)
-    implementation(libs.materialkolor.color.utilities)
 
     implementation(libs.kotlinx.serialization)
     implementation(libs.ktoml.core)
@@ -217,6 +216,7 @@ dependencies {
     implementation(libs.panpf.zoomimage.sketch.koin)
 
     implementation(libs.github.cheonjaeung.gridlayout)
+    implementation(libs.colorpicker.compose)
 
     implementation(libs.aboutlibraries.core)
     implementation(libs.aboutlibraries.compose.m3)
