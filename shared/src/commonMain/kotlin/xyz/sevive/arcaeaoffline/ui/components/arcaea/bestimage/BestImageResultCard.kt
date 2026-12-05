@@ -139,7 +139,8 @@ internal fun BestImageResultCard(
                 modifier =
                     Modifier
                         .align(Alignment.BottomEnd)
-                        .offset(x = 4.dp, y = 10.dp),
+                        // overflow by design
+                        .offset(x = 6.dp, y = 16.dp),
                 softWrap = false,
                 color = palette.watermark,
             )

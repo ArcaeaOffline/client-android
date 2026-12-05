@@ -199,7 +199,7 @@ data class BestImagePalette(
 
 private const val TEXT_DIM_ALPHA = 0.7f
 private const val CARD_OUTLINE_ALPHA = 0.6f
-private const val WATERMARK_ALPHA = 0.1f
+private const val WATERMARK_ALPHA = 0.08f
 
 private const val CONTRAST_LEVEL = 0.0
 

@@ -82,7 +82,6 @@ internal object BestImageTypography {
         val index =
             TextStyle(
                 fontSize = 64.sp,
-                lineHeight = 60.sp,
                 fontWeight = FontWeight.Black,
                 fontFeatureSettings = "tnum",
             )
