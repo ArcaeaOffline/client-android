@@ -7,7 +7,17 @@ import androidx.compose.ui.graphics.toArgb
 import com.materialkolor.blend.Blend
 import com.materialkolor.dynamiccolor.ColorSpec
 import com.materialkolor.hct.Hct
+import com.materialkolor.scheme.DynamicScheme
+import com.materialkolor.scheme.SchemeContent
+import com.materialkolor.scheme.SchemeExpressive
+import com.materialkolor.scheme.SchemeFidelity
+import com.materialkolor.scheme.SchemeFruitSalad
+import com.materialkolor.scheme.SchemeMonochrome
+import com.materialkolor.scheme.SchemeNeutral
+import com.materialkolor.scheme.SchemeRainbow
+import com.materialkolor.scheme.SchemeTonalSpot
 import com.materialkolor.scheme.SchemeVibrant
+import com.materialkolor.scheme.Variant
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaPlayResultClearType
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClassDisplay
 import xyz.sevive.arcaeaoffline.ui.components.RatingClassAccent
@@ -18,12 +28,23 @@ import xyz.sevive.arcaeaoffline.ui.theme.ArcaeaColors
  *
  * @param isDark Light or dark render mode.
  * @param seed Seed color of the Material dynamic scheme built by [BestImagePalette.of].
+ * @param variant Material dynamic color variant the scheme palettes are derived with.
+ * @param specVersion Material color spec revision. Variants without 2025 support render with
+ *   [ColorSpec.SpecVersion.SPEC_2021] regardless of this value. See [Variant.supportsSpec2025].
  */
 @Immutable
 data class BestImageThemeConfig(
-    val isDark: Boolean,
-    val seed: Color = Color(0xFF6750A4),
-)
+    val isDark: Boolean = false,
+    val seed: Color = Color(DEFAULT_SEED_ARGB),
+    val variant: Variant = Variant.VIBRANT,
+    val specVersion: ColorSpec.SpecVersion = ColorSpec.SpecVersion.SPEC_2025,
+) {
+    companion object {
+        const val DEFAULT_SEED_ARGB = 0xFF6750A4L
+
+        val DEFAULT = BestImageThemeConfig()
+    }
+}
 
 @Immutable
 data class ClearTypeBadgeStyle(
@@ -54,13 +75,7 @@ data class BestImagePalette(
         /** Resolves every color from [config]. */
         fun of(config: BestImageThemeConfig): BestImagePalette {
             val seedHct = Hct.fromInt(config.seed.toArgb())
-            val scheme =
-                SchemeVibrant(
-                    sourceColorHct = seedHct,
-                    isDark = config.isDark,
-                    contrastLevel = 0.0,
-                    specVersion = ColorSpec.SpecVersion.SPEC_2025,
-                )
+            val scheme = schemeOf(config, seedHct)
             val onBackground = Color(scheme.onSurface)
             val arcaea = if (config.isDark) ArcaeaColors.Dark else ArcaeaColors.Light
 
@@ -78,6 +93,24 @@ data class BestImagePalette(
                     ArcaeaRatingClassDisplay.entries.associateWith { ratingClassAccent(it, config, seedHct) },
                 clearTypeBadges = clearTypeBadgeStyles(config),
             )
+        }
+
+        private fun schemeOf(
+            config: BestImageThemeConfig,
+            seedHct: Hct,
+        ): DynamicScheme {
+            val specVersion = config.specVersion
+            return when (config.variant) {
+                Variant.MONOCHROME -> SchemeMonochrome(seedHct, config.isDark, CONTRAST_LEVEL, specVersion)
+                Variant.NEUTRAL -> SchemeNeutral(seedHct, config.isDark, CONTRAST_LEVEL, specVersion)
+                Variant.TONAL_SPOT -> SchemeTonalSpot(seedHct, config.isDark, CONTRAST_LEVEL, specVersion)
+                Variant.VIBRANT -> SchemeVibrant(seedHct, config.isDark, CONTRAST_LEVEL, specVersion)
+                Variant.EXPRESSIVE -> SchemeExpressive(seedHct, config.isDark, CONTRAST_LEVEL, specVersion)
+                Variant.FIDELITY -> SchemeFidelity(seedHct, config.isDark, CONTRAST_LEVEL, specVersion)
+                Variant.CONTENT -> SchemeContent(seedHct, config.isDark, CONTRAST_LEVEL, specVersion)
+                Variant.RAINBOW -> SchemeRainbow(seedHct, config.isDark, CONTRAST_LEVEL, specVersion)
+                Variant.FRUIT_SALAD -> SchemeFruitSalad(seedHct, config.isDark, CONTRAST_LEVEL, specVersion)
+            }
         }
 
         private fun ratingClassAccent(
@@ -167,6 +200,15 @@ data class BestImagePalette(
 private const val TEXT_DIM_ALPHA = 0.7f
 private const val CARD_OUTLINE_ALPHA = 0.6f
 private const val WATERMARK_ALPHA = 0.1f
+
+private const val CONTRAST_LEVEL = 0.0
+
+private val SPEC_2025_VARIANTS =
+    setOf(Variant.EXPRESSIVE, Variant.VIBRANT, Variant.TONAL_SPOT, Variant.NEUTRAL)
+
+/** Whether [this] variant renders with [ColorSpec.SpecVersion.SPEC_2025]. */
+val Variant.supportsSpec2025: Boolean
+    get() = this in SPEC_2025_VARIANTS
 
 /** Static game-identity colors of each clear type. */
 internal enum class ClearTypeBadgeColors(

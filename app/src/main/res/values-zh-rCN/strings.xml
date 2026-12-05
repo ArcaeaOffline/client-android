@@ -274,6 +274,32 @@
     <string name="database_r30_rebuild_dialog_title">重建 R30 列表</string>
     <string name="database_r30_rebuild_dialog_content">将清除目前 R30 列表内的所有记录，然后再从头计算 R30。确定吗？</string>
 
+    <!-- Database best image pane -->
+    <string name="database_best_image_title">最佳成绩图</string>
+    <string name="database_best_image_player_name_label">玩家名</string>
+    <string name="database_best_image_render">生成预览</string>
+    <string name="database_best_image_update_preview">更新预览</string>
+    <string name="database_best_image_preview_hint">预览为缩略图，点按可放大查看。</string>
+    <string name="database_best_image_empty">没有可渲染的游玩记录。</string>
+    <string name="database_best_image_render_failed">渲染图像失败</string>
+    <string name="database_best_image_save">保存图像</string>
+    <string name="database_best_image_saved">图像已保存到相册</string>
+    <string name="database_best_image_save_failed">保存图像失败</string>
+    <string name="database_best_image_resolution_standard">标准</string>
+    <string name="database_best_image_resolution_high">高清</string>
+    <string name="database_best_image_resolution_ultra">超清</string>
+    <string name="database_best_image_resolution_hint">由于性能限制，此设置仅影响导出文件\n预览固定为标准品质</string>
+    <string name="database_best_image_theme_light">亮色</string>
+    <string name="database_best_image_theme_dark">暗色</string>
+    <string name="database_best_image_theme_entry_label">主题</string>
+    <string name="database_best_image_theme_editor_title">主题设置</string>
+    <string name="database_best_image_theme_presets_label">预设颜色</string>
+    <string name="database_best_image_theme_custom_color">自定义颜色</string>
+    <string name="database_best_image_theme_variant_label">配色变体</string>
+    <string name="database_best_image_theme_spec_label">配色规格版本</string>
+    <string name="database_best_image_background_hex_label">背景色（hex）</string>
+    <string name="database_best_image_background_hex_error">无效的 hex 颜色</string>
+
     <!-- Database deduplicator pane -->
     <string name="database_deduplicator_title">去重器</string>
     <string name="database_deduplicator_auto_select_identical">自动选择（完全相同）</string>

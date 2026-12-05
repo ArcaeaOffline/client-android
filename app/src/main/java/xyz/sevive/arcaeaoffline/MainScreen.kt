@@ -1,10 +1,16 @@
 package xyz.sevive.arcaeaoffline
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
+import androidx.compose.material3.adaptive.navigationsuite.rememberNavigationSuiteScaffoldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -12,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -78,6 +85,21 @@ fun MainScreen(
             navigationRailContainerColor = MaterialTheme.colorScheme.inverseOnSurface,
         )
 
+    val navigationSuiteState = rememberNavigationSuiteScaffoldState()
+
+    // TODO: remove this fucking patch when updating these fucking dependencies fuck
+    // https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0-alpha23
+    val density = LocalDensity.current
+    val isImeVisible = WindowInsets.ime.getBottom(density) > 0
+    val defaultLayoutType = NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(currentWindowAdaptiveInfo())
+    LaunchedEffect(isImeVisible, defaultLayoutType) {
+        if (isImeVisible && defaultLayoutType == NavigationSuiteType.NavigationBar) {
+            navigationSuiteState.hide()
+        } else {
+            navigationSuiteState.show()
+        }
+    }
+
     NavigationSuiteScaffold(
         navigationSuiteItems = {
             MainScreen.entries.forEach {
@@ -92,6 +114,7 @@ fun MainScreen(
         },
         modifier = modifier,
         navigationSuiteColors = navigationSuiteColors,
+        state = navigationSuiteState,
     ) {
         MainNavigationGraph(navController, initialNavigateRoute)
     }

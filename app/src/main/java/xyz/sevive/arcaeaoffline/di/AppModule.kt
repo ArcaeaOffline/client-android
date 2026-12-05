@@ -34,6 +34,7 @@ import xyz.sevive.arcaeaoffline.database.repositories.OcrQueueStagingItemReposit
 import xyz.sevive.arcaeaoffline.database.repositories.OcrQueueTaskRepository
 import xyz.sevive.arcaeaoffline.database.repositories.OcrQueueTaskRepositoryImpl
 import xyz.sevive.arcaeaoffline.datastore.AppPreferencesRepository
+import xyz.sevive.arcaeaoffline.datastore.BestImagePreferencesRepository
 import xyz.sevive.arcaeaoffline.datastore.EmergencyModePreferencesRepository
 import xyz.sevive.arcaeaoffline.datastore.OcrQueuePreferencesRepository
 import xyz.sevive.arcaeaoffline.datastore.UnstableFlavorPreferencesRepository
@@ -46,6 +47,7 @@ import xyz.sevive.arcaeaoffline.ui.activities.EmergencyModeActivityViewModel
 import xyz.sevive.arcaeaoffline.ui.activities.ocrfromshare.OcrFromShareViewModel
 import xyz.sevive.arcaeaoffline.ui.screens.database.DatabaseNavEntryViewModel
 import xyz.sevive.arcaeaoffline.ui.screens.database.addplayresult.DatabaseAddPlayResultViewModel
+import xyz.sevive.arcaeaoffline.ui.screens.database.bestimage.DatabaseBestImageViewModel
 import xyz.sevive.arcaeaoffline.ui.screens.database.bestlist.DatabaseBestListViewModel
 import xyz.sevive.arcaeaoffline.ui.screens.database.deduplicator.DatabaseDeduplicatorViewModel
 import xyz.sevive.arcaeaoffline.ui.screens.database.playdata.DatabasePlayDataViewModel
@@ -148,6 +150,7 @@ val appModule =
         single<OcrQueueStagingBatchRepository>()
 
         single<AppPreferencesRepository>()
+        single<BestImagePreferencesRepository>()
         single<EmergencyModePreferencesRepository>()
         single<OcrQueuePreferencesRepository>()
         single<UnstableFlavorPreferencesRepository>()
@@ -168,6 +171,7 @@ val appModule =
         viewModel<DatabaseAddPlayResultViewModel>()
         viewModel<DatabasePlayResultListViewModel>()
         viewModel<DatabaseBestListViewModel>()
+        viewModel<DatabaseBestImageViewModel>()
         viewModel<DatabaseR30ListViewModel>()
         viewModel<DatabaseDeduplicatorViewModel>()
         viewModel<OcrDependenciesScreenViewModel>()

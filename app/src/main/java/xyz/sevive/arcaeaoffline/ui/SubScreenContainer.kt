@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -29,13 +30,18 @@ import xyz.sevive.arcaeaoffline.ui.navigation.LocalListDetailNavigationContext
 private fun SubScreenContainerImpl(
     topBar: @Composable () -> Unit,
     modifier: Modifier = Modifier,
+    bottomBar: @Composable () -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
     snackbarHost: @Composable () -> Unit = {},
     content: @Composable () -> Unit,
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        // Edge-to-edge windows are not resized by adjustResize: the keyboard only shows up as IME
+        // insets, which safeDrawing includes.
+        contentWindowInsets = WindowInsets.safeDrawing,
         topBar = topBar,
+        bottomBar = bottomBar,
         floatingActionButton = floatingActionButton,
         snackbarHost = snackbarHost,
     ) {
@@ -110,6 +116,7 @@ fun SubScreenContainer(
     title: String,
     modifier: Modifier = Modifier,
     actions: @Composable RowScope.() -> Unit = {},
+    bottomBar: @Composable () -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
     snackbarHost: @Composable () -> Unit = {},
     content: @Composable () -> Unit,
@@ -122,6 +129,7 @@ fun SubScreenContainer(
                 actions = actions,
             )
         },
+        bottomBar = bottomBar,
         floatingActionButton = floatingActionButton,
         snackbarHost = snackbarHost,
         content = content,
@@ -132,6 +140,7 @@ fun SubScreenContainer(
 fun SubScreenContainer(
     topBar: @Composable () -> Unit,
     modifier: Modifier = Modifier,
+    bottomBar: @Composable () -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
     snackbarHost: @Composable () -> Unit = {},
     content: @Composable () -> Unit,
@@ -139,6 +148,7 @@ fun SubScreenContainer(
     SubScreenContainerImpl(
         topBar = topBar,
         modifier = modifier,
+        bottomBar = bottomBar,
         floatingActionButton = floatingActionButton,
         snackbarHost = snackbarHost,
         content = content,

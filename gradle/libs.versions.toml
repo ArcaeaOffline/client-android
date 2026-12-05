@@ -35,6 +35,7 @@ kim = "0.31.0"
 vico = "3.3.0"
 
 materialkolor = "5.0.1"
+colorpicker = "1.1.4"
 
 junit = "4.13.2"
 robolectric = "4.16.1"
@@ -66,6 +67,7 @@ compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "
 compose-material-icons-extended = { module = "org.jetbrains.compose.material:material-icons-extended", version.ref = "compose-material-icons-extended" }
 
 materialkolor-color-utilities = { module = "com.materialkolor:material-color-utilities", version.ref = "materialkolor" }
+colorpicker-compose = { module = "com.github.skydoves:colorpicker-compose", version.ref = "colorpicker" }
 
 opencv = { module = "org.opencv:opencv", version.ref = "opencv" }
 apache-commons-compress = { module = "org.apache.commons:commons-compress", version.ref = "apache-commons-compress" }
