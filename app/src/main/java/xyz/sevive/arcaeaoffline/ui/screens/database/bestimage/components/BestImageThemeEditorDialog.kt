@@ -119,7 +119,7 @@ internal fun BestImageThemeEntryRow(
         modifier = modifier.fillMaxWidth(),
     ) {
         Row(
-            Modifier.padding(horizontal = MaterialTheme.spacing.lg, vertical = MaterialTheme.spacing.lg),
+            Modifier.padding(MaterialTheme.spacing.lg),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.lg),
         ) {
@@ -139,10 +139,14 @@ internal fun BestImageThemeEntryRow(
                             .background(config.seed, CircleShape)
                             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
                     )
+
+                    val seed = config.seed.toHexCode()
+                    val mode = stringResource(modeRes)
+                    val variant = config.variant.label()
+                    val specVersion = config.specVersion.label()
+
                     Text(
-                        "${config.seed.toHexCode()} / ${stringResource(
-                            modeRes,
-                        )} / ${config.variant.label()} (${config.specVersion.label()})",
+                        text = "$seed / $mode / $variant ($specVersion)",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
