@@ -121,21 +121,17 @@ class DatabaseBestImageViewModel(
     private val _playerName = MutableStateFlow("")
     val playerName: StateFlow<String> = _playerName.asStateFlow()
 
-    /** The persisted player name, updated on load and after each successful save. */
-    private val _savedPlayerName = MutableStateFlow("")
-    val savedPlayerName: StateFlow<String> = _savedPlayerName.asStateFlow()
+    private var playerNameCommitJob: Job? = null
 
     fun setPlayerName(name: String) {
         _playerName.value = name
-    }
-
-    fun savePlayerName() {
-        val name = _playerName.value
-        if (name.isBlank() || name == savedPlayerName.value) return
-        viewModelScope.launch {
-            preferencesRepository.setPlayerName(name)
-            _savedPlayerName.value = name
-        }
+        playerNameCommitJob?.cancel()
+        if (name.isBlank()) return
+        playerNameCommitJob =
+            viewModelScope.launch {
+                delay(PREFERENCES_COMMIT_DELAY)
+                preferencesRepository.setPlayerName(name)
+            }
     }
 
     private val _style = MutableStateFlow(BestImageThemeConfig.DEFAULT)
@@ -152,7 +148,7 @@ class DatabaseBestImageViewModel(
         styleCommitJob?.cancel()
         styleCommitJob =
             viewModelScope.launch {
-                delay(STYLE_COMMIT_DELAY)
+                delay(PREFERENCES_COMMIT_DELAY)
                 preferencesRepository.setThemeConfig(config)
             }
     }
@@ -203,7 +199,6 @@ class DatabaseBestImageViewModel(
         viewModelScope.launch {
             val preferences = preferencesRepository.preferencesFlow.first()
             _playerName.value = preferences.playerName
-            _savedPlayerName.value = preferences.playerName
             _scale.value = preferences.exportScale
             _style.value = preferences.toThemeConfig()
             _preferencesLoaded.value = true
@@ -442,6 +437,6 @@ class DatabaseBestImageViewModel(
 
         val exportScales = listOf(1f, 2f, 3f)
 
-        val STYLE_COMMIT_DELAY = 300.milliseconds
+        val PREFERENCES_COMMIT_DELAY = 300.milliseconds
     }
 }

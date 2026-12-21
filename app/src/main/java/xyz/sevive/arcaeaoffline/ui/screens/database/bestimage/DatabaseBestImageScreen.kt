@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -44,7 +45,6 @@ import xyz.sevive.arcaeaoffline.ui.common.PermissionRequiredDialog
 import xyz.sevive.arcaeaoffline.ui.components.ImagePreviewDialogFullscreen
 import xyz.sevive.arcaeaoffline.ui.navigation.DatabaseSubScreen
 import xyz.sevive.arcaeaoffline.ui.screens.database.bestimage.components.BestImageBottomActionsBar
-import xyz.sevive.arcaeaoffline.ui.screens.database.bestimage.components.BestImagePlayerNameField
 import xyz.sevive.arcaeaoffline.ui.screens.database.bestimage.components.BestImagePreviewArea
 import xyz.sevive.arcaeaoffline.ui.screens.database.bestimage.components.BestImageThemeEditorDialog
 import xyz.sevive.arcaeaoffline.ui.screens.database.bestimage.components.BestImageThemeEntryRow
@@ -59,7 +59,6 @@ fun DatabaseBestImageScreen(vm: DatabaseBestImageViewModel = koinViewModel()) {
     val uiState by vm.uiState.collectAsStateWithLifecycle()
     val renderState by vm.renderUiState.collectAsStateWithLifecycle()
     val playerName by vm.playerName.collectAsStateWithLifecycle()
-    val savedPlayerName by vm.savedPlayerName.collectAsStateWithLifecycle()
     val style by vm.style.collectAsStateWithLifecycle()
     val preferencesLoaded by vm.preferencesLoaded.collectAsStateWithLifecycle()
     val scale by vm.scale.collectAsStateWithLifecycle()
@@ -80,7 +79,8 @@ fun DatabaseBestImageScreen(vm: DatabaseBestImageViewModel = koinViewModel()) {
             data != null &&
             data.playResultsCalculated.isNotEmpty() &&
             !uiState.isLoading &&
-            !renderState.isBusy
+            !renderState.isBusy &&
+            playerName.isNotBlank()
     val canSave = preferencesLoaded && ready != null && !stale && !renderState.isRendering && !renderState.isSaving
 
     val snackbarHostState = remember { SnackbarHostState() }
@@ -177,13 +177,13 @@ fun DatabaseBestImageScreen(vm: DatabaseBestImageViewModel = koinViewModel()) {
                         )
                     }
 
-                    BestImagePlayerNameField(
+                    OutlinedTextField(
                         value = playerName,
-                        savedValue = savedPlayerName,
                         onValueChange = vm::setPlayerName,
-                        onSave = vm::savePlayerName,
-                        enabled = preferencesLoaded,
                         modifier = Modifier.fillMaxWidth(),
+                        label = { Text(stringResource(R.string.database_best_image_player_name_label)) },
+                        singleLine = true,
+                        enabled = preferencesLoaded,
                     )
 
                     BestImageThemeEntryRow(
