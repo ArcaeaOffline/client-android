@@ -324,6 +324,9 @@ CC BY-SA 3.0
     <string name="database_best_image_resolution_hint">Due to performance issues, this option only affects the exported file.\nThe generated preview is locked at standard quality.</string>
     <string name="database_best_image_theme_light">Light</string>
     <string name="database_best_image_theme_dark">Dark</string>
+    <string name="database_best_image_theme_reset">Reset to default theme</string>
+    <string name="database_best_image_theme_reset_dialog_title">Reset theme settings?</string>
+    <string name="database_best_image_theme_reset_dialog_message">This will restore your colors, variants, and other theme settings to their defaults.</string>
     <string name="database_best_image_theme_entry_label">Theme</string>
     <string name="database_best_image_theme_editor_title">Theme settings</string>
     <string name="database_best_image_theme_presets_label">Preset colors</string>

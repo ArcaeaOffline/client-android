@@ -35,9 +35,12 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FormatColorFill
 import androidx.compose.material.icons.filled.FormatPaint
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -45,6 +48,7 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -60,6 +64,9 @@ import androidx.compose.ui.window.DialogProperties
 import xyz.sevive.arcaeaoffline.R
 import xyz.sevive.arcaeaoffline.ui.components.TextItem
 import xyz.sevive.arcaeaoffline.ui.components.arcaea.bestimage.BestImageThemeConfig
+import xyz.sevive.arcaeaoffline.ui.components.dialogs.DialogConfirmButton
+import xyz.sevive.arcaeaoffline.ui.components.dialogs.DialogConfirmButtonDefaults
+import xyz.sevive.arcaeaoffline.ui.components.dialogs.DialogDismissTextButton
 import xyz.sevive.arcaeaoffline.ui.theme.spacing
 
 private val EditorDialogMaxWidth = 480.dp
@@ -279,7 +286,6 @@ private fun EditorPageContent(
                     Modifier
                         .fillMaxWidth()
                         .heightIn(max = maxHeight * EDITOR_CONTENT_MAX_HEIGHT_FRACTION)
-                        .padding(bottom = MaterialTheme.spacing.pagePadding)
                         .verticalScroll(rememberScrollState()),
                 )
             }
@@ -330,6 +336,40 @@ private fun EditorHomePage(
     onNavigate: (EditorPage) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var showResetConfirmDialog by rememberSaveable { mutableStateOf(false) }
+
+    if (showResetConfirmDialog) {
+        AlertDialog(
+            onDismissRequest = { showResetConfirmDialog = false },
+            icon = {
+                Icon(
+                    Icons.Default.RestartAlt,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.error,
+                )
+            },
+            title = {
+                Text(
+                    stringResource(R.string.database_best_image_theme_reset_dialog_title),
+                    color = MaterialTheme.colorScheme.error,
+                )
+            },
+            text = { Text(stringResource(R.string.database_best_image_theme_reset_dialog_message)) },
+            confirmButton = {
+                DialogConfirmButton(
+                    onClick = {
+                        onStyleCommit(BestImageThemeConfig.DEFAULT)
+                        showResetConfirmDialog = false
+                    },
+                    colors = DialogConfirmButtonDefaults.dangerColors,
+                )
+            },
+            dismissButton = {
+                DialogDismissTextButton(onClick = { showResetConfirmDialog = false })
+            },
+        )
+    }
+
     Column(modifier) {
         Row(
             Modifier
@@ -373,8 +413,10 @@ private fun EditorHomePage(
         SingleChoiceSegmentedButtonRow(
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = MaterialTheme.spacing.pagePadding)
-                .padding(top = MaterialTheme.spacing.lg),
+                .padding(
+                    horizontal = MaterialTheme.spacing.pagePadding,
+                    vertical = MaterialTheme.spacing.lg,
+                ),
         ) {
             SegmentedButton(
                 selected = !config.isDark,
@@ -390,6 +432,17 @@ private fun EditorHomePage(
             ) {
                 Text(stringResource(R.string.database_best_image_theme_dark))
             }
+        }
+
+        CompositionLocalProvider(
+            LocalContentColor provides MaterialTheme.colorScheme.error,
+        ) {
+            TextItem(
+                title = stringResource(R.string.database_best_image_theme_reset),
+                leadingIcon = Icons.Default.RestartAlt,
+                leadingIconTint = MaterialTheme.colorScheme.error,
+                onClick = { showResetConfirmDialog = true },
+            )
         }
     }
 }

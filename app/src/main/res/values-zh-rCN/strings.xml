@@ -293,6 +293,9 @@
     <string name="database_best_image_resolution_hint">由于性能限制，此设置仅影响导出文件\n预览固定为标准品质</string>
     <string name="database_best_image_theme_light">亮色</string>
     <string name="database_best_image_theme_dark">暗色</string>
+    <string name="database_best_image_theme_reset">恢复默认主题</string>
+    <string name="database_best_image_theme_reset_dialog_title">恢复默认主题</string>
+    <string name="database_best_image_theme_reset_dialog_message">颜色、配色变体及其他自定义主题选项将全部重置为默认状态</string>
     <string name="database_best_image_theme_entry_label">主题</string>
     <string name="database_best_image_theme_editor_title">主题设置</string>
     <string name="database_best_image_theme_presets_label">预设颜色</string>
