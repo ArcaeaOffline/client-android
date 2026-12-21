@@ -16,15 +16,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import xyz.sevive.arcaeaoffline.R
+import org.jetbrains.compose.resources.stringResource
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClassDisplay
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaScoringMode
 import xyz.sevive.arcaeaoffline.core.database.entities.PlayResult
 import xyz.sevive.arcaeaoffline.core.database.entities.playRating
 import xyz.sevive.arcaeaoffline.helpers.formatAsLocalizedDateTime
+import xyz.sevive.arcaeaoffline.resources.Res
+import xyz.sevive.arcaeaoffline.resources.play_result_no_date
 import xyz.sevive.arcaeaoffline.ui.components.rememberArcaeaChartDisplay
 import xyz.sevive.arcaeaoffline.ui.components.rememberRatingClassAccent
 import xyz.sevive.arcaeaoffline.ui.helpers.ArcaeaFormatters
@@ -43,7 +44,6 @@ internal fun ArcaeaPlayResultSummaryCard(
     scoringMode: ArcaeaScoringMode,
     modifier: Modifier = Modifier,
 ) {
-    val resources = LocalResources.current
     val display by rememberArcaeaChartDisplay(playResult.songId, playResult.ratingClass)
 
     val title = display?.difficultyWithSong?.title ?: playResult.songId
@@ -51,7 +51,7 @@ internal fun ArcaeaPlayResultSummaryCard(
         display?.difficultyWithSong?.let { ArcaeaRatingClassDisplay.of(it.ratingClass, it.ratingClassAlias) }
             ?: ArcaeaRatingClassDisplay.of(playResult.ratingClass)
     val levelText =
-        display?.let { ArcaeaFormatters.ratingTextParts(it.difficultyWithSong, it.chartInfo?.constant ?: 0).value }
+        display?.let { ArcaeaFormatters.ratingOrConstantTextParts(it.difficultyWithSong, it.chartInfo?.constant ?: 0).value }
     val difficultyText = listOfNotNull(ratingClassDisplay.name, levelText).joinToString(" ")
     val accent = rememberRatingClassAccent(ratingClassDisplay)
 
@@ -61,9 +61,10 @@ internal fun ArcaeaPlayResultSummaryCard(
         remember(display, playResult, scoringMode) {
             ArcaeaFormatters.potentialToText(display?.chartInfo?.let { playResult.playRating(it, scoringMode) })
         }
+    val noDateText = stringResource(Res.string.play_result_no_date)
     val dateText =
-        remember(playResult.date) {
-            playResult.date?.formatAsLocalizedDateTime() ?: resources.getString(R.string.play_result_no_date)
+        remember(playResult.date, noDateText) {
+            playResult.date?.formatAsLocalizedDateTime() ?: noDateText
         }
 
     Card(modifier) {

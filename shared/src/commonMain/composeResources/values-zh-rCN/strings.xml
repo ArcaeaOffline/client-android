@@ -9,6 +9,7 @@
     <string name="arcaea_play_result_score">分数</string>
     <string name="arcaea_constant">定数</string>
     <string name="arcaea_play_rating">单曲潜力值</string>
+    <string name="play_result_no_date">// 无日期 //</string>
 
     <!-- PlayResult validator warnings -->
     <plurals name="play_result_validator_warning_count">

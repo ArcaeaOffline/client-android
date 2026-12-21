@@ -6,8 +6,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BugReport
@@ -106,6 +108,7 @@ fun BaseSettingsItem(
         Modifier
             .clickable(onClick != null) { onClick?.invoke() }
             .minimumInteractiveComponentSize()
+            .height(IntrinsicSize.Min)
             .then(modifier),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -259,13 +262,14 @@ data class SelectOption<T>(
 fun RadioItem(
     selected: Boolean,
     onSelect: () -> Unit,
-    title: String,
+    title: @Composable ColumnScope.() -> Unit,
     modifier: Modifier = Modifier,
     description: String? = null,
+    trailingSlot: (@Composable () -> Unit)? = null,
 ) {
     BaseSettingsItem(
         onClick = onSelect,
-        title = { Text(title) },
+        title = title,
         description = description,
         leadingSlot = {
             RadioButton(
@@ -273,6 +277,26 @@ fun RadioItem(
                 onClick = null,
             )
         },
+        trailingSlot = trailingSlot,
+        modifier = modifier,
+    )
+}
+
+@Composable
+fun RadioItem(
+    selected: Boolean,
+    onSelect: () -> Unit,
+    title: String,
+    modifier: Modifier = Modifier,
+    description: String? = null,
+    trailingSlot: (@Composable () -> Unit)? = null,
+) {
+    RadioItem(
+        selected = selected,
+        onSelect = onSelect,
+        title = { Text(title) },
+        description = description,
+        trailingSlot = trailingSlot,
         modifier = modifier,
     )
 }

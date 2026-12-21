@@ -124,8 +124,10 @@ kotlin {
 
             implementation(libs.bignum)
             implementation(libs.kermit)
-
+            api(libs.materialkolor.color.utilities)
             implementation(libs.ktor.client.core)
+            implementation(libs.vico.compose)
+            implementation(libs.vico.compose.m3)
 
             api(androidx.room3.runtime)
             implementation(androidx.sqlite.bundled)

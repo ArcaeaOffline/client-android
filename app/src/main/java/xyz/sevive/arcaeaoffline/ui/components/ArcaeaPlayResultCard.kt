@@ -58,6 +58,8 @@ import xyz.sevive.arcaeaoffline.core.database.entities.DifficultyWithSong
 import xyz.sevive.arcaeaoffline.core.database.entities.PlayResult
 import xyz.sevive.arcaeaoffline.core.validation.PlayResultFinding
 import xyz.sevive.arcaeaoffline.helpers.formatAsLocalizedDateTime
+import xyz.sevive.arcaeaoffline.resources.Res
+import xyz.sevive.arcaeaoffline.resources.play_result_no_date
 import xyz.sevive.arcaeaoffline.ui.components.playresult.PlayResultWarningDetailsDialog
 import xyz.sevive.arcaeaoffline.ui.components.playresult.playResultWarningCountText
 import xyz.sevive.arcaeaoffline.ui.helpers.ArcaeaFormatters
@@ -67,6 +69,7 @@ import xyz.sevive.arcaeaoffline.ui.theme.extendedColorScheme
 import xyz.sevive.arcaeaoffline.ui.theme.playResultGradeGradientBrush
 import xyz.sevive.arcaeaoffline.ui.theme.spacing
 import kotlin.time.Instant
+import org.jetbrains.compose.resources.stringResource as cmpStringResource
 
 @Composable
 private fun pflAnnotatedString(
@@ -134,10 +137,10 @@ fun ArcaeaPlayResultCard(
     val cardColors = colors ?: CardDefaults.cardColors()
 
     val scoreText = remember(playResult.score) { ArcaeaFormatters.score(playResult.score) }
+    val noDateText = cmpStringResource(Res.string.play_result_no_date)
     val dateText =
-        remember(playResult.date) {
-            playResult.date?.formatAsLocalizedDateTime()
-                ?: resources.getString(R.string.play_result_no_date)
+        remember(playResult.date, noDateText) {
+            playResult.date?.formatAsLocalizedDateTime() ?: noDateText
         }
     val clearTypeAndModifierText =
         remember(playResult.clearType, playResult.modifier) {

@@ -138,7 +138,7 @@ fun ArcaeaChartCard(
                 },
                 label = "ratingClassFlipping",
             ) { (dws, info) ->
-                val (ratingClass, value) = ArcaeaFormatters.ratingTextParts(dws, info?.constant ?: 0)
+                val (ratingClass, value) = ArcaeaFormatters.ratingOrConstantTextParts(dws, info?.constant ?: 0)
 
                 Column(horizontalAlignment = Alignment.End) {
                     Text(

@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.materialkolor.hct.Hct
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClassDisplay
+import xyz.sevive.arcaeaoffline.ui.theme.LocalDarkTheme
 import xyz.sevive.arcaeaoffline.ui.theme.isSystemInDarkTheme
 import xyz.sevive.arcaeaoffline.ui.theme.ratingClassColor
 
@@ -26,8 +27,7 @@ data class RatingClassAccent(
  */
 @Composable
 fun rememberRatingClassAccent(display: ArcaeaRatingClassDisplay): RatingClassAccent {
-    // TODO: change to local when theme settings added
-    val isDarkTheme = isSystemInDarkTheme()
+    val isDarkTheme = LocalDarkTheme.current ?: isSystemInDarkTheme()
     val textTone = if (isDarkTheme) 80.0 else 32.0
     val accentColor by animateColorAsState(
         targetValue = ratingClassColor(display),

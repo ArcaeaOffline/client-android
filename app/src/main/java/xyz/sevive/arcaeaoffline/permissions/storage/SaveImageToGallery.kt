@@ -11,6 +11,7 @@ import androidx.core.content.ContextCompat
 import co.touchlab.kermit.Logger
 import java.io.File
 import java.io.IOException
+import java.io.OutputStream
 
 /** Writes image bytes into the public Pictures gallery. */
 object SaveImageToGallery {
@@ -48,19 +49,47 @@ object SaveImageToGallery {
         dateTakenMillis: Long,
         mimeType: String,
     ) {
-        logger.i { "Saving $fileName to gallery" }
+        saveImage(context, fileName, dateTakenMillis, mimeType) { it.write(bytes) }
+    }
 
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            saveImageBytesPreQ(context, fileName, bytes)
-        } else {
-            saveImageBytesQPlus(context, fileName, bytes, dateTakenMillis, mimeType)
+    /**
+     * Same as [saveImageBytes], but streams [file] into the gallery.
+     *
+     * @throws IOException If reading [file] or writing the image fails.
+     * @throws SecurityException On API < 29 when [checkPermission] is false.
+     */
+    fun saveImageFile(
+        context: Context,
+        fileName: String,
+        file: File,
+        dateTakenMillis: Long,
+        mimeType: String,
+    ) {
+        saveImage(context, fileName, dateTakenMillis, mimeType) { out ->
+            file.inputStream().use { it.copyTo(out) }
         }
     }
 
-    private fun saveImageBytesPreQ(
+    private fun saveImage(
         context: Context,
         fileName: String,
-        bytes: ByteArray,
+        dateTakenMillis: Long,
+        mimeType: String,
+        write: (OutputStream) -> Unit,
+    ) {
+        logger.i { "Saving $fileName to gallery" }
+
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            saveImagePreQ(context, fileName, write)
+        } else {
+            saveImageQPlus(context, fileName, dateTakenMillis, mimeType, write)
+        }
+    }
+
+    private fun saveImagePreQ(
+        context: Context,
+        fileName: String,
+        write: (OutputStream) -> Unit,
     ) {
         if (!checkPermission(context)) {
             throw SecurityException("WRITE_EXTERNAL_STORAGE permission is not granted")
@@ -91,7 +120,7 @@ object SaveImageToGallery {
             }
         }
         try {
-            target.outputStream().use { it.write(bytes) }
+            target.outputStream().use(write)
         } catch (e: Exception) {
             // A failed save must not leave a partial file behind
             target.delete()
@@ -99,12 +128,12 @@ object SaveImageToGallery {
         }
     }
 
-    private fun saveImageBytesQPlus(
+    private fun saveImageQPlus(
         context: Context,
         fileName: String,
-        bytes: ByteArray,
         dateTakenMillis: Long,
         mimeType: String,
+        write: (OutputStream) -> Unit,
     ) {
         val values =
             ContentValues().apply {
@@ -128,7 +157,7 @@ object SaveImageToGallery {
                 resolver.openOutputStream(uri)
                     ?: throw IOException("Failed to open the MediaStore entry for writing")
 
-            outputStream.use { it.write(bytes) }
+            outputStream.use(write)
 
             values.clear()
             values.put(MediaStore.MediaColumns.IS_PENDING, 0)

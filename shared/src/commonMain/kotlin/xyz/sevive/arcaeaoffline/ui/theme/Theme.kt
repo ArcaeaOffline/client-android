@@ -5,6 +5,14 @@ import androidx.compose.runtime.staticCompositionLocalOf
 
 val LocalExtendedColorScheme = staticCompositionLocalOf { ExtendedColorScheme() }
 
+/**
+ * The dark mode resolved by the nearest enclosing theme scope, or `null` when no scope provides
+ * one.
+ *
+ * [xyz.sevive.arcaeaoffline.ui.theme.isSystemInDarkTheme] can be used as a fallback.
+ */
+val LocalDarkTheme = staticCompositionLocalOf<Boolean?> { null }
+
 @Composable
 expect fun isSystemInDarkTheme(): Boolean
 

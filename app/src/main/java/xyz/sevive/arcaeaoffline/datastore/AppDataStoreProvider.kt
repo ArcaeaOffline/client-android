@@ -33,6 +33,21 @@ object AppDataStoreProvider {
                 },
         )
 
+    fun bestImagePreferences(context: Context): DataStore<BestImagePreferences> =
+        DataStoreFactory.create(
+            storage =
+                OkioStorage(
+                    fileSystem = FileSystem.SYSTEM,
+                    serializer = BestImagePreferencesSerializer,
+                    producePath = { context.dataStoreFile("best_image_preferences.toml").toOkioPath() },
+                ),
+            corruptionHandler =
+                ReplaceFileCorruptionHandler {
+                    logCorrupt("BestImagePreferences")
+                    BestImagePreferencesSerializer.defaultValue
+                },
+        )
+
     fun emergencyModePreferences(context: Context): DataStore<EmergencyModePreferences> =
         DataStoreFactory.create(
             storage =
