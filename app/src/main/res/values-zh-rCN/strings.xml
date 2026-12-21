@@ -41,7 +41,6 @@
     <string name="arcaea_button_resource_unavailable">Arcaea 资源不可用</string>
 
     <!-- ArcaeaPlayResultCard -->
-    <string name="play_result_no_date">// 无日期 //</string>
     <string name="play_result_no_clear_type">// 无通关状态 //</string>
     <string name="play_result_no_modifier">// 无 Modifier //</string>
     <string name="play_result_no_comment">// 无备注 //</string>

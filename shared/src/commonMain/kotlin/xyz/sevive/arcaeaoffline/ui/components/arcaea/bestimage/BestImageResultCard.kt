@@ -31,6 +31,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.resources.stringResource
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaPlayResultClearType
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaPlayResultModifier
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClass
@@ -38,6 +39,8 @@ import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClassDisplay
 import xyz.sevive.arcaeaoffline.core.database.entities.ChartInfo
 import xyz.sevive.arcaeaoffline.core.database.entities.PlayResult
 import xyz.sevive.arcaeaoffline.core.database.entities.PlayResultCalculated
+import xyz.sevive.arcaeaoffline.resources.Res
+import xyz.sevive.arcaeaoffline.resources.play_result_no_date
 import xyz.sevive.arcaeaoffline.ui.helpers.ArcaeaFormatters
 import kotlin.time.Instant
 import kotlin.uuid.Uuid
@@ -245,7 +248,7 @@ internal fun BestImageResultCard(
                         }
 
                         Text(
-                            playResultCalculated.date?.let(formatDateTime) ?: "No date",
+                            playResultCalculated.date?.let(formatDateTime) ?: stringResource(Res.string.play_result_no_date),
                             style = BestImageTypography.ResultCard.date,
                             color = secondaryColor,
                         )

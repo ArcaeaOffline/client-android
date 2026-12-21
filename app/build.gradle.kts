@@ -201,6 +201,9 @@ dependencies {
     implementation(libs.filekit.core)
     implementation(libs.filekit.dialogs.compose)
 
+    // Shared resources from :shared
+    implementation(libs.compose.components.resources)
+
     implementation(libs.opencv)
     implementation(libs.apache.commons.compress)
 

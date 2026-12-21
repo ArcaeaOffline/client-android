@@ -9,6 +9,7 @@
     <string name="arcaea_play_result_score">Score</string>
     <string name="arcaea_constant">Constant</string>
     <string name="arcaea_play_rating">Play Rating</string>
+    <string name="play_result_no_date">// No date //</string>
 
     <!-- PlayResult validator warnings -->
     <plurals name="play_result_validator_warning_count">
