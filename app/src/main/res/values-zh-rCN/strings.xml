@@ -280,6 +280,8 @@
     <string name="database_best_image_render">生成预览</string>
     <string name="database_best_image_update_preview">更新预览</string>
     <string name="database_best_image_preview_hint">预览为缩略图，点按可放大查看。</string>
+    <string name="database_best_image_rendering_hint_title">正在渲染</string>
+    <string name="database_best_image_rendering_hint_body">应用将暂时处于无响应状态\n请勿关闭</string>
     <string name="database_best_image_empty">没有可渲染的游玩记录。</string>
     <string name="database_best_image_render_failed">渲染图像失败</string>
     <string name="database_best_image_save">保存图像</string>

@@ -311,6 +311,8 @@ CC BY-SA 3.0
     <string name="database_best_image_render">Render preview</string>
     <string name="database_best_image_update_preview">Update preview</string>
     <string name="database_best_image_preview_hint">The preview is a thumbnail. Tap it to view it in full size.</string>
+    <string name="database_best_image_rendering_hint_title">Rendering</string>
+    <string name="database_best_image_rendering_hint_body">The app will temporarily stop responding.\nPlease don\'t close it.</string>
     <string name="database_best_image_empty">No play results to render.</string>
     <string name="database_best_image_render_failed">Failed to render the image</string>
     <string name="database_best_image_save">Save image</string>

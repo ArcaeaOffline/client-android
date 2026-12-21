@@ -27,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
@@ -93,6 +94,16 @@ fun DatabaseBestImageScreen(vm: DatabaseBestImageViewModel = koinViewModel()) {
         }
     }
 
+    // The capture runs on the main thread and freezes it. Resuming one frame after the
+    // recomposition that shows the hint means that frame's draw has been submitted, so the
+    // hint is on screen before the freeze begins.
+    LaunchedEffect(renderState.hintRequest) {
+        if (renderState.hintRequest != 0) {
+            withFrameNanos { }
+            vm.onBusyHintDrawn()
+        }
+    }
+
     val onSaveImage = {
         if (activity != null && data != null) {
             if (SaveImageToGallery.checkPermission(context)) {
@@ -153,6 +164,7 @@ fun DatabaseBestImageScreen(vm: DatabaseBestImageViewModel = koinViewModel()) {
                     isLoading = uiState.isLoading,
                     stale = stale,
                     busy = renderState.isBusy,
+                    capturing = renderState.isSaving || renderState.isRendering,
                     onOpenPreview = { ready?.previewFile?.let { previewUriString = it.toString() } },
                     modifier =
                         Modifier

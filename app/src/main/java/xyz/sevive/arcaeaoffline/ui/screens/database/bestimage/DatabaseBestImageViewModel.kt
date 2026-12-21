@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -102,6 +103,11 @@ class DatabaseBestImageViewModel(
         val isEncoding: Boolean = false,
         /** The export is being captured, encoded and written to the gallery. */
         val isSaving: Boolean = false,
+        /**
+         * ID of the capture request currently waiting for the busy hint to get on screen. The
+         * UI keys its confirmation effect on it.
+         */
+        val hintRequest: Int = 0,
         val ready: ReadyRender? = null,
     ) {
         val isBusy: Boolean get() = isRendering || isEncoding || isSaving
@@ -254,6 +260,23 @@ class DatabaseBestImageViewModel(
      */
     private var renderToken = 0
 
+    /** Completes when the UI reports the busy hint of the current request as drawn. */
+    private var hintDrawn = CompletableDeferred<Unit>()
+
+    /**
+     * Sets the busy flags through [busy] and suspends until the UI confirms the hint is drawn.
+     */
+    private suspend fun awaitBusyHintDrawn(busy: (RenderUiState) -> RenderUiState) {
+        hintDrawn = CompletableDeferred()
+        _renderUiState.update { busy(it).copy(hintRequest = it.hintRequest + 1) }
+        hintDrawn.await()
+    }
+
+    /** Called by the UI after the busy hint has been drawn to the screen. */
+    fun onBusyHintDrawn() {
+        hintDrawn.complete(Unit)
+    }
+
     fun render(
         activity: ComponentActivity,
         data: RendererData,
@@ -264,8 +287,8 @@ class DatabaseBestImageViewModel(
         renderJob?.cancel()
         renderJob =
             viewModelScope.launch {
-                _renderUiState.update { it.copy(isRendering = true) }
                 try {
+                    awaitBusyHintDrawn { it.copy(isRendering = true) }
                     val generatedAt = Clock.System.now()
                     val bitmap = capture(activity, data, playerName, style, generatedAt, PREVIEW_SCALE)
                     val ready = ReadyRender(bitmap, RenderSignature(data, playerName, style), generatedAt)
@@ -319,9 +342,9 @@ class DatabaseBestImageViewModel(
         if (state.isRendering || state.isSaving) return
 
         viewModelScope.launch {
-            _renderUiState.update { it.copy(isSaving = true) }
             val scoringMode = data.scoringMode
             try {
+                awaitBusyHintDrawn { it.copy(isSaving = true) }
                 val bitmap = capture(activity, data, playerName, style, ready.generatedAt, scale.value)
                 val file = withContext(Dispatchers.IO) { encodeToCacheFile(bitmap, EXPORT_FILE_BASE_NAME) }
                 // The export bitmap is never drawn; release its pixels before the gallery write.

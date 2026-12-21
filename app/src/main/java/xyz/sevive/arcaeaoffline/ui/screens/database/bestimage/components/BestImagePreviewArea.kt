@@ -1,11 +1,16 @@
 package xyz.sevive.arcaeaoffline.ui.screens.database.bestimage.components
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -14,11 +19,13 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import xyz.sevive.arcaeaoffline.R
 import xyz.sevive.arcaeaoffline.ui.components.arcaea.bestimage.BestImageSkeleton
 import xyz.sevive.arcaeaoffline.ui.components.arcaea.bestimage.BestImageThemeConfig
 import xyz.sevive.arcaeaoffline.ui.screens.database.bestimage.DatabaseBestImageViewModel
+import xyz.sevive.arcaeaoffline.ui.theme.spacing
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -32,6 +39,8 @@ private const val LOADING_ITEM_COUNT = 50
  *
  * @param stale Whether no capture exists or it no longer matches the current inputs.
  * @param busy Whether a capture, encoding or export is running; shown as a progress bar on top.
+ * @param capturing Whether a capture is starting or running and will freeze the main thread; an
+ *   opaque overlay with the rendering notice covers the content while it lasts.
  */
 @Composable
 internal fun BestImagePreviewArea(
@@ -41,6 +50,7 @@ internal fun BestImagePreviewArea(
     isLoading: Boolean,
     stale: Boolean,
     busy: Boolean,
+    capturing: Boolean,
     onOpenPreview: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -82,6 +92,32 @@ internal fun BestImagePreviewArea(
                     .fillMaxWidth()
                     .align(Alignment.TopCenter),
             )
+        }
+
+        if (capturing) {
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.9f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Column(
+                    Modifier.padding(horizontal = MaterialTheme.spacing.pagePadding),
+                    verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.sm),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        stringResource(R.string.database_best_image_rendering_hint_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.Center,
+                    )
+                    Text(
+                        stringResource(R.string.database_best_image_rendering_hint_body),
+                        style = MaterialTheme.typography.bodySmall,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
         }
     }
 }
