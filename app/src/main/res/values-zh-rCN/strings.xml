@@ -298,8 +298,8 @@
     <string name="database_best_image_theme_custom_color">自定义颜色</string>
     <string name="database_best_image_theme_variant_label">配色变体</string>
     <string name="database_best_image_theme_spec_label">配色规格版本</string>
-    <string name="database_best_image_background_hex_label">背景色（hex）</string>
-    <string name="database_best_image_background_hex_error">无效的 hex 颜色</string>
+    <string name="database_best_image_theme_color_hex_label">主题色（hex）</string>
+    <string name="database_best_image_theme_color_hex_error">无效的 hex 颜色</string>
 
     <!-- Database deduplicator pane -->
     <string name="database_deduplicator_title">去重器</string>

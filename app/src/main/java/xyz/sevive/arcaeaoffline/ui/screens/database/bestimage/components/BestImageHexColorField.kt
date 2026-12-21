@@ -52,7 +52,7 @@ internal fun BestImageHexColorField(
             text = it
             it.toBestImageColor()?.let(onColorChange)
         },
-        label = { Text(stringResource(R.string.database_best_image_background_hex_label)) },
+        label = { Text(stringResource(R.string.database_best_image_theme_color_hex_label)) },
         trailingIcon = {
             Box(
                 Modifier
@@ -62,7 +62,7 @@ internal fun BestImageHexColorField(
         },
         supportingText =
             if (isError) {
-                { Text(stringResource(R.string.database_best_image_background_hex_error)) }
+                { Text(stringResource(R.string.database_best_image_theme_color_hex_error)) }
             } else {
                 null
             },

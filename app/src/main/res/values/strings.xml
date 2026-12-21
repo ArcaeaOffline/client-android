@@ -329,8 +329,8 @@ CC BY-SA 3.0
     <string name="database_best_image_theme_custom_color">Custom color</string>
     <string name="database_best_image_theme_variant_label">Color variant</string>
     <string name="database_best_image_theme_spec_label">Color spec</string>
-    <string name="database_best_image_background_hex_label">Background color (hex)</string>
-    <string name="database_best_image_background_hex_error">Invalid hex color</string>
+    <string name="database_best_image_theme_color_hex_label">Theme color (hex)</string>
+    <string name="database_best_image_theme_color_hex_error">Invalid hex color</string>
 
     <!-- Database deduplicator pane -->
     <string name="database_deduplicator_title">Deduplicator</string>
