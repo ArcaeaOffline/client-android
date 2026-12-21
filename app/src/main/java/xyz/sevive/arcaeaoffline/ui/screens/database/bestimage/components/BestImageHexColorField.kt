@@ -39,12 +39,13 @@ internal fun BestImageHexColorField(
 ) {
     var text by rememberSaveable { mutableStateOf(color.toHexCode()) }
     var focused by remember { mutableStateOf(false) }
-    // Resync while unfocused only, so external color changes are echoed without overwriting typing.
+    val parsed = text.toBestImageColor()
+    // Skip while focused only when the text matches the external color, so slider changes
+    // still update the field without normalizing in-progress typing.
     LaunchedEffect(color, focused) {
-        if (!focused) text = color.toHexCode()
+        if (!focused || parsed != color) text = color.toHexCode()
     }
 
-    val parsed = text.toBestImageColor()
     val isError = text.isNotBlank() && parsed == null
     OutlinedTextField(
         value = text,
