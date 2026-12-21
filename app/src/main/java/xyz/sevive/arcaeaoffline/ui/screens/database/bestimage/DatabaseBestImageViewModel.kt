@@ -366,6 +366,10 @@ class DatabaseBestImageViewModel(
                 eventChannel.send(UiEvent.StringRes(R.string.database_best_image_saved))
             } catch (e: CancellationException) {
                 throw e
+            } catch (e: OutOfMemoryError) {
+                // High resolution exports can use a great mount of memory (>100 MB)
+                logger.e(e) { "Failed to save the best image" }
+                eventChannel.send(UiEvent.StringRes(R.string.database_best_image_save_failed_oom))
             } catch (e: Exception) {
                 logger.e(e) { "Failed to save the best image" }
                 eventChannel.send(UiEvent.StringRes(R.string.database_best_image_save_failed))

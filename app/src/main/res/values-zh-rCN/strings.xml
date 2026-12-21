@@ -286,6 +286,7 @@
     <string name="database_best_image_save">保存图像</string>
     <string name="database_best_image_saved">图像已保存到相册</string>
     <string name="database_best_image_save_failed">保存图像失败</string>
+    <string name="database_best_image_save_failed_oom">内存溢出，请降低导出分辨率选项</string>
     <string name="database_best_image_resolution_standard">标准</string>
     <string name="database_best_image_resolution_high">高清</string>
     <string name="database_best_image_resolution_ultra">超清</string>

@@ -316,7 +316,8 @@ CC BY-SA 3.0
     <string name="database_best_image_render_failed">Failed to render the image</string>
     <string name="database_best_image_save">Save image</string>
     <string name="database_best_image_saved">Image saved to gallery</string>
-    <string name="database_best_image_save_failed">Failed to save the image</string>
+    <string name="database_best_image_save_failed">Failed to save the image.</string>
+    <string name="database_best_image_save_failed_oom">Out of memory. Please lower the resolution option.</string>
     <string name="database_best_image_resolution_standard">Standard</string>
     <string name="database_best_image_resolution_high">High</string>
     <string name="database_best_image_resolution_ultra">Ultra</string>
