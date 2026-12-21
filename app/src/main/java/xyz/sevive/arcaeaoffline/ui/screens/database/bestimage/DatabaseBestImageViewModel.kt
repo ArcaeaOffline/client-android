@@ -249,7 +249,7 @@ class DatabaseBestImageViewModel(
         }.stateIn(
             viewModelScope,
             SharingStarted.WhileSubscribed(TIMEOUT_MILLIS),
-            UiState(),
+            UiState(isLoading = true),
         )
 
     private var renderJob: Job? = null

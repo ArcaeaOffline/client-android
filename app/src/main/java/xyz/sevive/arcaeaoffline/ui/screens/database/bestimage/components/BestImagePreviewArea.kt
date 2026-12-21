@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.Constraints
 import xyz.sevive.arcaeaoffline.R
 import xyz.sevive.arcaeaoffline.ui.components.arcaea.bestimage.BestImageSkeleton
 import xyz.sevive.arcaeaoffline.ui.components.arcaea.bestimage.BestImageThemeConfig
+import xyz.sevive.arcaeaoffline.ui.screens.EmptyScreen
 import xyz.sevive.arcaeaoffline.ui.screens.database.bestimage.DatabaseBestImageViewModel
 import xyz.sevive.arcaeaoffline.ui.theme.spacing
 import kotlin.math.min
@@ -63,9 +64,7 @@ internal fun BestImagePreviewArea(
             }
 
             itemCount == 0 -> {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(stringResource(R.string.database_best_image_empty))
-                }
+                EmptyScreen(Modifier.fillMaxSize(), text = stringResource(R.string.database_best_image_empty))
             }
 
             stale -> {
