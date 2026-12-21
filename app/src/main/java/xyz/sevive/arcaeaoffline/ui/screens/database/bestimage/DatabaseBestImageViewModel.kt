@@ -318,6 +318,12 @@ class DatabaseBestImageViewModel(
                         _renderUiState.update { it.copy(isRendering = false, isEncoding = false) }
                     }
                     throw e
+                } catch (e: OutOfMemoryError) {
+                    logger.e(e) { "Failed to render the best image" }
+                    if (token == renderToken) {
+                        _renderUiState.update { it.copy(isRendering = false, isEncoding = false) }
+                        eventChannel.send(UiEvent.StringRes(R.string.database_best_image_render_failed_oom))
+                    }
                 } catch (e: Exception) {
                     logger.e(e) { "Failed to render the best image" }
                     if (token == renderToken) {
