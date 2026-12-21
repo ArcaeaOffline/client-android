@@ -189,6 +189,8 @@ fun DatabaseBestImageScreen(vm: DatabaseBestImageViewModel = koinViewModel()) {
                         )
                     }
 
+                    // Locked only while exporting. The preview encodes off the main thread, and the field must
+                    // stay editable during that phase.
                     OutlinedTextField(
                         value = playerName,
                         onValueChange = vm::setPlayerName,

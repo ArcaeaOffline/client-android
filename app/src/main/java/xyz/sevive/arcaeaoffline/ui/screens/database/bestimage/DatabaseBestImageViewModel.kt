@@ -132,6 +132,7 @@ class DatabaseBestImageViewModel(
     fun setPlayerName(name: String) {
         _playerName.value = name
         playerNameCommitJob?.cancel()
+        // A blank name is not persisted. The image requires a name, so the last saved one stays in place.
         if (name.isBlank()) return
         playerNameCommitJob =
             viewModelScope.launch {
@@ -265,6 +266,9 @@ class DatabaseBestImageViewModel(
 
     /**
      * Sets the busy flags through [busy] and suspends until the UI confirms the hint is drawn.
+     *
+     * Each call is a new request. Its ID lets the UI drop the confirmation of a superseded
+     * request, so that confirmation cannot release this one.
      */
     private suspend fun awaitBusyHintDrawn(busy: (RenderUiState) -> RenderUiState) {
         hintDrawn = CompletableDeferred()
@@ -367,7 +371,7 @@ class DatabaseBestImageViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: OutOfMemoryError) {
-                // High resolution exports can use a great mount of memory (>100 MB)
+                // High resolution exports can use a great amount of memory (>100 MB).
                 logger.e(e) { "Failed to save the best image" }
                 eventChannel.send(UiEvent.StringRes(R.string.database_best_image_save_failed_oom))
             } catch (e: Exception) {
