@@ -20,8 +20,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -180,7 +180,7 @@ internal fun BestImageThemeEditorDialog(
             modifier =
                 Modifier
                     .fillMaxSize()
-                    .imePadding(),
+                    .safeDrawingPadding(),
         ) {
             val cardWidth = minOf(maxWidth * EDITOR_DIALOG_WIDTH_FRACTION, EditorDialogMaxWidth)
 
@@ -311,6 +311,9 @@ private fun EditorPageContent(
                     initialColor = config.seed,
                     onColorChanged = { onStyleUpdate(config.copy(seed = it)) },
                     Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = maxHeight * EDITOR_CONTENT_MAX_HEIGHT_FRACTION)
+                        .verticalScroll(rememberScrollState())
                         .padding(horizontal = MaterialTheme.spacing.pagePadding)
                         .padding(bottom = MaterialTheme.spacing.pagePadding),
                 )
