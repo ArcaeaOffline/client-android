@@ -195,12 +195,12 @@ fun DatabaseBestImageScreen(vm: DatabaseBestImageViewModel = koinViewModel()) {
                         modifier = Modifier.fillMaxWidth(),
                         label = { Text(stringResource(R.string.database_best_image_player_name_label)) },
                         singleLine = true,
-                        enabled = preferencesLoaded,
+                        enabled = preferencesLoaded && !renderState.isSaving,
                     )
 
                     BestImageThemeEntryRow(
                         config = style,
-                        enabled = preferencesLoaded,
+                        enabled = preferencesLoaded && !renderState.isSaving,
                         onClick = { showThemeEditor = true },
                     )
 
