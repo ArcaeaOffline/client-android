@@ -98,9 +98,10 @@ fun DatabaseBestImageScreen(vm: DatabaseBestImageViewModel = koinViewModel()) {
     // recomposition that shows the hint means that frame's draw has been submitted, so the
     // hint is on screen before the freeze begins.
     LaunchedEffect(renderState.hintRequest) {
-        if (renderState.hintRequest != 0) {
+        val requestId = renderState.hintRequest
+        if (requestId != 0) {
             withFrameNanos { }
-            vm.onBusyHintDrawn()
+            vm.onBusyHintDrawn(requestId)
         }
     }
 

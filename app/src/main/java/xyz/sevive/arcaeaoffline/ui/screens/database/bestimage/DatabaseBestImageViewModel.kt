@@ -261,24 +261,38 @@ class DatabaseBestImageViewModel(
      */
     private var renderToken = 0
 
-    /** Completes when the UI reports the busy hint of the current request as drawn. */
-    private var hintDrawn = CompletableDeferred<Unit>()
+    private var nextHintRequestId = 0
+    private var pendingHintRequest: PendingHintRequest? = null
 
-    /**
-     * Sets the busy flags through [busy] and suspends until the UI confirms the hint is drawn.
-     *
-     * Each call is a new request. Its ID lets the UI drop the confirmation of a superseded
-     * request, so that confirmation cannot release this one.
-     */
-    private suspend fun awaitBusyHintDrawn(busy: (RenderUiState) -> RenderUiState) {
-        hintDrawn = CompletableDeferred()
-        _renderUiState.update { busy(it).copy(hintRequest = it.hintRequest + 1) }
-        hintDrawn.await()
+    private class PendingHintRequest(
+        val id: Int,
+        val drawn: CompletableDeferred<Unit> = CompletableDeferred(),
+    )
+
+    private suspend fun PendingHintRequest.awaitDrawn() {
+        try {
+            drawn.await()
+        } finally {
+            // Only clear the hint state if a newer request has not replaced this one.
+            if (pendingHintRequest === this) pendingHintRequest = null
+        }
     }
 
-    /** Called by the UI after the busy hint has been drawn to the screen. */
-    fun onBusyHintDrawn() {
-        hintDrawn.complete(Unit)
+    /**
+     * Marks the request as busy and returns the pending hint confirmation. The UI echoes the
+     * request id so a superseded confirmation cannot release a newer request.
+     */
+    private fun beginBusyHint(busy: (RenderUiState) -> RenderUiState): PendingHintRequest {
+        val request = PendingHintRequest(++nextHintRequestId)
+        pendingHintRequest = request
+        _renderUiState.update { busy(it).copy(hintRequest = request.id) }
+        return request
+    }
+
+    /** Called by the UI after the busy hint of [requestId] has been drawn to the screen. */
+    fun onBusyHintDrawn(requestId: Int) {
+        val request = pendingHintRequest ?: return
+        if (request.id == requestId) request.drawn.complete(Unit)
     }
 
     fun render(
@@ -287,12 +301,14 @@ class DatabaseBestImageViewModel(
         playerName: String,
         style: BestImageThemeConfig,
     ) {
+        if (_renderUiState.value.isSaving) return
         val token = ++renderToken
         renderJob?.cancel()
+        val hint = beginBusyHint { it.copy(isRendering = true) }
         renderJob =
             viewModelScope.launch {
                 try {
-                    awaitBusyHintDrawn { it.copy(isRendering = true) }
+                    hint.awaitDrawn()
                     val generatedAt = Clock.System.now()
                     val bitmap = capture(activity, data, playerName, style, generatedAt, PREVIEW_SCALE)
                     val ready = ReadyRender(bitmap, RenderSignature(data, playerName, style), generatedAt)
@@ -350,11 +366,12 @@ class DatabaseBestImageViewModel(
         // What gets saved must be what is shown; the screen only enables the button while this holds.
         if (ready.signature != RenderSignature(data, playerName, style)) return
         if (state.isRendering || state.isSaving) return
+        val hint = beginBusyHint { it.copy(isSaving = true) }
 
         viewModelScope.launch {
             val scoringMode = data.scoringMode
             try {
-                awaitBusyHintDrawn { it.copy(isSaving = true) }
+                hint.awaitDrawn()
                 val bitmap = capture(activity, data, playerName, style, ready.generatedAt, scale.value)
                 val file = withContext(Dispatchers.IO) { encodeToCacheFile(bitmap, EXPORT_FILE_BASE_NAME) }
                 // The export bitmap is never drawn; release its pixels before the gallery write.
