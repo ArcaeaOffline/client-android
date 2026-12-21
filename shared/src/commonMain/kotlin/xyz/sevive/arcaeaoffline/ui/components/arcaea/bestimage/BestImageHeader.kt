@@ -13,6 +13,7 @@ import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClassDisplay
@@ -47,7 +48,12 @@ internal fun BestImageHeader(
                     color = BestImagePalette.current.textDim,
                 )
 
-                Text(playerName, style = BestImageTypography.Header.playerName)
+                Text(
+                    playerName,
+                    style = BestImageTypography.Header.playerName,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
 
             Row(
