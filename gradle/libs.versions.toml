@@ -23,7 +23,6 @@ io-sentry-sentryAndroid = "8.17.0"
 markdown-renderer = "0.41.0"
 panpf-sketch = "4.6.0"
 panpf-zoomimage = "1.6.0"
-github-cheonjaeung-gridlayout = "2.7.4"
 aboutlibraries = "14.2.1"
 kermit = "2.1.0"
 filekit = "0.14.2"
@@ -83,7 +82,6 @@ panpf-sketch-compose = { module = "io.github.panpf.sketch4:sketch-compose", vers
 panpf-sketch-compose-koin = { module = "io.github.panpf.sketch4:sketch-compose-koin", version.ref = "panpf-sketch" }
 panpf-sketch-extensions-appicon = { module = "io.github.panpf.sketch4:sketch-extensions-appicon", version.ref = "panpf-sketch" }
 panpf-zoomimage-sketch-koin = { module = "io.github.panpf.zoomimage:zoomimage-compose-sketch4-koin", version.ref = "panpf-zoomimage" }
-github-cheonjaeung-gridlayout = { module = "com.cheonjaeung.compose.grid:grid", version.ref = "github-cheonjaeung-gridlayout" }
 aboutlibraries-core = { module = "com.mikepenz:aboutlibraries-core", version.ref = "aboutlibraries" }
 aboutlibraries-compose-m3 = { module = "com.mikepenz:aboutlibraries-compose-m3", version.ref = "aboutlibraries" }
 kermit = { module = "co.touchlab:kermit", version.ref = "kermit" }

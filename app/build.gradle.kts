@@ -220,7 +220,6 @@ dependencies {
     implementation(libs.panpf.sketch.extensions.appicon)
     implementation(libs.panpf.zoomimage.sketch.koin)
 
-    implementation(libs.github.cheonjaeung.gridlayout)
     implementation(libs.colorpicker.compose)
 
     implementation(libs.aboutlibraries.core)
