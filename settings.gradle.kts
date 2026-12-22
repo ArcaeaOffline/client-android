@@ -26,7 +26,7 @@ dependencyResolutionManagement {
 
         maven {
             // used by
-            // 'com.github.requery:sqlite-android'
+            // com.github.Dansoftowner:jSystemThemeDetector
             setUrl("https://jitpack.io")
         }
     }

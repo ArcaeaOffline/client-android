@@ -40,6 +40,7 @@ junit = "4.13.2"
 robolectric = "4.16.1"
 
 dependencyAnalysis = "3.15.0"
+kotlinter = "6.0.0"
 
 
 [libraries]
@@ -123,3 +124,4 @@ aboutlibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "abo
 aboutlibraries-android = { id = "com.mikepenz.aboutlibraries.plugin.android", version.ref = "aboutlibraries" }
 
 dependencyAnalysis = { id = "com.autonomousapps.dependency-analysis", version.ref = "dependencyAnalysis" }
+kotlinter = { id = "org.jmailen.kotlinter", version.ref = "kotlinter" }

@@ -75,11 +75,11 @@ tasks.withType<Test>().configureEach {
 }
 
 kotlin {
+    jvmToolchain(21)
+
     compilerOptions {
         // Room3 compiler opt out
         freeCompilerArgs.add("-Xexpect-actual-classes")
-
-        optIn.add("kotlin.uuid.ExperimentalUuidApi")
     }
 
     jvm()
@@ -146,7 +146,7 @@ kotlin {
             //
             // filekit-core depends on jna-platform which introduces plain jna, so excluding
             // this does not affect compilation.
-            implementation("com.github.Dansoftowner:jSystemThemeDetector:${libs.versions.jSystemThemeDetector.get()}") {
+            implementation(libs.jSystemThemeDetector.get().toString()) {
                 exclude(group = "net.java.dev.jna", module = "jna")
             }
             implementation(libs.ktor.client.cio)
@@ -162,7 +162,6 @@ kotlin {
         }
 
         jvmTest.dependencies {
-            implementation(compose.desktop.currentOs)
             implementation(androidx.room3.testing)
         }
     }
