@@ -18,15 +18,16 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -41,7 +42,6 @@ import xyz.sevive.arcaeaoffline.ui.screens.EmptyScreen
 import xyz.sevive.arcaeaoffline.ui.theme.spacing
 import kotlin.math.round
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DatabaseBestListScreen(viewModel: DatabaseBestListViewModel = koinViewModel()) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -67,11 +67,12 @@ fun DatabaseBestListScreen(viewModel: DatabaseBestListViewModel = koinViewModel(
                 }
             },
             text = {
+                val limit = uiState.limit.toFloat()
+                val state = remember { SliderState(limit, steps = 4, trackRange = 10.0f..60.0f) }
+                state.value = limit
                 Slider(
-                    value = uiState.limit.toFloat(),
+                    state = state,
                     onValueChange = { viewModel.setLimit(round(it).toInt()) },
-                    valueRange = 10.0f..60.0f,
-                    steps = 4,
                 )
             },
         )

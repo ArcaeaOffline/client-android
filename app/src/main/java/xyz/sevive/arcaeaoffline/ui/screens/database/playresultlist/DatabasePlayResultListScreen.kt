@@ -30,7 +30,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -166,18 +165,7 @@ fun DatabasePlayResultListScreen(viewModel: DatabasePlayResultListViewModel = ko
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
     ) {
-        // The adaptive pane scaffold moves focus onto the destination pane when it changes, and
-        // the first focusable child of this pane is the search field, so the IME opens on entry
-        // and after every configuration change. As a focus target, this column takes that focus
-        // instead of the search field.
-        // Upstream issue: https://issuetracker.google.com/issues/445720462
-        // TODO: drop the focus target once adaptive-layout 1.3.0 is in use and
-        //   PaneScaffoldDirective.shouldAutoFocusCurrentDestination is set to false.
-        Column(
-            Modifier
-                .fillMaxSize()
-                .focusTarget(),
-        ) {
+        Column(Modifier.fillMaxSize()) {
             DatabasePlayResultSearchBar(
                 query = uiState.filter.query,
                 onQueryChange = { viewModel.setQuery(it) },
