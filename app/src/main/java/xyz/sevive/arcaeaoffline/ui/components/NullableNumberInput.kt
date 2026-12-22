@@ -29,8 +29,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.unit.dp
 import xyz.sevive.arcaeaoffline.ui.components.dialogs.DialogDismissTextButtonDefaults
 import xyz.sevive.arcaeaoffline.ui.theme.spacing
 
@@ -42,7 +40,6 @@ private fun NullableNumberInputEditDialog(
     modifier: Modifier = Modifier,
     minimum: Int = 0,
     maximum: Int = Int.MAX_VALUE,
-    visualTransformation: VisualTransformation = VisualTransformation.None,
 ) {
     val onNumberChangeCoerceIn =
         remember(minimum, maximum, onValueChange) {
@@ -67,7 +64,6 @@ private fun NullableNumberInputEditDialog(
                     placeholder = { Text("0") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    visualTransformation = visualTransformation,
                 )
             }
         },
@@ -110,7 +106,6 @@ fun NullableNumberInput(
     label: @Composable () -> Unit = {},
     minimum: Int = 0,
     maximum: Int = Int.MAX_VALUE,
-    visualTransformation: VisualTransformation = VisualTransformation.None,
 ) {
     val textFieldValue = remember(value) { TextFieldValue(value?.toString() ?: "") }
     val editable = remember(value) { value != null }
@@ -123,7 +118,6 @@ fun NullableNumberInput(
             onValueChange = onValueChange,
             minimum = minimum,
             maximum = maximum,
-            visualTransformation = visualTransformation,
         )
     }
 
@@ -160,7 +154,6 @@ fun NullableNumberInput(
                 }
             },
             singleLine = true,
-            visualTransformation = visualTransformation,
         )
     }
 }

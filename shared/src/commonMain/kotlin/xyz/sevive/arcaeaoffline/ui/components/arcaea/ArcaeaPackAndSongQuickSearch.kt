@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -51,7 +50,6 @@ private const val QUICK_SEARCH_LIMIT = 8
  * queries. Results show title, artist and pack with the matched fragments
  * highlighted. The IME search action selects the first result.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ArcaeaPackAndSongQuickSearch(
     catalog: ArcaeaCatalog,
@@ -107,10 +105,7 @@ fun ArcaeaPackAndSongQuickSearch(
         )
 
         ExposedDropdownMenu(
-            modifier =
-                Modifier
-                    .exposedDropdownSize(true)
-                    .heightIn(max = 360.dp),
+            modifier = Modifier.heightIn(max = 360.dp),
             expanded = expanded,
             onDismissRequest = { expanded = false },
         ) {
