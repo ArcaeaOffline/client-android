@@ -21,7 +21,7 @@ plugins {
 
     alias(libs.plugins.dependencyAnalysis)
 
-    id("org.jmailen.kotlinter") version "5.5.0" apply false
+    id("org.jmailen.kotlinter") version "6.0.0" apply false
 }
 
 subprojects {

@@ -2,17 +2,17 @@
 androidGradlePlugin = "9.2.1"
 desugarJdkLibs = "2.1.5"
 
-kotlin = "2.3.21"
+kotlin = "2.4.21"
 kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.11.0"
 ktoml = "0.7.1"
 kotlinx-datetime = "0.8.0"
 ksp = "2.3.9"
 koin = "4.2.1"
-koin-plugin = "1.0.1"
+koin-plugin = "1.2.4"
 
-compose-multiplatform = "1.11.1"
-compose-material3 = "1.9.0"
+compose-multiplatform = "1.13.0"
+compose-material3 = "1.13.0"
 compose-material-icons-extended = "1.7.3"
 
 opencv = "5.1.0"

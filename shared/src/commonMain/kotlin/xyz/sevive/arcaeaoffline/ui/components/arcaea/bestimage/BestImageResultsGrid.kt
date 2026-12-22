@@ -1,13 +1,11 @@
 package xyz.sevive.arcaeaoffline.ui.components.arcaea.bestimage
 
-import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.GridTrackSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import kotlin.time.Instant
 
-@OptIn(ExperimentalGridApi::class)
 @Composable
 internal fun BestImageResultsGrid(
     items: List<BestImageResultItem>,

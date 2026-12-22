@@ -56,7 +56,9 @@ composeCompiler {
 
 android {
     namespace = "xyz.sevive.arcaeaoffline"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "xyz.sevive.arcaeaoffline"

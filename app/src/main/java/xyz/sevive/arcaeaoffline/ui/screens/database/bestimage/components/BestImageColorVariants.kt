@@ -6,7 +6,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.GridTrackSize
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -210,7 +209,6 @@ private fun ColorVariantPreview(
     }
 }
 
-@OptIn(ExperimentalGridApi::class)
 @Preview
 @Composable
 private fun ColorVariantPreviewPreview() {
