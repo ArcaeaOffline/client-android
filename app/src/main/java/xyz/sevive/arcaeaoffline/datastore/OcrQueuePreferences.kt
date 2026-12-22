@@ -41,6 +41,7 @@ object OcrQueuePreferencesSerializer : OkioSerializer<OcrQueuePreferences> {
         sink: BufferedSink,
     ) {
         sink.writeUtf8(Toml.encodeToString<OcrQueuePreferences>(t))
+        sink.flush()
     }
 }
 

@@ -64,6 +64,7 @@ object BestImagePreferencesSerializer : OkioSerializer<BestImagePreferences> {
         sink: BufferedSink,
     ) {
         sink.writeUtf8(Toml.encodeToString<BestImagePreferences>(t))
+        sink.flush()
     }
 }
 

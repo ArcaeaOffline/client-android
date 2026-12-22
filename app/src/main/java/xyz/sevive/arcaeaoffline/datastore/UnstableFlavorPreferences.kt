@@ -36,6 +36,7 @@ object UnstableFlavorPreferencesSerializer : OkioSerializer<UnstableFlavorPrefer
         sink: BufferedSink,
     ) {
         sink.writeUtf8(Toml.encodeToString<UnstableFlavorPreferences>(t))
+        sink.flush()
     }
 }
 

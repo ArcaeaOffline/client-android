@@ -36,6 +36,7 @@ object EmergencyModePreferencesSerializer : OkioSerializer<EmergencyModePreferen
         sink: BufferedSink,
     ) {
         sink.writeUtf8(Toml.encodeToString<EmergencyModePreferences>(t))
+        sink.flush()
     }
 }
 
