@@ -183,6 +183,7 @@ dependencies {
 
     // 3rd party
     implementation(libs.kermit)
+    implementation(libs.kermit.io)
     implementation(libs.bignum)
     implementation(libs.kim)
 

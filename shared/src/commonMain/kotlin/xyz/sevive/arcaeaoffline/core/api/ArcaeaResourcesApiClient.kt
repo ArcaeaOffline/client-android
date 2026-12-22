@@ -10,7 +10,7 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentLength
 import io.ktor.http.isSuccess
 import io.ktor.utils.io.ByteReadChannel
-import io.ktor.utils.io.readRemaining
+import io.ktor.utils.io.readBuffer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -254,7 +254,7 @@ open class ArcaeaResourcesApiClient(
         val buffer = ByteArray(DOWNLOAD_CHUNK_SIZE)
         var total = 0L
         while (!channel.isClosedForRead) {
-            val chunk = channel.readRemaining(DOWNLOAD_CHUNK_SIZE.toLong())
+            val chunk = channel.readBuffer(DOWNLOAD_CHUNK_SIZE.toLong())
             while (!chunk.exhausted()) {
                 val read = chunk.readAtMostTo(buffer)
                 total += read

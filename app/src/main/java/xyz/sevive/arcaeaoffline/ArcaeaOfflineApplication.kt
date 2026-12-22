@@ -9,6 +9,8 @@ import android.os.Build
 import androidx.room3.executeSQL
 import androidx.room3.useWriterConnection
 import co.touchlab.kermit.Logger
+import co.touchlab.kermit.io.RollingFileLogWriter
+import co.touchlab.kermit.io.RollingFileLogWriterConfig
 import co.touchlab.kermit.platformLogWriter
 import io.sentry.SentryOptions
 import io.sentry.android.core.SentryAndroid
@@ -36,8 +38,6 @@ import xyz.sevive.arcaeaoffline.datastore.AppPreferencesRepository
 import xyz.sevive.arcaeaoffline.datastore.UnstableFlavorPreferencesRepository
 import xyz.sevive.arcaeaoffline.di.appModule
 import xyz.sevive.arcaeaoffline.helpers.ArcaeaResourcesStateHolder
-import xyz.sevive.arcaeaoffline.logging.RollingFileLogWriter
-import xyz.sevive.arcaeaoffline.logging.RollingFileLogWriterConfig
 
 class ArcaeaOfflineApplication : Application() {
     companion object {
