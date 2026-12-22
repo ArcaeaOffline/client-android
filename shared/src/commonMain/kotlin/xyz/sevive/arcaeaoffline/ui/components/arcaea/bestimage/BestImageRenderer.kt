@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaRatingClassDisplay
@@ -38,7 +38,8 @@ private val FIXED_DATETIME_FORMAT =
     }
 
 /** Fixed `yyyy-MM-dd HH:mm:ss` rendering in the system timezone. */
-internal fun Instant.formatAsFixedDateTime(): String = FIXED_DATETIME_FORMAT.format(toLocalDateTime(TimeZone.currentSystemDefault()))
+internal fun Instant.formatAsFixedDateTime(): String =
+    FIXED_DATETIME_FORMAT.format(toLocalDateTime(TimeZoneContext.System.currentTimeZone()))
 
 data class ArcaeaBestImageRendererState(
     val playerName: String,

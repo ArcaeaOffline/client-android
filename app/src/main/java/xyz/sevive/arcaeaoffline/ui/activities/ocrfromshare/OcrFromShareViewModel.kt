@@ -29,7 +29,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
 import kotlinx.io.asOutputStream
@@ -309,7 +309,7 @@ class OcrFromShareViewModel(
                 val dateTaken = shared.sourceTakenAt ?: shared.sharedAt
                 val fileName =
                     "ocr-from-share-" +
-                        imageFileDateFormat.format(dateTaken.toLocalDateTime(TimeZone.currentSystemDefault())) +
+                        imageFileDateFormat.format(dateTaken.toLocalDateTime(TimeZoneContext.System.currentTimeZone())) +
                         "." + imageFileExtension(shared.bytes)
 
                 val bytes =

@@ -27,7 +27,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.format
 import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
@@ -466,7 +466,7 @@ class DatabaseBestImageViewModel(
         }
 
     private fun buildFileName(scoringMode: ArcaeaScoringMode): String {
-        val now = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
+        val now = Clock.System.now().toLocalDateTime(TimeZoneContext.System.currentTimeZone())
         val formatter =
             LocalDateTime.Format {
                 year()

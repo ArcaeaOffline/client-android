@@ -13,6 +13,8 @@ import io.github.vinceglb.filekit.size
 import io.github.vinceglb.filekit.source
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.UtcOffset
 import kotlinx.datetime.asTimeZone
 import kotlinx.datetime.format.char
@@ -65,7 +67,7 @@ object DeviceOcrHelper {
     fun readImageDateFromExif(
         byteReader: ByteReader,
         overrideDate: Instant? = null,
-        defaultTimeZoneProvider: () -> TimeZone = { TimeZone.currentSystemDefault() },
+        defaultTimeZoneProvider: () -> TimeZone = { TimeZoneContext.System.currentTimeZone() },
     ): Instant? {
         if (overrideDate != null) return overrideDate
 
@@ -79,13 +81,13 @@ object DeviceOcrHelper {
                 zoneOffset?.asTimeZone()
             }
 
-        return localDateTime.toInstant(exifTimeZone ?: defaultTimeZoneProvider())
+        return localDateTime.toInstant(exifTimeZone ?: defaultTimeZoneProvider(), TransitionHandler.USE_OFFSET_BEFORE)
     }
 
     fun readImageDateFromExif(
         imageFile: PlatformFile,
         overrideDate: Instant? = null,
-        defaultTimeZoneProvider: () -> TimeZone = { TimeZone.currentSystemDefault() },
+        defaultTimeZoneProvider: () -> TimeZone = { TimeZoneContext.System.currentTimeZone() },
     ): Instant? =
         readImageDateFromExif(
             byteReader = KotlinIoSourceByteReader(imageFile.source().buffered(), imageFile.size()),
@@ -96,7 +98,7 @@ object DeviceOcrHelper {
     fun readImageDateFromExif(
         imageUri: Uri,
         overrideDate: Instant? = null,
-        defaultTimeZoneProvider: () -> TimeZone = { TimeZone.currentSystemDefault() },
+        defaultTimeZoneProvider: () -> TimeZone = { TimeZoneContext.System.currentTimeZone() },
     ): Instant? =
         readImageDateFromExif(
             imageFile = PlatformFile(imageUri),

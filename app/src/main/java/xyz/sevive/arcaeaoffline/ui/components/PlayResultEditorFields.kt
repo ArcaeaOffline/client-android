@@ -23,7 +23,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import xyz.sevive.arcaeaoffline.R
@@ -184,9 +185,9 @@ internal fun PlayResultEditorDateTimeField(
         modifier = modifier,
     ) {
         NullableDateTimeEditor(
-            dateTime = instant?.toLocalDateTime(TimeZone.currentSystemDefault()),
+            dateTime = instant?.toLocalDateTime(TimeZoneContext.System.currentTimeZone()),
             onDateTimeChange = {
-                onInstantChange(it.toInstant(TimeZone.currentSystemDefault()))
+                onInstantChange(it.toInstant(TimeZoneContext.System.currentTimeZone(), TransitionHandler.USE_OFFSET_BEFORE))
             },
             modifier = Modifier.weight(1f),
             minDate = minDate,

@@ -47,6 +47,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.atTime
 import kotlinx.datetime.format
@@ -234,7 +235,7 @@ internal fun DateTimeEditDialog(
 @Preview
 @Composable
 private fun DateTimeEditDialogRealDevicePreview() {
-    var dateTime by remember { mutableStateOf(Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())) }
+    var dateTime by remember { mutableStateOf(Clock.System.now().toLocalDateTime(TimeZoneContext.System.currentTimeZone())) }
     var showDialog by remember { mutableStateOf(true) }
 
     ArcaeaOfflineTheme {

@@ -21,7 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toJavaLocalDateTime
 import kotlinx.datetime.toLocalDateTime
 import xyz.sevive.arcaeaoffline.R
@@ -86,7 +86,7 @@ internal fun NullableDateTimeEditor(
 @Preview
 @Composable
 private fun NullableDateTimeEditorPreview() {
-    var dateTime by remember { mutableStateOf(Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())) }
+    var dateTime by remember { mutableStateOf(Clock.System.now().toLocalDateTime(TimeZoneContext.System.currentTimeZone())) }
 
     ArcaeaOfflineTheme {
         NullableDateTimeEditor(dateTime = dateTime, onDateTimeChange = { dateTime = it })
