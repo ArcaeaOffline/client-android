@@ -116,6 +116,6 @@ fun MainScreen(
         navigationSuiteColors = navigationSuiteColors,
         state = navigationSuiteState,
     ) {
-        MainNavigationGraph(navController, initialNavigateRoute)
+        MainNavigationGraph(navController, initialNavigateRoute = initialNavigateRoute)
     }
 }

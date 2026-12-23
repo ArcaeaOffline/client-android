@@ -59,7 +59,7 @@ class ArcaeaOfflineApplication : Application() {
 
         val shortcut =
             ShortcutInfo
-                .Builder(this, "emergency_mode_activity")
+                .Builder(this, EmergencyModeActivity.SHORTCUT_ID)
                 .setShortLabel(getString(R.string.shortcut_emergency_short_label))
                 .setLongLabel(getString(R.string.shortcut_emergency_long_label))
                 .setIcon(Icon.createWithResource(this, R.drawable.ic_activity_emergency_mode))

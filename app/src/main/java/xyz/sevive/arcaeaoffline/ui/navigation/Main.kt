@@ -58,8 +58,8 @@ enum class MainScreen(
 @Composable
 fun MainNavigationGraph(
     mainNavController: NavHostController,
-    initialNavigateRoute: String? = null,
     modifier: Modifier = Modifier,
+    initialNavigateRoute: String? = null,
 ) {
     NavHost(
         mainNavController,

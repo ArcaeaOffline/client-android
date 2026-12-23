@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.SnackbarHost
@@ -48,7 +47,6 @@ import xyz.sevive.arcaeaoffline.ui.screens.ocr.queue.staging.OcrQueueStagingFloa
 import xyz.sevive.arcaeaoffline.ui.screens.ocr.queue.staging.OcrQueueStagingSheet
 import xyz.sevive.arcaeaoffline.ui.screens.ocr.queue.staging.OcrQueueStagingViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OcrQueueScreen(
     onNavigateToResources: () -> Unit,

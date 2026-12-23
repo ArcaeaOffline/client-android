@@ -1,7 +1,6 @@
 package xyz.sevive.arcaeaoffline.core.database.externals
 
 import kotlinx.serialization.EncodeDefault
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlin.uuid.Uuid
@@ -24,7 +23,6 @@ data class ArcaeaOfflineDEFv2PlayResultItem(
     val comment: String? = null,
 )
 
-@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class ArcaeaOfflineDEFv2PlayResultRoot(
     @EncodeDefault val type: String = "score",
