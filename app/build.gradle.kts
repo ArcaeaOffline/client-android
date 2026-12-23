@@ -153,7 +153,7 @@ dependencies {
     implementation(androidx.sqlite.bundled)
 
     implementation(androidx.datastore.core)
-    implementation(androidx.datastore.preferences)
+    implementation(androidx.datastore.datastore)
 
     implementation(androidx.activity.compose)
 
@@ -225,12 +225,9 @@ dependencies {
 
     // test & debug
     testImplementation(libs.junit)
-    testImplementation(libs.robolectric)
+    testRuntimeOnly(libs.robolectric)
     androidTestImplementation(androidx.test.ext.junit)
-    androidTestImplementation(androidx.test.espresso.core)
-    androidTestImplementation(androidx.test.espresso.contrib)
     androidTestImplementation(androidx.compose.ui.test.junit4)
-    androidTestImplementation(project(":shared"))
 
-    debugImplementation(androidx.compose.ui.test.manifest)
+    debugRuntimeOnly(androidx.compose.ui.test.manifest)
 }

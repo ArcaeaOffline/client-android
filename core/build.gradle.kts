@@ -40,12 +40,9 @@ dependencies {
 
     implementation(libs.kotlinx.io)
     implementation(libs.kotlinx.serialization)
-    implementation(libs.ktoml.core)
-    implementation(libs.kotlinx.datetime)
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)
     implementation(libs.koin.annotations)
-    implementation(libs.koin.android)
 
     // android & androidx
     coreLibraryDesugaring(libs.desugarJdkLibs)
@@ -60,5 +57,5 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.junit)
     androidTestImplementation(androidx.test.ext.junit)
-    androidTestImplementation(androidx.test.runner)
+    androidTestRuntimeOnly(androidx.test.runner)
 }

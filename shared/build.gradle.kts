@@ -114,7 +114,7 @@ kotlin {
             implementation(libs.compose.foundation)
             implementation(libs.compose.material.icons.extended)
             implementation(libs.compose.components.resources)
-            implementation(libs.compose.ui.tooling)
+            implementation(libs.compose.ui.tooling.preview)
 
             implementation(libs.kotlinx.serialization)
             implementation(libs.kotlinx.datetime)
@@ -124,7 +124,6 @@ kotlin {
             api(libs.materialkolor.color.utilities)
             implementation(libs.ktor.client.core)
             implementation(libs.vico.compose)
-            implementation(libs.vico.compose.m3)
 
             api(androidx.room3.runtime)
             implementation(androidx.sqlite.bundled)
