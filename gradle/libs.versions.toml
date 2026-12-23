@@ -18,7 +18,7 @@ compose-material-icons-extended = "1.7.3"
 opencv = "5.1.0"
 apache-commons-compress = "1.28.0"
 
-io-sentry-sentryAndroid = "8.17.0"
+io-sentry-sentryAndroid = "8.69.1"
 
 markdown-renderer = "0.46.0"
 panpf-sketch = "4.7.0"
