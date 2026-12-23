@@ -37,12 +37,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import com.materialkolor.dynamiccolor.ColorSpec
-import com.materialkolor.scheme.Variant
+import com.materialkolor.dynamiccolor.Variant
 import xyz.sevive.arcaeaoffline.R
 import xyz.sevive.arcaeaoffline.ui.components.RadioItem
 import xyz.sevive.arcaeaoffline.ui.components.arcaea.bestimage.BestImagePalette
 import xyz.sevive.arcaeaoffline.ui.components.arcaea.bestimage.BestImageThemeConfig
-import xyz.sevive.arcaeaoffline.ui.components.arcaea.bestimage.supportsSpec2025
+import xyz.sevive.arcaeaoffline.ui.components.arcaea.bestimage.supportedSpecVersions
+import xyz.sevive.arcaeaoffline.ui.components.arcaea.bestimage.supports
 import xyz.sevive.arcaeaoffline.ui.theme.ArcaeaOfflineTheme
 import xyz.sevive.arcaeaoffline.ui.theme.isSystemInDarkTheme
 import xyz.sevive.arcaeaoffline.ui.theme.spacing
@@ -58,12 +59,14 @@ internal fun Variant.label(): String =
         Variant.CONTENT -> "Content"
         Variant.RAINBOW -> "Rainbow"
         Variant.FRUIT_SALAD -> "Fruit Salad"
+        Variant.CMF -> "CMF"
     }
 
 internal fun ColorSpec.SpecVersion.label(): String =
     when (this) {
         ColorSpec.SpecVersion.SPEC_2021 -> "2021"
         ColorSpec.SpecVersion.SPEC_2025 -> "2025"
+        ColorSpec.SpecVersion.SPEC_2026 -> "2026"
     }
 
 private val PreviewCardSize = DpSize(36.dp, 24.dp)
@@ -76,9 +79,8 @@ internal fun BestImageColorVariantContent(
     modifier: Modifier = Modifier,
 ) {
     var selectedSpec by rememberSaveable {
-        mutableStateOf(
-            if (config.variant.supportsSpec2025) config.specVersion else ColorSpec.SpecVersion.SPEC_2021,
-        )
+        val spec = config.specVersion.takeIf { config.variant.supports(it) }
+        mutableStateOf(spec ?: config.variant.supportedSpecVersions.first())
     }
 
     Column(modifier) {
@@ -98,7 +100,7 @@ internal fun BestImageColorVariantContent(
                 .verticalScroll(rememberScrollState()),
         ) {
             Variant.entries
-                .filter { it.supportsSpec2025 || selectedSpec == ColorSpec.SpecVersion.SPEC_2021 }
+                .filter { it.supports(selectedSpec) }
                 .forEach { variant ->
                     VariantItem(config, variant, selectedSpec, onStyleCommit)
                 }
@@ -122,19 +124,14 @@ private fun SpecSelector(
         )
 
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            SegmentedButton(
-                selected = selectedSpec == ColorSpec.SpecVersion.SPEC_2021,
-                onClick = { onSelect(ColorSpec.SpecVersion.SPEC_2021) },
-                shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
-            ) {
-                Text(ColorSpec.SpecVersion.SPEC_2021.label())
-            }
-            SegmentedButton(
-                selected = selectedSpec == ColorSpec.SpecVersion.SPEC_2025,
-                onClick = { onSelect(ColorSpec.SpecVersion.SPEC_2025) },
-                shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
-            ) {
-                Text(ColorSpec.SpecVersion.SPEC_2025.label())
+            ColorSpec.SpecVersion.entries.forEachIndexed { index, spec ->
+                SegmentedButton(
+                    selected = selectedSpec == spec,
+                    onClick = { onSelect(spec) },
+                    shape = SegmentedButtonDefaults.itemShape(index = index, count = ColorSpec.SpecVersion.entries.size),
+                ) {
+                    Text(spec.label())
+                }
             }
         }
     }
@@ -214,13 +211,8 @@ private fun ColorVariantPreview(
 private fun ColorVariantPreviewPreview() {
     val palettes =
         Variant.entries
-            .flatMap {
-                buildList {
-                    add(it to ColorSpec.SpecVersion.SPEC_2021)
-                    if (it.supportsSpec2025) {
-                        add(it to ColorSpec.SpecVersion.SPEC_2025)
-                    }
-                }
+            .flatMap { variant ->
+                variant.supportedSpecVersions.map { spec -> variant to spec }
             }.map {
                 BestImagePalette.of(
                     BestImageThemeConfig(
