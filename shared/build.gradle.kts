@@ -15,6 +15,7 @@ plugins {
 
     alias(androidx.plugins.room3)
     alias(libs.plugins.buildkonfig)
+    alias(libs.plugins.dependencyAnalysis)
 }
 
 // https://stackoverflow.com/a/69268957/16484891, CC BY-SA 4.0
