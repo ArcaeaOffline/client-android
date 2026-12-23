@@ -68,7 +68,7 @@ object ArcaeaFormatters {
             potential
                 .toBigDecimal()
                 .roundToDigitPositionAfterDecimalPoint(scale.toLong(), RoundingMode.TOWARDS_ZERO)
-                .scale(scale.toLong())
+                .scale(scale.toLong(), RoundingMode.TOWARDS_ZERO)
                 .toPlainString()
 
         // Prevent "-0.000" when a tiny negative value truncates to zero
