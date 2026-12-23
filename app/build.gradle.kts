@@ -14,6 +14,7 @@ plugins {
     alias(libs.plugins.compose.compiler)
     alias(androidx.plugins.room3)
     alias(libs.plugins.dependencyAnalysis)
+    alias(libs.plugins.kotlinter)
 }
 
 // https://stackoverflow.com/a/69268957/16484891, CC BY-SA 4.0
@@ -151,7 +152,6 @@ dependencies {
         }
     }
 
-    implementation(androidx.room3.runtime)
     ksp(androidx.room3.compiler)
     implementation(androidx.sqlite.bundled)
 
@@ -161,17 +161,12 @@ dependencies {
 
     implementation(androidx.activity.compose)
 
-    val composeBom = platform(androidx.compose.bom)
-    implementation(composeBom)
-    androidTestImplementation(composeBom)
+    implementation(platform(androidx.compose.bom))
 
-    implementation(androidx.compose.ui)
-    implementation(androidx.compose.ui.graphics)
     implementation(androidx.compose.ui.tooling.preview)
     debugImplementation(androidx.compose.ui.tooling)
     implementation(androidx.compose.material.icons.extended)
 
-    implementation(androidx.compose.material3)
     implementation(androidx.compose.material3.adaptive)
     implementation(androidx.compose.material3.adaptive.navigation.suite)
     implementation(androidx.compose.material3.adaptive.layout)
@@ -187,14 +182,9 @@ dependencies {
     // 3rd party
     implementation(libs.kermit)
     implementation(libs.kermit.io)
-    implementation(libs.bignum)
     implementation(libs.kim)
-    implementation(libs.materialkolor.color.utilities)
     implementation(libs.okio)
 
-    implementation(libs.kotlinx.coroutines.core)
-    implementation(libs.kotlinx.io)
-    implementation(libs.kotlinx.serialization)
     implementation(libs.ktoml.core)
     implementation(libs.kotlinx.datetime)
     implementation(platform(libs.koin.bom))
@@ -208,9 +198,6 @@ dependencies {
 
     implementation(libs.filekit.core)
     implementation(libs.filekit.dialogs.compose)
-
-    // Shared resources from :shared
-    implementation(libs.compose.components.resources)
 
     implementation(libs.opencv)
     implementation(libs.apache.commons.compress)

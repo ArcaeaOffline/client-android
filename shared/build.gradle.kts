@@ -16,6 +16,7 @@ plugins {
     alias(androidx.plugins.room3)
     alias(libs.plugins.buildkonfig)
     alias(libs.plugins.dependencyAnalysis)
+    alias(libs.plugins.kotlinter)
 }
 
 // https://stackoverflow.com/a/69268957/16484891, CC BY-SA 4.0
@@ -107,24 +108,24 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation(libs.compose.runtime)
-            implementation(libs.compose.material3)
-            implementation(libs.compose.ui)
-            implementation(libs.compose.ui.graphics)
-            implementation(libs.compose.foundation)
+            api(libs.compose.runtime)
+            api(libs.compose.material3)
+            api(libs.compose.ui)
+            api(libs.compose.ui.graphics)
+            api(libs.compose.foundation)
             implementation(libs.compose.material.icons.extended)
-            implementation(libs.compose.components.resources)
+            api(libs.compose.components.resources)
             implementation(libs.compose.ui.tooling.preview)
 
             api(libs.kotlinx.coroutines.core)
             api(libs.kotlinx.io)
-            implementation(libs.kotlinx.serialization)
+            api(libs.kotlinx.serialization)
             implementation(libs.kotlinx.datetime)
 
-            implementation(libs.bignum)
+            api(libs.bignum)
             implementation(libs.kermit)
             api(libs.materialkolor.color.utilities)
-            implementation(libs.ktor.client.core)
+            api(libs.ktor.client.core)
             implementation(libs.vico.compose)
 
             api(androidx.room3.runtime)

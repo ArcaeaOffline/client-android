@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.kotlin.plugin.serialization)
     alias(libs.plugins.koin.compiler)
     alias(libs.plugins.dependencyAnalysis)
+    alias(libs.plugins.kotlinter)
 }
 
 kotlin {
@@ -56,7 +57,6 @@ dependencies {
 
     // test & debug
     testImplementation(libs.junit)
-    androidTestImplementation(libs.junit)
     androidTestImplementation(androidx.test.ext.junit)
     androidTestRuntimeOnly(androidx.test.runner)
 }

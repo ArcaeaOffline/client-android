@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.jetbrains.compose)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.dependencyAnalysis)
+    alias(libs.plugins.kotlinter)
 }
 
 kotlin {
@@ -12,11 +13,6 @@ kotlin {
 dependencies {
     implementation(project(":shared"))
 
-    implementation(libs.compose.runtime)
-    implementation(libs.compose.material3)
-    implementation(libs.compose.ui)
-    implementation(libs.compose.foundation)
-    implementation(libs.compose.components.resources)
     implementation(libs.filekit.core)
 }
 
