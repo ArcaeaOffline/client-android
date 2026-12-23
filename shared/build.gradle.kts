@@ -116,6 +116,8 @@ kotlin {
             implementation(libs.compose.components.resources)
             implementation(libs.compose.ui.tooling.preview)
 
+            api(libs.kotlinx.coroutines.core)
+            api(libs.kotlinx.io)
             implementation(libs.kotlinx.serialization)
             implementation(libs.kotlinx.datetime)
 

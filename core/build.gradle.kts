@@ -38,7 +38,8 @@ android {
 dependencies {
     implementation(project(":shared"))
 
-    implementation(libs.kotlinx.io)
+    api(libs.kotlinx.coroutines.core)
+    api(libs.kotlinx.io)
     implementation(libs.kotlinx.serialization)
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)

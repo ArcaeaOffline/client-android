@@ -50,10 +50,6 @@ appVersioning {
     }
 }
 
-composeCompiler {
-    stabilityConfigurationFiles.add(project.layout.projectDirectory.file("stability_config.conf"))
-}
-
 android {
     namespace = "xyz.sevive.arcaeaoffline"
     compileSdk {
@@ -148,12 +144,20 @@ dependencies {
     // android & androidx
     coreLibraryDesugaring(libs.desugarJdkLibs)
 
-    api(androidx.room3.runtime)
+    implementation(androidx.core)
+    constraints {
+        implementation(androidx.core.ktx) {
+            because("Older core-ktx artifacts duplicate Kotlin extensions included in core since 1.19.0")
+        }
+    }
+
+    implementation(androidx.room3.runtime)
     ksp(androidx.room3.compiler)
     implementation(androidx.sqlite.bundled)
 
+    implementation(androidx.datastore)
     implementation(androidx.datastore.core)
-    implementation(androidx.datastore.datastore)
+    implementation(androidx.datastore.core.okio)
 
     implementation(androidx.activity.compose)
 
@@ -185,7 +189,11 @@ dependencies {
     implementation(libs.kermit.io)
     implementation(libs.bignum)
     implementation(libs.kim)
+    implementation(libs.materialkolor.color.utilities)
+    implementation(libs.okio)
 
+    implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.io)
     implementation(libs.kotlinx.serialization)
     implementation(libs.ktoml.core)
     implementation(libs.kotlinx.datetime)

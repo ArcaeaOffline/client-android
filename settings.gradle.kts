@@ -10,15 +10,11 @@ plugins {
 }
 dependencyResolutionManagement {
     @Suppress("UnstableApiUsage")
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
     @Suppress("UnstableApiUsage")
     repositories {
         maven {
-            setUrl(
-                providers
-                    .gradleProperty("localMavenRepo")
-                    .getOrElse(rootDir.resolve("maven-local").absolutePath),
-            )
+            url = uri(providers.gradleProperty("localMavenRepo").getOrElse(rootDir.resolve("maven-local").absolutePath))
         }
 
         google()
@@ -27,7 +23,7 @@ dependencyResolutionManagement {
         maven {
             // used by
             // com.github.Dansoftowner:jSystemThemeDetector
-            setUrl("https://jitpack.io")
+            url = uri("https://jitpack.io")
         }
     }
 
