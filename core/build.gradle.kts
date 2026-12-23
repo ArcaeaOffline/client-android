@@ -50,8 +50,6 @@ dependencies {
     // android & androidx
     coreLibraryDesugaring(libs.desugarJdkLibs)
 
-    implementation(androidx.core.ktx)
-
     // 3rd party
     implementation(libs.kermit)
 

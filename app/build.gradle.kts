@@ -155,7 +155,6 @@ dependencies {
     implementation(androidx.datastore.core)
     implementation(androidx.datastore.preferences)
 
-    implementation(androidx.core.ktx)
     implementation(androidx.activity.compose)
 
     val composeBom = platform(androidx.compose.bom)
@@ -180,7 +179,6 @@ dependencies {
     implementation(androidx.navigation.compose)
 
     implementation(androidx.work.workRuntime)
-    implementation(androidx.work.workRuntimeKtx)
 
     // 3rd party
     implementation(libs.kermit)
