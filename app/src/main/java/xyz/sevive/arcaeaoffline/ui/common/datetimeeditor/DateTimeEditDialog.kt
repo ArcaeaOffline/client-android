@@ -17,7 +17,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -47,6 +46,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.atTime
 import kotlinx.datetime.format
@@ -99,7 +99,6 @@ private fun SecondEditor(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun DateTimeEditDialog(
     onDismissRequest: () -> Unit,
@@ -234,7 +233,7 @@ internal fun DateTimeEditDialog(
 @Preview
 @Composable
 private fun DateTimeEditDialogRealDevicePreview() {
-    var dateTime by remember { mutableStateOf(Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())) }
+    var dateTime by remember { mutableStateOf(Clock.System.now().toLocalDateTime(TimeZoneContext.System.currentTimeZone())) }
     var showDialog by remember { mutableStateOf(true) }
 
     ArcaeaOfflineTheme {

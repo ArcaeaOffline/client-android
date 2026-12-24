@@ -4,16 +4,13 @@
 
     <!-- General icon descriptions -->
     <string name="icon_desc_navigate_back">返回</string>
-    <string name="icon_desc_edit">编辑此项</string>
     <string name="icon_desc_succeeded">成功</string>
     <string name="icon_desc_failed">失败</string>
-    <string name="icon_desc_delete">删除此项</string>
 
     <!-- General strings -->
     <string name="general_ok">OK</string>
     <string name="general_action_done">完成</string>
     <string name="general_save">保存</string>
-    <string name="general_edit">编辑</string>
     <string name="general_delete">删除</string>
     <string name="general_cancel">取消</string>
     <string name="general_close">关闭</string>
@@ -29,12 +26,9 @@
     <string name="general_downloading">正在下载……</string>
     <string name="general_song_title">曲名</string>
 
-    <string name="general_sort_ascending">升序</string>
     <string name="general_sort_ascending_short">升序</string>
-    <string name="general_sort_descending">降序</string>
     <string name="general_sort_descending_short">降序</string>
 
-    <string name="general_arcaea_not_installed">未安装 Arcaea</string>
     <string name="general_import_from_arcaea">从 Arcaea 导入</string>
 
     <!-- ArcaeaButton -->
@@ -43,28 +37,8 @@
     <!-- ArcaeaPlayResultCard -->
     <string name="play_result_no_clear_type">// 无通关状态 //</string>
     <string name="play_result_no_modifier">// 无 Modifier //</string>
-    <string name="play_result_no_comment">// 无备注 //</string>
 
     <!-- CrashReportActivity -->
-    <string name="crash_report_title_app_crashed">应用崩溃。</string>
-    <string name="crash_report_title_error_occurred">发生错误。</string>
-    <string name="crash_report_installation_id">应用安装 ID</string>
-    <string name="crash_report_report_id">报告 ID</string>
-    <string name="crash_report_crash_date">崩溃时间</string>
-    <string name="crash_report_send_report_prompt">要发送崩溃报告吗？</string>
-    <string name="crash_report_textfield_label_comment">备注（可选）</string>
-    <string name="crash_report_textfield_placeholder_comment">你在应用崩溃时尝试执行什么操作？</string>
-    <string name="crash_report_textfield_label_contact">联系方式（可选）</string>
-    <string name="crash_report_textfield_placeholder_contact">当我们需要更多有关信息时，该如何联系你？</string>
-    <string name="crash_report_send_button">发送</string>
-    <string name="crash_report_save_button">暂存</string>
-    <string name="crash_report_ignore_button">忽略</string>
-    <string name="crash_report_toast_report_send_attempted">已尝试发送崩溃报告</string>
-    <string name="crash_report_toast_report_send_success">崩溃报告已发送</string>
-    <string name="crash_report_toast_report_send_failed">崩溃报告发送失败</string>
-    <string name="crash_report_toast_report_save_success">崩溃报告已保存</string>
-    <string name="crash_report_toast_report_save_failed">崩溃报告保存失败</string>
-    <string name="crash_report_toast_report_ignored">崩溃报告已忽略</string>
 
     <!-- Permission helpers -->
     <string name="permission_required_dialog_title">未授予权限</string>
@@ -127,7 +101,6 @@
     <string name="potential_completeness_warning_recent_inaccuracy">由于分数历史记录完整度限制，R10 结果可能不准确</string>
 
     <!-- Database info/status labels -->
-    <string name="database_version_label">版本 %d</string>
     <plurals name="database_pack_entries">
         <item quantity="other">%d 个曲包</item>
     </plurals>
@@ -144,24 +117,12 @@
         <item quantity="other">%d 个游玩记录</item>
     </plurals>
 
-    <string name="database_status_title">数据库状态</string>
-    <string name="database_status_initialize_button">初始化</string>
-    <string name="database_status_not_initialized">数据库未初始化</string>
-
     <!-- Database manage pane -->
     <string name="database_manage_scoring_mode_title">计分方式</string>
     <string name="database_manage_scoring_mode_b30_r10">B30 + R10</string>
     <string name="database_manage_scoring_mode_b50">B50</string>
 
     <string name="database_manage_import_title">导入</string>
-    <string name="database_manage_import_pack_entries">曲包</string>
-    <string name="database_manage_import_pack_localized_entries">曲包本地化对象</string>
-    <string name="database_manage_import_song_entries">歌曲</string>
-    <string name="database_manage_import_song_localized_entries">歌曲本地化对象</string>
-    <string name="database_manage_import_difficulty_entries">难度</string>
-    <string name="database_manage_import_difficulty_localized_entries">难度本地化对象</string>
-    <string name="database_manage_import_chart_info_entries">谱面信息</string>
-    <string name="database_manage_import_play_result_entries">游玩记录</string>
     <string name="database_manage_import_packlist">packlist</string>
     <string name="database_manage_import_songlist">songlist</string>
     <string name="database_manage_import_from_arcaea_apk">从 Arcaea 安装包导入</string>
@@ -169,8 +130,6 @@
     <string name="database_manage_import_from_arcaea_installed">从 Arcaea 导入</string>
     <string name="database_manage_import_chart_info_database">谱面信息数据库</string>
 
-    <string name="database_manage_download_title">从网络下载…</string>
-    <string name="database_manage_refresh_remote_info">刷新远端状态</string>
     <string name="database_manage_download_packlist">packlist</string>
     <string name="database_manage_download_songlist">songlist</string>
     <string name="database_manage_download_chart_info_database">谱面信息数据库</string>
@@ -436,9 +395,6 @@
     <string name="settings_general_pref_resources_api_base_url_invalid">必须以 http:// 或 https:// 开头</string>
     <string name="settings_general_pref_resources_api_base_url_http_hint">Android 9 及以上默认禁止明文（http://）流量，非 HTTPS 服务器可能无法访问</string>
     <string name="settings_about_title">关于</string>
-    <string name="settings_about_application_id">应用 ID</string>
-    <string name="settings_about_version">版本</string>
-    <string name="settings_about_version_code">版本代号</string>
     <string name="settings_license_title">许可证</string>
     <string name="settings_aboutlibraries_title">开源组件</string>
     <string name="diagnostics_export">导出诊断信息</string>
@@ -471,6 +427,4 @@
     <string name="unstable_version_alert_screen_confirm_prompt_markdown">
         对于使用不稳定版本造成的数据丢失等问题，我们将**不会提供技术支持**。请确认您已知悉相关风险。
     </string>
-    <string name="unstable_version_alert_screen_actions_confirm">我已了解这些风险，继续。</string>
-    <string name="unstable_version_alert_screen_actions_deny">退出</string>
 </resources>

@@ -2,7 +2,7 @@ package xyz.sevive.arcaeaoffline.core.database.externals.importers
 
 import androidx.sqlite.SQLiteConnection
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.format
 import kotlinx.datetime.toLocalDateTime
 import xyz.sevive.arcaeaoffline.core.constants.ArcaeaPlayResultClearType
@@ -75,7 +75,7 @@ object ArcaeaSt3PlayResultImporter {
         val importDate =
             Clock.System
                 .now()
-                .toLocalDateTime(TimeZone.currentSystemDefault())
+                .toLocalDateTime(TimeZoneContext.System.currentTimeZone())
                 .date
 
         conn

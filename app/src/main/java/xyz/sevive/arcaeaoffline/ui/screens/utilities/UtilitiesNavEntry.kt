@@ -6,7 +6,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Assistant
 import androidx.compose.material.icons.filled.Calculate
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -18,7 +17,6 @@ import xyz.sevive.arcaeaoffline.ui.navigation.MainScreen
 import xyz.sevive.arcaeaoffline.ui.navigation.UtilitiesSubScreen
 import xyz.sevive.arcaeaoffline.ui.screens.NavEntryNavigateButton
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun UtilitiesNavEntry(modifier: Modifier = Modifier) {
     val navContext = LocalListDetailNavigationContext.current

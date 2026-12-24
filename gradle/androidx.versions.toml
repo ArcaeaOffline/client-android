@@ -1,32 +1,33 @@
 [versions]
+core = "1.20.0"
 room3 = "3.0.3"
 sqlite = "2.7.1"
-datastore = "1.2.1"
-core-ktx = "1.18.0"
-activity-compose = "1.13.0"
-compose-bom = "2026.05.01"
-compose-ui = "1.11.2"
-compose-material3 = "1.4.0"
-compose-material3-adaptive = "1.2.0"
-lifecycle = "2.10.0"
-navigation = "2.9.8"
-work = "2.11.2"
+datastore = "1.3.0"
+activity-compose = "1.13.1"
+compose-bom = "2026.12.00"
+compose-ui = "1.13.1"
+compose-material3 = "1.5.0"
+compose-material3-adaptive = "1.3.0"
+lifecycle = "2.11.1"
+navigation = "2.10.2"
+work = "2.12.0"
 
 test = "1.7.0"
-test-ext-junit = "1.2.1"
-test-espresso = "3.7.0"
+test-ext-junit = "1.3.0"
 
 
 [libraries]
-core-ktx = { module = "androidx.core:core-ktx", version.ref = "core-ktx" }
+core = { module = "androidx.core:core", version.ref = "core" }
+core-ktx = { module = "androidx.core:core-ktx", version.ref = "core" }
 
 room3-runtime = { module = "androidx.room3:room3-runtime", version.ref = "room3" }
 room3-compiler = { module = "androidx.room3:room3-compiler", version.ref = "room3" }
 room3-testing = { module = "androidx.room3:room3-testing", version.ref = "room3" }
 sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
 
+datastore = { module = "androidx.datastore:datastore", version.ref = "datastore" }
 datastore-core = { module = "androidx.datastore:datastore-core", version.ref = "datastore" }
-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
+datastore-core-okio = { module = "androidx.datastore:datastore-core-okio", version.ref = "datastore" }
 
 activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity-compose" }
 
@@ -36,7 +37,6 @@ compose-ui-graphics = { module = "androidx.compose.ui:ui-graphics", version.ref 
 compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "compose-ui" }
 compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended", version = "1.7.8" }
 compose-material3 = { module = "androidx.compose.material3:material3", version.ref = "compose-material3" }
-compose-material3-window-size-cls = { module = "androidx.compose.material3:material3-window-size-class", version.ref = "compose-material3" }
 compose-material3-adaptive-navigation-suite = { module = "androidx.compose.material3:material3-adaptive-navigation-suite", version.ref = "compose-material3" }
 compose-material3-adaptive = { group = "androidx.compose.material3.adaptive", name = "adaptive", version.ref = "compose-material3-adaptive" }
 compose-material3-adaptive-layout = { group = "androidx.compose.material3.adaptive", name = "adaptive-layout", version.ref = "compose-material3-adaptive" }
@@ -48,11 +48,8 @@ lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel
 navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigation" }
 
 work-workRuntime = { module = "androidx.work:work-runtime", version.ref = "work" }
-work-workRuntimeKtx = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
 
 test-ext-junit = { module = "androidx.test.ext:junit", version.ref = "test-ext-junit" }
-test-espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "test-espresso" }
-test-espresso-contrib = { module = "androidx.test.espresso:espresso-contrib", version.ref = "test-espresso" }
 compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4", version.ref = "compose-ui" }
 test-runner = { module = "androidx.test:runner", version.ref = "test" }
 

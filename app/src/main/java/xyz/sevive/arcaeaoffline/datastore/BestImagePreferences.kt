@@ -7,7 +7,7 @@ import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.okio.OkioSerializer
 import com.akuleshov7.ktoml.Toml
 import com.materialkolor.dynamiccolor.ColorSpec
-import com.materialkolor.scheme.Variant
+import com.materialkolor.dynamiccolor.Variant
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -24,6 +24,7 @@ private fun ColorSpec.SpecVersion.toPreferenceString() =
     when (this) {
         ColorSpec.SpecVersion.SPEC_2025 -> "2025"
         ColorSpec.SpecVersion.SPEC_2021 -> "2021"
+        ColorSpec.SpecVersion.SPEC_2026 -> "2026"
     }
 
 @Serializable
@@ -64,6 +65,7 @@ object BestImagePreferencesSerializer : OkioSerializer<BestImagePreferences> {
         sink: BufferedSink,
     ) {
         sink.writeUtf8(Toml.encodeToString<BestImagePreferences>(t))
+        sink.flush()
     }
 }
 
@@ -107,6 +109,7 @@ fun BestImagePreferences.toThemeConfig(): BestImageThemeConfig =
         specVersion =
             when (themeSpec) {
                 "2025" -> ColorSpec.SpecVersion.SPEC_2025
+                "2026" -> ColorSpec.SpecVersion.SPEC_2026
                 else -> ColorSpec.SpecVersion.SPEC_2021
             },
     )

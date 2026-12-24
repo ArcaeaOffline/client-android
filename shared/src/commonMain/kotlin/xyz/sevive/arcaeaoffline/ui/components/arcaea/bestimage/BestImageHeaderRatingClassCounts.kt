@@ -2,7 +2,6 @@ package xyz.sevive.arcaeaoffline.ui.components.arcaea.bestimage
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.GridScope
 import androidx.compose.foundation.layout.GridTrackSize
@@ -35,7 +34,6 @@ internal fun headerRatingClassCountsPreviewData() =
         ArcaeaRatingClassDisplay.ETERNAL to 7,
     )
 
-@OptIn(ExperimentalGridApi::class)
 @Composable
 internal fun BestImageHeaderRatingClassCounts(
     ratingClassCounts: Map<ArcaeaRatingClassDisplay, Int>,
@@ -87,7 +85,6 @@ internal fun BestImageHeaderRatingClassCounts(
     }
 }
 
-@OptIn(ExperimentalGridApi::class)
 @Composable
 private fun GridScope.HorizontalChart(
     data: Int,

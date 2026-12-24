@@ -1,6 +1,6 @@
 package xyz.sevive.arcaeaoffline.helpers
 
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toJavaLocalDate
 import kotlinx.datetime.toJavaLocalDateTime
 import kotlinx.datetime.toJavaLocalTime
@@ -11,15 +11,15 @@ import kotlin.time.Instant as KotlinInstant
 
 fun KotlinInstant.formatAsLocalizedDateTime(): String =
     DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM).format(
-        this.toLocalDateTime(TimeZone.currentSystemDefault()).toJavaLocalDateTime(),
+        this.toLocalDateTime(TimeZoneContext.System.currentTimeZone()).toJavaLocalDateTime(),
     )
 
 fun KotlinInstant.formatAsLocalizedDate(): String =
     DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).format(
-        this.toLocalDateTime(TimeZone.currentSystemDefault()).date.toJavaLocalDate(),
+        this.toLocalDateTime(TimeZoneContext.System.currentTimeZone()).date.toJavaLocalDate(),
     )
 
 fun KotlinInstant.formatAsLocalizedTime(): String =
     DateTimeFormatter.ofLocalizedTime(FormatStyle.MEDIUM).format(
-        this.toLocalDateTime(TimeZone.currentSystemDefault()).time.toJavaLocalTime(),
+        this.toLocalDateTime(TimeZoneContext.System.currentTimeZone()).time.toJavaLocalTime(),
     )

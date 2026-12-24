@@ -13,12 +13,14 @@ plugins {
     alias(libs.plugins.aboutlibraries.android)
     alias(libs.plugins.compose.compiler)
     alias(androidx.plugins.room3)
+    alias(libs.plugins.dependencyAnalysis)
+    alias(libs.plugins.kotlinter)
 }
 
 // https://stackoverflow.com/a/69268957/16484891, CC BY-SA 4.0
 val localProperties =
     Properties().apply {
-        load(FileInputStream(File(rootDir, "local.properties")))
+        FileInputStream(File(rootDir, "local.properties")).use(::load)
     }
 
 room3 {
@@ -28,7 +30,6 @@ room3 {
 kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.JVM_17
-        freeCompilerArgs.add("-Xannotation-default-target=param-property")
     }
 }
 
@@ -50,13 +51,11 @@ appVersioning {
     }
 }
 
-composeCompiler {
-    stabilityConfigurationFiles.add(project.layout.projectDirectory.file("stability_config.conf"))
-}
-
 android {
     namespace = "xyz.sevive.arcaeaoffline"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "xyz.sevive.arcaeaoffline"
@@ -146,28 +145,28 @@ dependencies {
     // android & androidx
     coreLibraryDesugaring(libs.desugarJdkLibs)
 
-    api(androidx.room3.runtime)
+    implementation(androidx.core)
+    constraints {
+        implementation(androidx.core.ktx) {
+            because("Older core-ktx artifacts duplicate Kotlin extensions included in core since 1.19.0")
+        }
+    }
+
     ksp(androidx.room3.compiler)
     implementation(androidx.sqlite.bundled)
 
+    implementation(androidx.datastore)
     implementation(androidx.datastore.core)
-    implementation(androidx.datastore.preferences)
+    implementation(androidx.datastore.core.okio)
 
-    implementation(androidx.core.ktx)
     implementation(androidx.activity.compose)
 
-    val composeBom = platform(androidx.compose.bom)
-    implementation(composeBom)
-    androidTestImplementation(composeBom)
+    implementation(platform(androidx.compose.bom))
 
-    implementation(androidx.compose.ui)
-    implementation(androidx.compose.ui.graphics)
     implementation(androidx.compose.ui.tooling.preview)
     debugImplementation(androidx.compose.ui.tooling)
     implementation(androidx.compose.material.icons.extended)
 
-    implementation(androidx.compose.material3)
-    implementation(androidx.compose.material3.window.size.cls)
     implementation(androidx.compose.material3.adaptive)
     implementation(androidx.compose.material3.adaptive.navigation.suite)
     implementation(androidx.compose.material3.adaptive.layout)
@@ -179,14 +178,13 @@ dependencies {
     implementation(androidx.navigation.compose)
 
     implementation(androidx.work.workRuntime)
-    implementation(androidx.work.workRuntimeKtx)
 
     // 3rd party
     implementation(libs.kermit)
-    implementation(libs.bignum)
+    implementation(libs.kermit.io)
     implementation(libs.kim)
+    implementation(libs.okio)
 
-    implementation(libs.kotlinx.serialization)
     implementation(libs.ktoml.core)
     implementation(libs.kotlinx.datetime)
     implementation(platform(libs.koin.bom))
@@ -200,9 +198,6 @@ dependencies {
 
     implementation(libs.filekit.core)
     implementation(libs.filekit.dialogs.compose)
-
-    // Shared resources from :shared
-    implementation(libs.compose.components.resources)
 
     implementation(libs.opencv)
     implementation(libs.apache.commons.compress)
@@ -218,7 +213,6 @@ dependencies {
     implementation(libs.panpf.sketch.extensions.appicon)
     implementation(libs.panpf.zoomimage.sketch.koin)
 
-    implementation(libs.github.cheonjaeung.gridlayout)
     implementation(libs.colorpicker.compose)
 
     implementation(libs.aboutlibraries.core)
@@ -226,12 +220,9 @@ dependencies {
 
     // test & debug
     testImplementation(libs.junit)
-    testImplementation(libs.robolectric)
+    testRuntimeOnly(libs.robolectric)
     androidTestImplementation(androidx.test.ext.junit)
-    androidTestImplementation(androidx.test.espresso.core)
-    androidTestImplementation(androidx.test.espresso.contrib)
     androidTestImplementation(androidx.compose.ui.test.junit4)
-    androidTestImplementation(project(":shared"))
 
-    debugImplementation(androidx.compose.ui.test.manifest)
+    debugRuntimeOnly(androidx.compose.ui.test.manifest)
 }

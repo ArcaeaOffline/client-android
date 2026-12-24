@@ -15,6 +15,8 @@ plugins {
 
     alias(androidx.plugins.room3)
     alias(libs.plugins.buildkonfig)
+    alias(libs.plugins.dependencyAnalysis)
+    alias(libs.plugins.kotlinter)
 }
 
 // https://stackoverflow.com/a/69268957/16484891, CC BY-SA 4.0
@@ -48,12 +50,6 @@ buildkonfig {
     }
 }
 
-// Gradle warning:
-// Task ':shared:prepareAndroidMainArtProfile' uses this output of task ':shared:generateBuildKonfig' without declaring a dependency.
-tasks.matching { it.name == "prepareAndroidMainArtProfile" }.configureEach {
-    dependsOn(tasks.named("generateBuildKonfig"))
-}
-
 room3 {
     schemaDirectory("$projectDir/schemas")
 }
@@ -75,18 +71,20 @@ tasks.withType<Test>().configureEach {
 }
 
 kotlin {
+    jvmToolchain(21)
+
     compilerOptions {
         // Room3 compiler opt out
         freeCompilerArgs.add("-Xexpect-actual-classes")
-
-        optIn.add("kotlin.uuid.ExperimentalUuidApi")
     }
 
     jvm()
 
     android {
         namespace = "xyz.sevive.arcaeaoffline.shared"
-        compileSdk = 37
+        compileSdk {
+            version = release(37) { minorApiLevel = 1 }
+        }
         minSdk = 24
 
         withJava()
@@ -110,24 +108,25 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation(libs.compose.runtime)
-            implementation(libs.compose.material3)
-            implementation(libs.compose.ui)
-            implementation(libs.compose.ui.graphics)
-            implementation(libs.compose.foundation)
+            api(libs.compose.runtime)
+            api(libs.compose.material3)
+            api(libs.compose.ui)
+            api(libs.compose.ui.graphics)
+            api(libs.compose.foundation)
             implementation(libs.compose.material.icons.extended)
-            implementation(libs.compose.components.resources)
-            implementation(libs.compose.ui.tooling)
+            api(libs.compose.components.resources)
+            implementation(libs.compose.ui.tooling.preview)
 
-            implementation(libs.kotlinx.serialization)
+            api(libs.kotlinx.coroutines.core)
+            api(libs.kotlinx.io)
+            api(libs.kotlinx.serialization)
             implementation(libs.kotlinx.datetime)
 
-            implementation(libs.bignum)
+            api(libs.bignum)
             implementation(libs.kermit)
             api(libs.materialkolor.color.utilities)
-            implementation(libs.ktor.client.core)
+            api(libs.ktor.client.core)
             implementation(libs.vico.compose)
-            implementation(libs.vico.compose.m3)
 
             api(androidx.room3.runtime)
             implementation(androidx.sqlite.bundled)
@@ -144,7 +143,7 @@ kotlin {
             //
             // filekit-core depends on jna-platform which introduces plain jna, so excluding
             // this does not affect compilation.
-            implementation("com.github.Dansoftowner:jSystemThemeDetector:${libs.versions.jSystemThemeDetector.get()}") {
+            implementation(libs.jSystemThemeDetector.get().toString()) {
                 exclude(group = "net.java.dev.jna", module = "jna")
             }
             implementation(libs.ktor.client.cio)
@@ -160,7 +159,6 @@ kotlin {
         }
 
         jvmTest.dependencies {
-            implementation(compose.desktop.currentOs)
             implementation(androidx.room3.testing)
         }
     }

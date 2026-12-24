@@ -24,9 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
-import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
-import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.derivedStateOf
@@ -35,15 +33,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.window.core.layout.WindowSizeClass
 import kotlinx.coroutines.launch
 import xyz.sevive.arcaeaoffline.data.imports.ImportLogEvent
 import xyz.sevive.arcaeaoffline.data.imports.ImportLogObject
-import xyz.sevive.arcaeaoffline.helpers.context.findActivity
 import xyz.sevive.arcaeaoffline.helpers.formatAsLocalizedDate
 import xyz.sevive.arcaeaoffline.helpers.formatAsLocalizedDateTime
 import xyz.sevive.arcaeaoffline.helpers.formatAsLocalizedTime
@@ -57,14 +54,14 @@ import kotlin.uuid.Uuid
 @Composable
 private fun ImportLogObjectUi(
     log: ImportLogObject,
-    widthSizeClass: WindowWidthSizeClass,
+    isWide: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val resources = LocalResources.current
 
     val timestampText =
-        remember(widthSizeClass) {
-            if (widthSizeClass >= WindowWidthSizeClass.Medium) {
+        remember(isWide) {
+            if (isWide) {
                 log.timestamp.formatAsLocalizedDateTime()
             } else {
                 log.timestamp.formatAsLocalizedDate() + "\n" + log.timestamp.formatAsLocalizedTime()
@@ -102,19 +99,17 @@ private fun ImportLogObjectUi(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3WindowSizeClassApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ImportLogBottomSheet(
     onDismissRequest: () -> Unit,
     logs: List<ImportLogObject>,
 ) {
     val coroutineScope = rememberCoroutineScope()
-    val widthSizeClass =
-        LocalContext.current
-            .findActivity()
-            ?.let { calculateWindowSizeClass(it) }
-            ?.widthSizeClass
-            ?: WindowWidthSizeClass.Compact
+    val isWide =
+        currentWindowAdaptiveInfoV2()
+            .windowSizeClass
+            .isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
 
     val lazyColumnState = rememberLazyListState()
     val showScrollToTopButton by remember {
@@ -156,7 +151,7 @@ internal fun ImportLogBottomSheet(
                 items(logs, key = { it.uuid }) {
                     ImportLogObjectUi(
                         it,
-                        widthSizeClass,
+                        isWide,
                         Modifier
                             .fillMaxWidth()
                             .padding(vertical = MaterialTheme.spacing.sm)
@@ -183,7 +178,7 @@ private fun ImportLogObjectUiCompactPreview() {
 
     ArcaeaOfflineTheme {
         Card {
-            ImportLogObjectUi(log, WindowWidthSizeClass.Compact)
+            ImportLogObjectUi(log, isWide = false)
         }
     }
 }
@@ -195,7 +190,7 @@ private fun ImportLogObjectUiMediumPreview() {
 
     ArcaeaOfflineTheme {
         Card {
-            ImportLogObjectUi(log, WindowWidthSizeClass.Medium)
+            ImportLogObjectUi(log, isWide = true)
         }
     }
 }

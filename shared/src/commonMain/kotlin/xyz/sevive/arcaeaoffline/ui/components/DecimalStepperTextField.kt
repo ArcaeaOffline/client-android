@@ -43,7 +43,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.ionspin.kotlin.bignum.decimal.BigDecimal
 import com.ionspin.kotlin.bignum.decimal.RoundingMode
 import com.ionspin.kotlin.bignum.decimal.toBigDecimal
@@ -73,7 +72,7 @@ class DecimalStepperTextFieldState(
             newValue: BigDecimal,
             maxDecimalPlaces: Int,
         ) = newValue
-            .scale(maxDecimalPlaces.toLong())
+            .scale(maxDecimalPlaces.toLong(), RoundingMode.ROUND_HALF_AWAY_FROM_ZERO)
             .roundToDigitPositionAfterDecimalPoint(
                 maxDecimalPlaces.toLong(),
                 RoundingMode.ROUND_HALF_AWAY_FROM_ZERO,
@@ -84,7 +83,7 @@ class DecimalStepperTextFieldState(
         get() =
             try {
                 textFieldState.text.toString().toBigDecimal()
-            } catch (_: ArithmeticException) {
+            } catch (_: NumberFormatException) {
                 null
             }
 
@@ -163,7 +162,7 @@ class DecimalInputTransformation(
         val parsedNumber =
             try {
                 BigDecimal.parseString(text)
-            } catch (_: ArithmeticException) {
+            } catch (_: NumberFormatException) {
                 null
             }
         if (parsedNumber != null) {

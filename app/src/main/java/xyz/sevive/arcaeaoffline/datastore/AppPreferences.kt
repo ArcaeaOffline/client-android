@@ -40,6 +40,11 @@ object AppPreferencesSerializer : OkioSerializer<AppPreferences> {
         sink: BufferedSink,
     ) {
         sink.writeUtf8(Toml.encodeToString<AppPreferences>(t))
+        // DataStore 1.3.0 fsyncs before closing the sink. A payload under 8 KiB stays in Okio's buffer and
+        // can be left zero-filled by a power loss (b/346197747). Fixed in 1.4.0-alpha01.
+        // https://issuetracker.google.com/issues/346197747
+        // TODO: Remove here and in the other *PreferencesSerializer objects once DataStore includes the fix.
+        sink.flush()
     }
 }
 

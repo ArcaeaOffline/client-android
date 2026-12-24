@@ -23,6 +23,13 @@ If the local maven repo does not exist, Gradle falls back to Maven Central. This
 - [st3.md](./docs/st3.md) (Chinese): caveats of the in-game score database
 - [play-result-mechanisms.md](./docs/play-result-mechanisms.md) (Chinese): mechanisms about pure, far, lost, clear type, etc.
 
+## Acknowledgements
+
+Special thanks to the libraries which filled the former Compose gaps:
+
+- [GridLayout for Compose](https://github.com/cheonjaeung/gridlayout-compose) by Cheon Jaeung. 
+  Non-lazy grids before Compose 1.11.
+
 ## License
 
 [GPL-3.0](LICENSE)

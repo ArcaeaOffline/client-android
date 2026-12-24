@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.ime
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
@@ -87,11 +87,11 @@ fun MainScreen(
 
     val navigationSuiteState = rememberNavigationSuiteScaffoldState()
 
-    // TODO: remove this fucking patch when updating these fucking dependencies fuck
-    // https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0-alpha23
+    // TODO: ok its not dependency upgrade can solve wtf we need further investigation like how navigation bars hide and why keyboard no direct cover but raises nav bar like why bro
+    // anyway hides navbar when keyboard active so bottom textfields dont have a really weird gap between it and ime keyboard
     val density = LocalDensity.current
     val isImeVisible = WindowInsets.ime.getBottom(density) > 0
-    val defaultLayoutType = NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(currentWindowAdaptiveInfo())
+    val defaultLayoutType = NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(currentWindowAdaptiveInfoV2())
     LaunchedEffect(isImeVisible, defaultLayoutType) {
         if (isImeVisible && defaultLayoutType == NavigationSuiteType.NavigationBar) {
             navigationSuiteState.hide()
@@ -116,6 +116,6 @@ fun MainScreen(
         navigationSuiteColors = navigationSuiteColors,
         state = navigationSuiteState,
     ) {
-        MainNavigationGraph(navController, initialNavigateRoute)
+        MainNavigationGraph(navController, initialNavigateRoute = initialNavigateRoute)
     }
 }

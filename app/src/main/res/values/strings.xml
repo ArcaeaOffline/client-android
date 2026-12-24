@@ -13,10 +13,8 @@ CC BY-SA 3.0
 
     <!-- General icon descriptions -->
     <string name="icon_desc_navigate_back">Go back</string>
-    <string name="icon_desc_edit">Edit this</string>
     <string name="icon_desc_succeeded">Succeeded</string>
     <string name="icon_desc_failed">Failed</string>
-    <string name="icon_desc_delete">Delete this</string>
 
     <string name="develop_placeholder" translatable="false">[DEV] PlAcEhOlDeR</string>
 
@@ -24,7 +22,6 @@ CC BY-SA 3.0
     <string name="general_ok">OK</string>
     <string name="general_action_done">Done</string>
     <string name="general_save">Save</string>
-    <string name="general_edit">Edit</string>
     <string name="general_delete">Delete</string>
     <string name="general_cancel">Cancel</string>
     <string name="general_close">Close</string>
@@ -40,12 +37,9 @@ CC BY-SA 3.0
     <string name="general_downloading">Downloading…</string>
     <string name="general_song_title">Title</string>
 
-    <string name="general_sort_ascending">Ascending</string>
     <string name="general_sort_ascending_short">ASC</string>
-    <string name="general_sort_descending">Descending</string>
     <string name="general_sort_descending_short">DESC</string>
 
-    <string name="general_arcaea_not_installed">Arcaea not installed</string>
     <string name="general_import_from_arcaea">Import from Arcaea</string>
 
     <!-- ArcaeaButton -->
@@ -54,28 +48,8 @@ CC BY-SA 3.0
     <!-- ArcaeaPlayResultCard -->
     <string name="play_result_no_clear_type">// No clear type //</string>
     <string name="play_result_no_modifier">// No modifier //</string>
-    <string name="play_result_no_comment">// No comment //</string>
 
     <!-- CrashReportActivity -->
-    <string name="crash_report_title_app_crashed">App Crashed.</string>
-    <string name="crash_report_title_error_occurred">Error Occurred.</string>
-    <string name="crash_report_installation_id">App installation ID</string>
-    <string name="crash_report_report_id">Report ID</string>
-    <string name="crash_report_crash_date">Crashed at</string>
-    <string name="crash_report_send_report_prompt">Send this crash report?</string>
-    <string name="crash_report_textfield_label_comment">Comment (Optional)</string>
-    <string name="crash_report_textfield_placeholder_comment">What did you do when the app crashed?</string>
-    <string name="crash_report_textfield_label_contact">Contact (Optional)</string>
-    <string name="crash_report_textfield_placeholder_contact">How can we reach you when we need more information?</string>
-    <string name="crash_report_send_button">Send</string>
-    <string name="crash_report_save_button">Save</string>
-    <string name="crash_report_ignore_button">Ignore</string>
-    <string name="crash_report_toast_report_send_attempted">Attempted to send a crash report</string>
-    <string name="crash_report_toast_report_send_success">Crash report sent</string>
-    <string name="crash_report_toast_report_send_failed">Failed to send crash report</string>
-    <string name="crash_report_toast_report_save_success">Crash report saved</string>
-    <string name="crash_report_toast_report_save_failed">Failed to save crash report</string>
-    <string name="crash_report_toast_report_ignored">Crash report ignored</string>
 
     <!-- Permission helpers -->
     <string name="permission_required_dialog_title">Permission Required</string>
@@ -143,7 +117,6 @@ CC BY-SA 3.0
     <string name="potential_completeness_warning_recent_inaccuracy">R10 may differ greatly due to limited score history.</string>
 
     <!-- Database info/status labels -->
-    <string name="database_version_label">Version %d</string>
     <plurals name="database_pack_entries">
         <item quantity="one">%d pack</item>
         <item quantity="other">%d packs</item>
@@ -165,24 +138,12 @@ CC BY-SA 3.0
         <item quantity="other">%d play results</item>
     </plurals>
 
-    <string name="database_status_title">Database Status</string>
-    <string name="database_status_initialize_button">Initialize</string>
-    <string name="database_status_not_initialized">Database not initialized</string>
-
     <!-- Database manage pane -->
     <string name="database_manage_scoring_mode_title">Scoring mode</string>
     <string name="database_manage_scoring_mode_b30_r10">B30 + R10</string>
     <string name="database_manage_scoring_mode_b50">B50</string>
 
     <string name="database_manage_import_title">Import…</string>
-    <string name="database_manage_import_pack_entries">Packs</string>
-    <string name="database_manage_import_pack_localized_entries">Pack Localized Objects</string>
-    <string name="database_manage_import_song_entries">Songs</string>
-    <string name="database_manage_import_song_localized_entries">Song Localized Objects</string>
-    <string name="database_manage_import_difficulty_entries">Difficulties</string>
-    <string name="database_manage_import_difficulty_localized_entries">Difficulty Localized Objects</string>
-    <string name="database_manage_import_chart_info_entries">Chart Info</string>
-    <string name="database_manage_import_play_result_entries">Play Results</string>
     <string name="database_manage_import_packlist">packlist</string>
     <string name="database_manage_import_songlist">songlist</string>
     <string name="database_manage_import_from_arcaea_apk">From Arcaea .apk</string>
@@ -190,8 +151,6 @@ CC BY-SA 3.0
     <string name="database_manage_import_from_arcaea_installed">From installed Arcaea</string>
     <string name="database_manage_import_chart_info_database">Chart Info Database</string>
 
-    <string name="database_manage_download_title">Download from network…</string>
-    <string name="database_manage_refresh_remote_info">Refresh remote status</string>
     <string name="database_manage_download_packlist">packlist</string>
     <string name="database_manage_download_songlist">songlist</string>
     <string name="database_manage_download_chart_info_database">Chart Info Database</string>
@@ -478,9 +437,6 @@ CC BY-SA 3.0
     <string name="settings_general_pref_resources_api_base_url_invalid">Must start with http:// or https://</string>
     <string name="settings_general_pref_resources_api_base_url_http_hint">Android 9 and above block cleartext (http://) traffic; a non-HTTPS server may be unreachable.</string>
     <string name="settings_about_title">About</string>
-    <string name="settings_about_application_id">Application ID</string>
-    <string name="settings_about_version">Version</string>
-    <string name="settings_about_version_code">Version code</string>
     <string name="settings_license_title">License</string>
     <string name="settings_aboutlibraries_title">Libraries</string>
     <string name="diagnostics_export">Export Diagnostics</string>
@@ -516,6 +472,4 @@ CC BY-SA 3.0
         caused by using an unstable version. Thus, please confirm that you are aware of
         the risks.
     </string>
-    <string name="unstable_version_alert_screen_actions_confirm">I am aware of the risks. Continue.</string>
-    <string name="unstable_version_alert_screen_actions_deny">Exit</string>
 </resources>
